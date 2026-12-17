@@ -1,4 +1,24 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Mission 5 original card-game system */
+.card-hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.play-card{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;text-align:left;min-height:132px;display:flex;flex-direction:column;gap:7px;cursor:pointer;color:var(--ink)}
+.play-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.play-card .ctype{font:500 10px var(--f-mono);letter-spacing:.12em;color:var(--accent)}
+.play-card .cname{font:700 17px var(--f-disp);line-height:1.25}
+.play-card .ctext{font-size:12px;color:var(--muted);line-height:1.5}
+.play-card.rule-valid{border-top:4px solid var(--ok)}
+.play-card.rule-old{border-top:4px solid var(--warn)}
+.play-card.rule-fake{border-top:4px solid var(--accent)}
+.play-card.back{background:repeating-linear-gradient(135deg,var(--surface2),var(--surface2) 8px,var(--surface) 8px,var(--surface) 16px);justify-content:center;align-items:center;text-align:center}
+.card-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card-stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card-stat .card{padding:10px}
+.card-stat b{display:block;font:500 22px var(--f-mono)}
+.vote-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.vote-row input{width:68px}
+@media(max-width:460px){.card-stat{grid-template-columns:1fr 1fr}.play-card{min-height:120px}}
+
+</style></head><body>
 <title>锅铲电台企划预览</title>
 <meta name="claude:search" content="《锅铲电台：注意事项》两天一夜中学生工委培训营企划书的互动预览网站。可以随机编组、模拟跑站人力点数、查看时间表与工作人员分工、录入各组分数，并核对待确认清单。风格为电台工作手册，类似规则怪谈主题的活动策划预览。">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -284,7 +304,7 @@ function vHome(){
  <div class="facts"><div><b>20</b><span>营员</span></div><div><b>5</b><span>行动小组</span></div><div><b>6</b><span>Mission</span></div><div><b>10</b><span>工作人员</span></div><div><b>2天1夜</b><span>活动形式</span></div></div></section>
  <div class="grid g2">
   <div class="rule" aria-live="polite"><div class="no" id="ruleNo"></div><div class="tx" id="ruleTx"></div><button class="btn" data-act="nextRule" type="button">翻到下一条守则</button> <span class="muted" style="font-size:12px">示例守则，供制作守则册参考</span></div>
-  <div class="card"><h3 style="margin-top:0">一句话讲清楚</h3><p>重点不是惊吓。规则怪谈在这里是一种机制：规则会变、通知会错，营员必须学会先确认、再行动，并为决定负责。</p><p class="muted" style="margin:0">本站按「完善版 V2.0」整理。页面中的 ${tag('new')}${tag('fix')}${tag('ask')} 标记与 Word 文档一致。</p></div>
+  <div class="card"><h3 style="margin-top:0">一句话讲清楚</h3><p>重点不是惊吓。规则怪谈在这里是一种机制：规则会变、通知会错，营员必须学会先确认、再行动，并为决定负责。</p><p class="muted" style="margin:0">本站按「融合修订版」整理。页面中的 ${tag('new')}${tag('fix')}${tag('ask')} 标记与 Word 文档一致。</p></div>
  </div>
  <h2>四个培训阶段</h2>
  <div class="grid g4">${[['接收','等待指令、认识规则','聆听、理解、确认、执行',[1]],['协作','主动沟通、交换信息','表达、讨论、跨组合作',[2,3]],['判断','面对冲突与突发事件','分析、优先级、决策、应变',[3,4,5]],['承担','自行规划并完成任务','领导、统筹、主动性、责任感',[6]]].map((s,i)=>`<div class="card"><div class="eyebrow">STAGE ${i+1}</div><h3 style="margin:4px 0 6px">${s[0]}</h3><p class="muted" style="margin:0 0 8px;font-size:13.5px">${s[1]}<br>${s[2]}</p><div class="chips">${s[3].map(m=>`<a class="chip" href="#mission-${m}" style="text-decoration:none">M${m}</a>`).join('')}</div></div>`).join('')}</div>
@@ -449,30 +469,100 @@ function m4(){
 }
 function phase4(){const e=720-clk.m4.left;return e<120?'阶段：准备':e<600?'阶段：采访':'阶段：记录及换场'}
 
-/* M5 */
-let M5S={n:M5ROLES.map(r=>r[1]),deck:[],drawn:null,seed:1};
-function m5total(){return M5S.n.reduce((a,b)=>a+b,0)}
-function m5(){
- const tot=m5total();
- return `<div class="alert">${tag('new')} 本章为 V0.1 设计，供讨论。原稿方向（20名营员脱离原组、个人身份、隐藏身份与信息博弈）保持不变，补上了数量、流程与计分。</div>
- <h2>公共目标</h2><p>电台明早必须播出《全台广播》，内容是五条注意事项。守则库有10条候选守则：<b>5条有效、3条已过时、2条是错误或伪造</b>。全体通过讨论与投票选出五条，选中4条或以上视为全体成功。</p>
- <div class="seg" style="max-width:520px"><div class="s3" style="flex:5">有效 5</div><div class="s4" style="flex:3">过时 3</div><div class="s2" style="flex:2">伪造 2</div></div>
- <h2>身份配置</h2>
- <div class="panel"><div class="tw" style="border:0"><table><thead><tr><th>角色类型</th><th class="n">人数</th><th>信息／目标</th></tr></thead><tbody>${M5ROLES.map((r,i)=>`<tr><td><b>${r[0]}</b></td><td class="n"><div class="row2" style="gap:4px;flex-wrap:nowrap;justify-content:flex-end"><button class="btn alt" style="padding:2px 9px" type="button" data-act="m5n" data-i="${i}" data-d="-1" aria-label="${r[0]}减一">−</button><b class="mono" style="min-width:20px;text-align:center">${M5S.n[i]}</b><button class="btn alt" style="padding:2px 9px" type="button" data-act="m5n" data-i="${i}" data-d="1" aria-label="${r[0]}加一">+</button></div></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
- <p style="margin:10px 0 0" class="${tot===20?'':'alert'}"><b class="mono">合计 ${tot} / 20</b> ${tot===20?'<span style="color:var(--ok)">✓ 与营员人数一致</span>':tot<20?'还差 '+(20-tot)+' 人':'多出 '+(tot-20)+' 人'}</p></div>
- <h2>抽一张身份卡</h2>
- <div class="panel"><p class="muted" style="margin-top:0">按上面的配置洗出20张牌，感受一下抽到不同身份时的处境。营员实际上是在夜间秘密领取身份卡。</p>
- <div class="row2"><button class="btn acc" type="button" data-act="m5draw" ${tot<1?'disabled':''}>抽卡</button><button class="btn alt" type="button" data-act="m5reset">重新洗牌</button><span class="muted mono" style="font-size:12px">牌堆剩余 ${M5S.deck.length||tot}</span></div>
- ${M5S.drawn?`<div class="rule" style="margin-top:12px"><div class="no">你抽到</div><div class="tx" style="min-height:0;margin-bottom:4px">${M5S.drawn[0]}</div><div>${M5S.drawn[1]}</div></div>`:''}</div>
- <h2>流程（45分钟，时间表预留60分钟）</h2>
- ${seg(M5FLOW,['s1','s2','s3','s2','s4','s1','s3'])}
- <div class="tw" style="margin-top:12px"><table><tbody><tr><td class="mono">前一晚 21:15</td><td>发放秘密身份卡，阅读后不得展示。</td></tr>${(()=>{let c=0;return M5FLOW.map(f=>{const r=`<tr><td class="mono">${c}–${c+f[1]} 分</td><td><b>${f[0]}</b></td></tr>`;c+=f[1];return r}).join('')})()}</tbody></table></div>
- <h2>隐藏目标示例</h2><ul class="l">${M5GOALS.map(g=>`<li>${g}</li>`).join('')}</ul>
- <div class="card" style="margin-top:10px"><b>设计原则</b>：不设「必须说谎」的身份。玩家可以选择说出或不说出卡面内容，但不展示卡面。游戏聚焦核实与辨认，而不是欺骗，也减少营员之间的信任伤害。守则库不放任何安全、饮食、身体活动及设备操作相关的规则。</div>
- <h2>仍需确认 ${tag('ask')}</h2><ul class="l"><li>守则卡面的具体内容与真伪比例，营前由出题的工作人员制作并试玩一次。</li><li>投票方式：公开举牌，或匿名。</li><li>是否设夜间行动（建议不设，避免占用睡眠时间）。</li></ul>${rub(5)}`;
+/* M5 — original card-game adaptation inspired by strategic hand-management games */
+const M5_IDENTITIES=[
+ {id:'keeper',name:'规则保管者',count:3,desc:'持有一张真实有效的核心守则。',skill:'守则释义：每局一次，可公开说明自己持有的守则适用条件，并获得台长一次「条件确认」答复。'},
+ {id:'staff',name:'普通工作人员',count:7,desc:'持有一张线索卡。',skill:'交叉核对：每局一次，可指定另一位玩家与你交换一条口述线索（不交换实体卡）。'},
+ {id:'receiver',name:'错误通知接收者',count:4,desc:'持有一张过时或错误通知，自己不一定知道真伪。',skill:'更正追踪：当你的通知被质疑时，可向台长询问其发布时间或来源是否完整。'},
+ {id:'auditor',name:'查验员',count:2,desc:'持有查验权限。',skill:'台长查验：每局一次，秘密选择一张候选守则，台长只向你确认「有效／非有效」；你决定是否公开结果。'},
+ {id:'goal',name:'特别任务员',count:4,desc:'持有普通线索与个人目标。',skill:'个人委托：完成隐藏目标可获个人表现加分；不得以破坏全体任务为代价。'}
+];
+const M5_RULES=[
+ {id:'R01',title:'收到通知后先复述，再执行',status:'valid',text:'发布者必须确认接收者已复述关键时间、地点与责任人。'},
+ {id:'R02',title:'节目变更须由台长确认',status:'valid',text:'涉及时间或场地的变更，须由台长发布最终版本。'},
+ {id:'R03',title:'每份档案须标注版本与日期',status:'valid',text:'旧版本不可覆盖；新版本须注明更新时间。'},
+ {id:'R04',title:'交接工作须有接收人确认',status:'valid',text:'交接双方都须确认任务内容与完成期限。'},
+ {id:'R05',title:'紧急通知须由两人复核',status:'valid',text:'紧急通知发布前，须由另一名工作人员复核。'},
+ {id:'R06',title:'所有通知只需发送一次',status:'old',text:'旧守则：发送成功即视为所有相关人员已收到。'},
+ {id:'R07',title:'口头通知不需要留下记录',status:'old',text:'旧守则：口头传达后不必补充书面记录。'},
+ {id:'R08',title:'每个部门只需向台长汇报',status:'old',text:'旧守则：跨部门事项不必互相确认。'},
+ {id:'R09',title:'台长以外任何人不得提出修正',status:'fake',text:'伪造通知：任何人都无权质疑台长发布的内容。'},
+ {id:'R10',title:'看到第十三号档案柜必须打开',status:'fake',text:'伪造通知：发现不存在的档案柜时，必须立即打开。'}
+];
+const M5_TACTICS=[
+ {name:'来源核对',type:'查验牌',desc:'选一条候选守则，向台长核对来源类别；结果公开为「可追溯／无法追溯」。'},
+ {name:'交叉询问',type:'行动牌',desc:'指定一位玩家，邀请其说明线索来源、时间与接收对象；对方可选择展示或口述。'},
+ {name:'公开档案',type:'行动牌',desc:'自愿公开一张手牌，或公开自己持有的身份线索；不得强迫他人泄露身份。'},
+ {name:'更正通知',type:'修正牌',desc:'公开一条新版本线索，要求全场重新检查一条候选守则。'},
+ {name:'延后播出',type:'行动牌',desc:'将最终投票延后2分钟；每局最多使用两次。'},
+ {name:'联络交换',type:'行动牌',desc:'与一位自愿玩家交换一条口述线索；实体卡不离手。'},
+ {name:'保留副本',type:'防护牌',desc:'当自己的线索被误解时，可要求台长重复一次原始线索，不消耗额外行动。'},
+ {name:'版本追溯',type:'查验牌',desc:'指定一条守则，台长公布该条的版本日期（不公布真伪）。'}
+];
+const M5_OBJECTIVES=[
+ '推动收录：推动一条你关注的守则进入候选广播；若证据证明它无效，主动修正并提出替代方案，同样完成目标。',
+ '联络人：游戏结束前，与至少6位不同玩家交换过有效信息。',
+ '守门人：促使全体把至少一条「无法追溯」的守则暂缓收录。',
+ '记录员：在投票前整理「已核实／待核实／已排除」清单，并获得至少半数玩家认可。'
+];
+let M5G={
+ counts:[3,7,4,2,4],identityDeck:[],ruleDeck:[],tacticDeck:[],hands:[],drawn:null,
+ reveal:false,round:1,turn:0,played:[],votes:Array(10).fill(false),started:false,seed:17
+};
+function m5Count(){return M5G.counts.reduce((a,b)=>a+b,0)}
+function m5Shuffle(a,seed){const x=a.slice();let z=seed>>>0;for(let i=x.length-1;i>0;i--){z=(z*1664525+1013904223)>>>0;const j=z%(i+1);[x[i],x[j]]=[x[j],x[i]]}return x}
+function m5Build(){
+ const ids=[];M5_IDENTITIES.forEach((r,i)=>{for(let j=0;j<M5G.counts[i];j++)ids.push({...r,copy:j+1,objective:M5_OBJECTIVES[(j+i)%M5_OBJECTIVES.length]})});
+ M5G.identityDeck=m5Shuffle(ids,M5G.seed);
+ M5G.ruleDeck=m5Shuffle(M5_RULES,M5G.seed+31);
+ M5G.tacticDeck=m5Shuffle(M5_TACTICS.concat(M5_TACTICS.slice(0,5)),M5G.seed+77);
+ M5G.hands=[];M5G.drawn=null;M5G.reveal=false;M5G.round=1;M5G.turn=0;M5G.played=[];M5G.votes=Array(10).fill(false);M5G.started=false;
 }
-function m5build(){const d=[];M5ROLES.forEach((r,i)=>{for(let k=0;k<M5S.n[i];k++)d.push(r)});M5S.deck=shuf(d,Date.now()%100000)}
-
+function m5DrawIdentity(){if(!M5G.identityDeck.length)m5Build();M5G.drawn=M5G.identityDeck.pop();M5G.started=true}
+function m5DrawTactic(){if(!M5G.tacticDeck.length)M5G.tacticDeck=m5Shuffle(M5_TACTICS.concat(M5_TACTICS),M5G.seed+M5G.turn+99);const c=M5G.tacticDeck.pop();M5G.played.unshift(c);M5G.turn++;if(M5G.turn>=20){M5G.turn=0;M5G.round=2}}
+function m5(){
+ const total=m5Count(),valid=M5_RULES.filter(x=>x.status==='valid').length;
+ const revealed=M5G.reveal;
+ return `<div class="alert">${tag('new')} 融合修订：保留原稿「20人个人身份、共同选出五条有效守则」的核心目标，加入原创的身份技能、手牌、行动牌、回合与投票机制。玩法借鉴策略卡牌游戏的节奏，但卡牌名称、效果与世界观均为《锅铲电台》原创。</div>
+ <h2>游戏目标与胜负条件</h2>
+ <div class="grid g2"><div class="card"><b>全体共同目标</b><p>从10张候选守则中选出5张作为《全台广播》。其中5张有效、3张过时、2张伪造；选中的有效守则达到4张或以上，全体任务成功。</p></div><div class="card"><b>个人目标</b><p>每人有一张身份卡和一项个人委托。个人目标只奖励良好参与、核实与沟通行为，不允许以破坏全体任务为胜利条件。</p></div></div>
+ <div class="seg" style="max-width:520px;margin-top:12px"><div class="s3" style="flex:5">有效 5</div><div class="s4" style="flex:3">过时 3</div><div class="s2" style="flex:2">伪造 2</div></div>
+ <p class="muted" style="font-size:12px;margin-top:5px">安全守则、饮食、身体活动、设备操作与休息规定不进入卡牌池，永远有效且不接受挑战。</p>
+ <h2>身份牌配置（20人）</h2>
+ <div class="panel"><div class="tw"><table><thead><tr><th>身份</th><th class="n">人数</th><th>身份能力</th></tr></thead><tbody>${M5_IDENTITIES.map((r,i)=>`<tr><td><b>${r.name}</b></td><td class="n"><div class="row2" style="gap:4px;flex-wrap:nowrap;justify-content:flex-end"><button class="btn alt" type="button" style="padding:2px 8px" data-act="m5count" data-i="${i}" data-d="-1">−</button><b class="mono">${M5G.counts[i]}</b><button class="btn alt" type="button" style="padding:2px 8px" data-act="m5count" data-i="${i}" data-d="1">+</button></div></td><td>${r.skill}</td></tr>`).join('')}</tbody></table></div><p class="${total===20?'':'alert'}" style="margin:10px 0 0"><b class="mono">合计 ${total}/20</b> ${total===20?'<span style="color:var(--ok)">✓ 人数正确</span>':'请调整至20人后再洗牌。'}</p></div>
+ <h2>卡牌类型</h2>
+ <div class="grid g3">
+ <div class="card"><div class="eyebrow">01 · 身份牌</div><h3>身份与个人委托</h3><p class="muted">决定你掌握什么信息、拥有什么能力，以及个人观察目标。</p></div>
+ <div class="card"><div class="eyebrow">02 · 守则牌</div><h3>10张候选守则</h3><p class="muted">5张有效、3张过时、2张伪造。每张有编号、内容、来源与状态。</p></div>
+ <div class="card"><div class="eyebrow">03 · 行动牌</div><h3>行动与查验</h3><p class="muted">核对来源、交叉询问、公开档案、版本追溯等，帮助全场收集证据。</p></div>
+ </div>
+ <h2>卡牌预览与洗牌</h2>
+ <div class="panel">
+ <div class="card-toolbar"><button class="btn acc" type="button" data-act="m5shuffle" ${total!==20?'disabled':''}>洗牌并开始新局</button><button class="btn alt" type="button" data-act="m5identity">抽取一张身份样卡</button><button class="btn alt" type="button" data-act="m5tactic">抽取行动牌</button><button class="btn alt" type="button" data-act="m5reveal">${revealed?'隐藏真伪':'台长揭晓真伪'}</button></div>
+ <p class="muted" style="font-size:12px;margin:8px 0">这是供筹备团队测试的卡牌样机。正式营会时应把身份牌与线索卡实体印制，营员各自秘密领取；网站不应在营员面前公开身份牌堆。</p>
+ ${M5G.drawn?`<div class="card" style="margin-top:12px;border-color:var(--accent)"><div class="eyebrow">抽到的身份样卡</div><h3 style="margin:4px 0">${M5G.drawn.name}</h3><p>${M5G.drawn.desc}</p><p><b>能力：</b>${M5G.drawn.skill}</p><p><b>个人委托：</b>${M5G.drawn.objective}</p></div>`:''}
+ <h3>候选守则牌（台长／工作人员视角）</h3><div class="card-hand">${M5_RULES.map(r=>`<div class="play-card ${revealed?'rule-'+(r.status==='valid'?'valid':r.status==='old'?'old':'fake'):''}"><span class="ctype">${r.id} · ${revealed?(r.status==='valid'?'有效':r.status==='old'?'过时':'伪造'):'状态封存'}</span><span class="cname">${r.title}</span><span class="ctext">${r.text}</span></div>`).join('')}</div>
+ <h3>行动牌样例</h3><div class="card-hand">${M5_TACTICS.map(c=>`<div class="play-card"><span class="ctype">${c.type}</span><span class="cname">${c.name}</span><span class="ctext">${c.desc}</span></div>`).join('')}</div>
+ </div>
+ <h2>回合机制（策略卡牌式）</h2>
+ <div class="panel">
+ <div class="card-stat"><div class="card"><span class="muted">每人行动回合</span><b>1次</b><span class="muted">约30秒</span></div><div class="card"><span class="muted">全场行动轮</span><b>20人</b><span class="muted">依座位顺序</span></div><div class="card"><span class="muted">主要目标</span><b>5选5</b><span class="muted">有效守则至少4张</span></div></div>
+ <ol class="l"><li><b>准备阶段：</b>每人领取1张身份牌、1张个人委托、1张线索牌及1张行动牌；身份与委托不可展示，线索可口述。</li><li><b>摸牌阶段：</b>轮到自己时，从行动牌堆抽1张；手牌上限3张，超出时弃至3张。</li><li><b>行动阶段：</b>每人可使用1张行动牌，或选择「公开线索／询问／暂不行动」。每张牌使用后弃置。</li><li><b>响应阶段：</b>被询问者可口述来源、时间与接收对象；不得强迫展示身份牌。查验结果由台长按卡牌说明公布。</li><li><b>讨论阶段：</b>20人完成一轮行动后，开放3至5分钟自由讨论，整理已核实、待核实及排除的候选守则。</li><li><b>投票阶段：</b>每人获得5枚选票，每张候选守则最多投1票；投给自己认为应进入广播的5张守则。全场汇总后，票数最高的5张入选。平票时由台长主持一次限时复核后再投票。</li><li><b>揭晓阶段：</b>台长公开10张守则的真伪、来源与版本，计算全体准确度，再结算个人委托。</li></ol>
+ </div>
+ <h2>45分钟流程</h2>
+ ${seg([['说明及发牌',5],['第一轮交流',10],['行动回合',10],['第二轮线索更新',8],['提案与辩论',7],['投票及揭晓',5]],['s1','s2','s3','s2','s4','s1'])}
+ <p class="muted" style="font-size:13px;margin-top:7px">建议营前一晚只发身份牌与个人委托，不进行夜间行动；正式45分钟游戏在第二天早上进行，保留睡眠时间。</p>
+ <h2>个人委托与计分</h2>
+ <ul class="l">${M5_OBJECTIVES.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <p>个人表现评分仍沿用：广播准确度30、信息核实行为20、表达与立场15、对共识的贡献20、承认或修正错误15。每组4人的个人分取平均，计入该组 Mission 5 分数。</p>
+ <h2>规则边界与裁判口径</h2>
+ <ul class="l"><li>不设淘汰、攻击、伤害或必须说谎的身份；所有人从开始到结束都能参与。</li><li>行动牌不能夺走他人身份牌、强制公开私人卡牌，或取消他人发言权。</li><li>玩家可以选择暂不公开手牌，但不得伪造工作人员签发的证据。</li><li>台长只确认卡牌规则和来源，不代替玩家决定投票。</li><li>任何人说「暂停」，立即停止游戏；安全守则永远有效，不参与真假机制。</li></ul>
+ <h2>工作人员营前准备</h2>
+ <ul class="l"><li>印制20张身份牌、20张个人委托、10张候选守则牌、至少30张行动牌及10张线索牌。</li><li>每张守则牌背面标注编号，正面印内容；工作人员另备真伪答案表。</li><li>台长与计分员使用同一份答案表；营员不得提前看到状态。</li><li>试玩时检查每张卡的效果是否清楚、是否可能让某位营员长期无事可做。</li></ul>
+ <h2>本版待测试事项</h2>
+ <ul class="l"><li>20人依序行动是否能在10分钟内完成；若超时，改为每组代表轮流使用行动牌，其余成员仍可自由交流。</li><li>行动牌数量及每人初始手牌数量是否平衡。</li><li>守则牌内容与身份线索是否能让营员通过交叉验证找出至少4张有效规则。</li></ul>
+ ${rub(5)}`;
+}
 /* M6 */
 let M6S={mode:'B',game:15,play:7,chg:2};
 function m6(){
@@ -580,9 +670,11 @@ const act={
  simEv(){sim.pend=EMERG[Math.floor(Math.random()*4)];simPush(`收到紧急事件「${sim.pend.n}」：需要 ${sim.pend.pts}点／至少${sim.pend.lo}人。`);m3draw()},
  simEm(a){if(simStart(sim.pend,sim.pend.id,+a.dataset.n))sim.pend=null;m3draw()},
  m4f(a){const v=+a.dataset.v;m4f=m4f===v?null:v;show()},m4g(a){m4g=+a.dataset.v;show()},
- m5n(a){const i=+a.dataset.i;M5S.n[i]=Math.max(0,M5S.n[i]+(+a.dataset.d));M5S.deck=[];M5S.drawn=null;show()},
- m5draw(){if(!M5S.deck.length)m5build();M5S.drawn=M5S.deck.pop();show()},
- m5reset(){m5build();M5S.drawn=null;show()},
+ m5count(a){const i=+a.dataset.i;M5G.counts[i]=Math.max(0,M5G.counts[i]+(+a.dataset.d));M5G.drawn=null;show()},
+ m5shuffle(){if(m5Count()===20){M5G.seed=(M5G.seed*9301+49297)%233280;m5Build();show()}},
+ m5identity(){if(!M5G.identityDeck.length)m5Build();m5DrawIdentity();show()},
+ m5tactic(){m5DrawTactic();show()},
+ m5reveal(){M5G.reveal=!M5G.reveal;show()},
  m6m(a){M6S.mode=a.dataset.v;show()},
  schD(a){schD=+a.dataset.v;schOpen=-1;show()},schO(a){const i=+a.dataset.i;schOpen=schOpen===i?-1:i;show()},
  stC(a){const v=+a.dataset.v;stC=stC===v?-1:v;show()},
