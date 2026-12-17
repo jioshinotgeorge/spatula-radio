@@ -18,8 +18,20 @@
 .vote-row input{width:68px}
 @media(max-width:460px){.card-stat{grid-template-columns:1fr 1fr}.play-card{min-height:120px}}
 
+/* Spotify-inspired visual refresh */
+:root{color-scheme:dark;--bg:#121212;--surface:#181818;--surface2:#242424;--ink:#F5F5F5;--muted:#B3B3B3;--line:#303030;--accent:#1DB954;--accent-ink:#071B0D;--teal:#1ED760;--ok:#1DB954;--warn:#F5C451}
+:root[data-theme="dark"]{--bg:#121212;--surface:#181818;--surface2:#242424;--ink:#F5F5F5;--muted:#B3B3B3;--line:#303030;--accent:#1DB954;--accent-ink:#071B0D;--teal:#1ED760;--ok:#1DB954;--warn:#F5C451;color-scheme:dark}
+body{background:var(--bg);color:var(--ink)}
+header.top,.top,.card,.panel,.rule{background:var(--surface)}
+.btn,.button,button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover,.button:hover{filter:brightness(1.08)}
+a{color:var(--teal)}
+.chip,.tag{border-color:var(--line)}
+.hero{background:linear-gradient(135deg,#1b1b1b 0%,#242424 65%,#12351f 100%);border:1px solid #303030}
+.lamp{background:var(--accent)!important;box-shadow:0 0 16px #1DB95488}
+::selection{background:#1DB954;color:#071B0D}
 </style></head><body>
-<title>锅铲电台企划预览</title>
+<title>锅铲电台｜注意事项 · Spotify Edition</title>
 <meta name="claude:search" content="《锅铲电台：注意事项》两天一夜中学生工委培训营企划书的互动预览网站。可以随机编组、模拟跑站人力点数、查看时间表与工作人员分工、录入各组分数，并核对待确认清单。风格为电台工作手册，类似规则怪谈主题的活动策划预览。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
@@ -196,12 +208,12 @@ const GROUPS=[['A','梵音组','BRAHMA'],['B','法音组','DHARMA'],['C','慧声
 const RULES=['收到任何通知，请先复述一遍，再执行。','播音期间，请保持安静。','若通知与守则册冲突，以通知为准。','若守则册与通知冲突，请先向上级确认。','电台没有第十三号档案柜。若你发现它，请通知台长；经确认可获得额外分数。','同一个节目不会同时出现两个版本。如发现，请保留较新的一份。','台长的广播永远有效。','药石后收到的特别通知，需要两人确认后才能执行。'];
 const SAFE='封底（永远有效）：安全守则不会被任何通知修改。若感到不舒服，请随时说「暂停」。';
 const MISSIONS=[
- {id:1,code:'MISSION 01',name:'LOST IN TRANSMISSION',zh:'沟通链',min:120,goals:['沟通','指令传达','聆听','信息确认','修正能力'],stage:'接收'},
- {id:2,code:'MISSION 02',name:'THE MISSING FILE',zh:'信息拼图',min:90,goals:['信息整合','主动表达','提问','确认理解'],stage:'协作'},
- {id:3,code:'MISSION 03',name:'THE UNEXPECTED REQUEST',zh:'跑站与资源',min:150,goals:['资源管理','优先级','职责分配','突发应变','口头汇报'],stage:'协作／判断'},
- {id:4,code:'MISSION 04',name:'THE GUEST',zh:'访谈',min:75,goals:['主持','提问','倾听','控场','信息整理'],stage:'判断'},
- {id:5,code:'MISSION 05',name:'THE RULE CONFLICT',zh:'守则会议',min:60,goals:['信息核实','表达立场','建立共识','承认错误'],stage:'判断'},
- {id:6,code:'MISSION 06',name:'THE EVENT RESCUE',zh:'活动补完',min:105,goals:['活动策划','创意','分工','时间管理','跨组反馈'],stage:'承担'}];
+ {id:1,code:'CHAPTER 01',name:'THE NUMBER YOU DIALED IS CURRENTLY UNAVAILABLE',zh:'嘈杂的声音',min:90,goals:['沟通','指令传达','聆听','信息确认','修正能力'],stage:'接收'},
+ {id:2,code:'CHAPTER 02',name:'FILE 101',zh:'档案101',min:90,goals:['信息整合','主动表达','提问','确认理解'],stage:'协作'},
+ {id:3,code:'CHAPTER 03',name:'ONE CALL AWAY',zh:'随叫随到',min:150,goals:['资源管理','优先级','职责分配','突发应变','口头汇报'],stage:'协作／判断'},
+ {id:4,code:'CHAPTER 04',name:'YOU = CORRECT',zh:'你说得对',min:135,goals:['主持','提问','倾听','控场','信息整理'],stage:'判断'},
+ {id:5,code:'CHAPTER 05',name:'GOT ASSASSIN',zh:'来人护驾',min:150,goals:['信息核实','表达立场','建立共识','承认错误'],stage:'判断'},
+ {id:6,code:'CHAPTER 06',name:'RADIO FEVER',zh:'电台发烧友',min:150,goals:['活动策划','创意','分工','时间管理','跨组反馈'],stage:'承担'}];
 const RUBRIC={
  1:[['模型准确度与拼接结果',35],['指令传递准确度',25],['团队协调与角色纪律',20],['通讯中断及系统错误应变',20]],
  2:[['第一轮还原准确度',30],['信息分享质量',25],['讨论与整合',20],['第二轮修正',25]],
@@ -356,7 +368,7 @@ function vTeams(){
 
 /* ---------- Mission 通用 ---------- */
 function rub(m){const R=RUBRIC[m];return `<h2>评分表 ${NOTE_NEW[m]?tag('new'):tag('keep')}</h2>${tbl(['评分项目','建议分数'],[...R.map(r=>[r[0],r[1]]),['<b>总分</b>','<b>100</b>']])}${m===5?'<p class="muted" style="font-size:13px;margin-top:8px">个人分，各组取4人平均分后计入小组总分。</p>':''}`}
-function mhead(m){const x=MISSIONS[m-1];return `<div class="mh"><span class="code">${x.code}</span><h1>${x.name}</h1></div><p class="muted" style="margin:4px 0 0">${x.zh}｜建议时长 ${x.min} 分钟｜阶段：${x.stage}</p><div class="goal">${x.goals.map(g=>`<span>${g}</span>`).join('')}</div>`}
+function mhead(m){const x=MISSIONS[m-1];return `<div class="mh"><span class="code">${x.code} · MISSION ${String(m).padStart(2,'0')}</span><h1>${x.name}</h1></div><p class="muted" style="margin:4px 0 0">${x.zh}｜建议时长 ${x.min} 分钟｜阶段：${x.stage}</p><div class="goal">${x.goals.map(g=>`<span>${g}</span>`).join('')}</div>`}
 function vMission(m){
  const nav=`<p style="margin-top:28px;display:flex;justify-content:space-between;gap:10px">${m>1?`<a href="#mission-${m-1}">← Mission ${m-1}</a>`:'<span></span>'}${m<6?`<a href="#mission-${m+1}">Mission ${m+1} →</a>`:'<a href="#schedule">看时间表 →</a>'}</p>`;
  return mhead(m)+[null,m1,m2,m3,m4,m5,m6][m]()+nav;
