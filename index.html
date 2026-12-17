@@ -1,188 +1,296 @@
-<!doctype html>
-<html lang="zh-Hans">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>锅铲电台｜注意事项・完整企划</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>锅铲电台｜互动企划</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Mission 5 original card-game system */
+.card-hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.play-card{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;text-align:left;min-height:132px;display:flex;flex-direction:column;gap:7px;cursor:pointer;color:var(--ink)}
+.play-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.play-card .ctype{font:500 10px var(--f-mono);letter-spacing:.12em;color:var(--accent)}
+.play-card .cname{font:700 17px var(--f-disp);line-height:1.25}
+.play-card .ctext{font-size:12px;color:var(--muted);line-height:1.5}
+.play-card.rule-valid{border-top:4px solid var(--ok)}
+.play-card.rule-old{border-top:4px solid var(--warn)}
+.play-card.rule-fake{border-top:4px solid var(--accent)}
+.play-card.back{background:repeating-linear-gradient(135deg,var(--surface2),var(--surface2) 8px,var(--surface) 8px,var(--surface) 16px);justify-content:center;align-items:center;text-align:center}
+.card-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card-stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card-stat .card{padding:10px}
+.card-stat b{display:block;font:500 22px var(--f-mono)}
+.vote-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.vote-row input{width:68px}
+@media(max-width:460px){.card-stat{grid-template-columns:1fr 1fr}.play-card{min-height:120px}}
+
+
+
+/* Layout: sticky station header + tuner-style nav, single column workbook pages with cards and instruments */
+:root{
+  --bg:#EDF1F2; --surface:#FFFFFF; --surface2:#E3EAEC; --ink:#14232B; --muted:#586A72; --line:#CBD6DA;
+  --accent:#C93A25; --accent-ink:#FFFFFF; --teal:#1F6F7A; --ok:#1B7A58; --warn:#9A6410;
+  --f-disp:"Noto Serif SC","Songti SC",serif; --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--f-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font:900 18px var(--f-disp);letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.lamp{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.onair{font:500 11px var(--f-mono);letter-spacing:.14em;color:var(--accent);border:1px solid var(--accent);padding:1px 6px;border-radius:3px}
+.sp{flex:1}
+.ibtn{font:500 12px var(--f-mono);color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+nav.tuner{display:flex;gap:2px;overflow-x:auto;padding-bottom:0;scrollbar-width:thin}
+nav.tuner a{flex:none;padding:9px 12px;font-size:13px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tuner a small{font:400 10px var(--f-mono);display:block;line-height:1;opacity:.8;margin-bottom:2px}
+nav.tuner a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+nav.tuner a:hover{color:var(--ink)}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}.timeline .tl{background:var(--surface2);border:1px dashed var(--line);border-radius:8px;padding:10px 8px;min-height:84px;display:flex;flex-direction:column;gap:3px}.timeline .tl small{font-size:11px;color:var(--muted)}@media(max-width:600px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+main{padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-disp);line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:22px;margin:36px 0 12px}
+h3{font-size:16px;margin:20px 0 8px}
+p{margin:0 0 10px}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+.muted{color:var(--muted)}
+.hero h1{font-size:clamp(30px,6vw,52px);font-weight:900;margin:6px 0 10px}
+.hero .sub{font-size:17px;color:var(--muted);max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:22px 0}
+.facts div{background:var(--surface);padding:12px 14px}
+.facts b{display:block;font:500 24px var(--f-mono);font-variant-numeric:tabular-nums}
+.facts span{font-size:12px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.rule{border-left:4px solid var(--accent);background:var(--surface);padding:16px 18px;border-radius:0 10px 10px 0;border:1px solid var(--line);border-left:4px solid var(--accent)}
+.rule .no{font:500 12px var(--f-mono);color:var(--accent);letter-spacing:.1em}
+.rule .tx{font:700 20px/1.5 var(--f-disp);margin:6px 0 12px;min-height:3em}
+.btn{font:500 13px var(--f-body);background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+.btn.alt{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.ibtn:focus-visible,.chip:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 13px var(--f-body);background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-block;font:500 11px var(--f-mono);padding:1px 7px;border-radius:3px;border:1px solid currentColor;vertical-align:1px;white-space:nowrap}
+.tag+.tag{margin-left:4px}.t-new{color:var(--teal)}.t-fix{color:var(--warn)}.t-ask{color:var(--accent)}.t-keep{color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:500 12px var(--f-mono);letter-spacing:.06em;color:var(--muted);background:var(--surface2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.mh{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.mh .code{font:500 13px var(--f-mono);color:var(--accent);letter-spacing:.14em}
+.mh h1{font-size:clamp(24px,4.5vw,36px);font-weight:900}
+.goal{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.goal span{font-size:12px;background:var(--surface2);border:1px solid var(--line);padding:2px 10px;border-radius:999px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+summary{cursor:pointer;padding:11px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font:500 16px var(--f-mono);color:var(--muted)}
+details[open] summary::after{content:"−"}
+details>div{padding:0 16px 14px}
+ul.l{margin:6px 0 10px;padding-left:1.2em}ul.l li{margin:3px 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
+.panel>h3:first-child{margin-top:0}
+.notice{font:500 14px/1.6 var(--f-mono);background:#0C1417;color:#8EF0B0;border-radius:8px;padding:12px 14px;border:1px solid #1D3A33}
+.notice b{color:#FFC76B}
+.seg{display:flex;height:30px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.seg div{display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink);min-width:0;overflow:hidden;white-space:nowrap;border-right:1px solid var(--surface)}
+.s1{background:color-mix(in srgb,var(--teal) 28%,var(--surface))}.s2{background:color-mix(in srgb,var(--accent) 30%,var(--surface))}.s3{background:color-mix(in srgb,var(--ok) 26%,var(--surface))}.s4{background:color-mix(in srgb,var(--warn) 28%,var(--surface))}.s5{background:var(--surface2)}
+.ruler{position:relative;height:18px;font:400 10px var(--f-mono);color:var(--muted)}
+.ruler i{position:absolute;top:0;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.clock{font:500 40px var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.chain{display:grid;grid-template-columns:1fr 38px 1fr 38px 1fr;gap:6px;align-items:center;text-align:center}
+.node{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px 6px;font-size:13px}
+.node b{display:block;font-size:14px}
+.node.see{border-color:var(--teal)}
+.arrow{font:500 18px var(--f-mono);color:var(--accent)}
+.pts{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;max-width:440px}
+.pt{aspect-ratio:1;border-radius:4px;border:1px solid var(--line);background:var(--surface2)}
+.pt.use{background:var(--accent);border-color:var(--accent)}
+.pt.off{opacity:.15}
+.ppl{display:flex;gap:8px}
+.pp{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:500 12px var(--f-mono);background:var(--surface2)}
+.pp.use{background:var(--teal);color:#fff;border-color:var(--teal)}
+.alert{border:1px solid var(--accent);border-radius:8px;padding:10px 14px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.log{font:400 12.5px/1.7 var(--f-mono);max-height:150px;overflow:auto;color:var(--muted);margin:0;padding:0;list-style:none}
+.log li::before{content:"› ";color:var(--accent)}
+.row2{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=number],textarea,select{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:0}
+textarea{width:100%;min-height:110px;font-family:var(--f-mono);font-size:13px}
+input[type=range]{accent-color:var(--accent);width:100%}
+.sc input{width:64px;text-align:right}
+.bargrid{display:grid;grid-template-columns:90px 1fr 56px;gap:8px;align-items:center;font-size:13px}
+.bar1{height:14px;background:var(--surface2);border-radius:4px;overflow:hidden}.bar1 i{display:block;height:100%;background:var(--teal)}
+.bar1.first i{background:var(--accent)}
+.tl{display:grid;gap:6px}
+.tlr{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;font:inherit;color:inherit;width:100%}
+.tlr .tm{font:500 13px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.tlr .tt{font-weight:700}
+.dur{height:6px;border-radius:3px;margin-top:6px;background:var(--teal);max-width:100%}
+.dur.m{background:var(--accent)}.dur.e{background:var(--line)}
+.tlr .more{display:none;margin-top:8px;font-weight:400;color:var(--muted);font-size:13.5px}
+.tlr[aria-expanded="true"] .more{display:block}
+.hl{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+th[data-act]{cursor:pointer}
+.prog{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
+.ck{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.ck input{margin-top:5px;accent-color:var(--ok)}
+.ck.done span{color:var(--muted);text-decoration:line-through}
+.flip{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.blur{filter:blur(5px);user-select:none}
+.radar{width:100%;max-width:240px}
+.sr{position:absolute;left:-9999px}
+@media (max-width:760px){
+  .g3,.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,1fr)}
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .chain{grid-template-columns:1fr 24px 1fr 24px 1fr}.chain .node{font-size:11.5px;padding:8px 3px}
+  .tlr{grid-template-columns:1fr;gap:2px}
+  .bargrid{grid-template-columns:70px 1fr 48px}
+}
+@media (max-width:460px){.g3,.g4,.g5{grid-template-columns:minmax(0,1fr)}.onair{display:none}}
+@media (prefers-reduced-motion:reduce){.lamp{animation:none}}
+</style>
 <style>
-:root{--bg:#fff;--fg:#111;--muted:#666;--line:#ddd;--soft:#f5f5f5;--black:#111;--white:#fff;--radius:12px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Noto Sans SC","Microsoft YaHei",sans-serif}
-a{color:inherit}header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}.bar{max-width:1080px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:14px}.brand{font-weight:800;letter-spacing:.04em}.onair{font:11px ui-monospace,monospace;border:1px solid #111;padding:2px 7px;border-radius:3px}.grow{flex:1}.print{background:#111;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}nav{max-width:1080px;margin:auto;padding:0 16px 10px;display:flex;gap:6px;overflow:auto}nav a{text-decoration:none;white-space:nowrap;color:#555;font-size:12px;padding:5px 9px;border:1px solid transparent;border-radius:5px}nav a:hover{border-color:#aaa;color:#111}
-.wrap{max-width:920px;margin:auto;padding:28px 20px 80px}.hero{padding:38px 0 30px;border-bottom:2px solid #111}.eyebrow{font:11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#555}.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.08;letter-spacing:-.04em;margin:12px 0}.hero .subtitle{font-size:18px;color:#555}.hero p{max-width:650px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}.stat{background:var(--soft);padding:12px;border-radius:8px}.stat b{display:block;font-size:23px}.stat span{font-size:12px;color:#666}
-section{padding-top:30px}h2{font-size:25px;line-height:1.3;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid #bbb}h3{font-size:18px;margin:22px 0 8px}h4{font-size:15px;margin:15px 0 5px}.muted{color:var(--muted)}.lead{font-size:17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box{border:1px solid var(--line);border-radius:var(--radius);padding:15px;background:#fff}.box.soft{background:var(--soft)}.tag{display:inline-block;font:11px ui-monospace,monospace;border:1px solid #bbb;border-radius:4px;padding:2px 6px;margin:0 5px 5px 0;color:#444}.chapter{border:1px solid #ccc;border-radius:12px;margin:14px 0;overflow:hidden}.chapter summary{cursor:pointer;list-style:none;padding:16px;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center}.chapter summary::-webkit-details-marker{display:none}.chapter summary:after{content:'＋';font-size:20px;color:#555}.chapter[open] summary:after{content:'−'}.num{font:12px ui-monospace,monospace;color:#666}.chapter-title{font-size:18px;font-weight:800}.en{display:block;font-size:12px;color:#666;font-weight:500;margin-top:2px}.duration{font:11px ui-monospace,monospace;border:1px solid #ccc;padding:3px 7px;border-radius:4px;white-space:nowrap}.chapter-body{padding:0 18px 18px 70px;border-top:1px solid #eee}.chapter-body ul{padding-left:20px;margin:6px 0}.meaning{border-left:3px solid #111;padding:9px 12px;background:#f5f5f5;margin:12px 0}.callout{border:1px solid #111;padding:14px;border-radius:8px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e5e5e5;vertical-align:top}th{background:#f3f3f3;font-weight:700}tr:last-child td{border-bottom:0}.timeline-day{display:grid;grid-template-columns:1fr 1fr;gap:14px}.day{border:1px solid var(--line);border-radius:10px;padding:14px}.event{display:grid;grid-template-columns:68px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #eee}.event:last-child{border-bottom:0}.time{font:12px ui-monospace,monospace;color:#555}.check{padding-left:0;list-style:none}.check li{padding:5px 0;border-bottom:1px solid #eee}.check li:before{content:'□';margin-right:9px}.pending{background:#f4f4f4;border:1px dashed #999;padding:12px;border-radius:8px}.footer{margin-top:50px;padding-top:15px;border-top:1px solid #bbb;color:#666;font-size:12px}
-@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.timeline-day{grid-template-columns:1fr}.chapter summary{grid-template-columns:32px 1fr auto;padding:13px}.chapter-body{padding:0 14px 15px}.wrap{padding:20px 15px 60px}.hero{padding-top:25px}}
-@media print{header,nav,.print{display:none!important}.wrap{max-width:none;padding:0}.chapter{break-inside:avoid}.chapter:not([open]) .chapter-body{display:block}body{font-size:12px}.hero{padding-top:0}}
-
-/* Interactive workspace */
-.tools{position:sticky;top:92px;z-index:8;background:rgba(255,255,255,.97);border:1px solid #ddd;border-radius:10px;padding:10px;margin:18px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tools input{flex:1;min-width:180px;border:1px solid #ccc;border-radius:6px;padding:9px 11px;font:inherit}
-.tools button,.mini-btn{background:#fff;border:1px solid #aaa;border-radius:6px;padding:8px 11px;cursor:pointer;font:inherit;font-size:13px}
-.tools button:hover,.mini-btn:hover{background:#111;color:#fff;border-color:#111}
-.progress{height:5px;background:#eee;border-radius:8px;overflow:hidden;flex-basis:100%}.progress span{display:block;height:100%;width:0;background:#111;transition:width .2s}
-.tool-status{font-size:12px;color:#666;white-space:nowrap}
-.chapter-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.task-checks{border:1px dashed #bbb;border-radius:8px;padding:12px;margin:14px 0;background:#fafafa}
-.task-checks h4{margin:0 0 8px}
-.task-checks label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px}
-.task-checks input{margin-top:5px;accent-color:#111}
-.task-checks label.done span{text-decoration:line-through;color:#888}
-.notes{border:1px solid #ddd;border-radius:10px;padding:14px;margin:22px 0}
-.notes textarea{width:100%;min-height:110px;border:1px solid #ccc;border-radius:6px;padding:10px;font:14px/1.6 inherit;resize:vertical}
-.notes .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.rotation-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
-.rotation-tools select{padding:8px;border:1px solid #bbb;border-radius:6px;background:#fff}
-.rotation-table td.active-cell{background:#111;color:#fff;font-weight:700}
-.hidden-by-search{display:none!important}
-@media(max-width:650px){.tools{top:84px}.tool-status{width:100%}}
-@media print{.tools,.chapter-actions,.task-checks,.notes,.rotation-tools{display:none!important}}
-
+.hero .sub{max-width:72ch}
+.callout{background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:13px 15px;margin:12px 0}
+.kicker{font:500 11px var(--f-mono);letter-spacing:.12em;color:var(--teal)}
+.statline{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0}
+.statline .card b{font:500 22px var(--f-mono);display:block}
+.task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.task-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:15px}
+.task-card .en{font:500 11px var(--f-mono);letter-spacing:.08em;color:var(--accent)}
+.task-card h3{margin:4px 0 8px}
+.checklist label{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.checklist label:last-child{border-bottom:0}
+.checklist input{margin-top:5px;accent-color:var(--accent)}
+.checklist label.done span{text-decoration:line-through;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.toolbar input,.toolbar select,.field{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+.toolbar input{flex:1;min-width:180px}
+.progress{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:8px 0}
+.progress>span{display:block;height:100%;background:var(--accent);width:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:11px;color:var(--muted);margin:2px}
+.mission-head{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.mission-head .code{font:500 12px var(--f-mono);color:var(--accent);letter-spacing:.12em}
+.mission-head h1{font:900 clamp(25px,4.5vw,38px) var(--f-disp);line-height:1.3}
+.notearea{width:100%;min-height:130px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:14px/1.7 var(--f-body)}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:650px){.task-grid,.two-col{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}}
+@media print{header.top,.toolbar,.no-print{display:none!important}body{background:white;color:black}.wrap{max-width:none}.card,.panel,.task-card{break-inside:avoid}}
 </style>
 </head><body>
-<header><div class="bar"><div class="brand">锅铲电台</div><span class="onair">ON AIR / PLANNING FILE</span><span class="grow"></span><button class="print" onclick="window.print()">打印 / PDF</button></div><nav>
-<a href="#overview">企划概览</a><a href="#story">剧情主线</a><a href="#chapters">六大任务</a><a href="#broadcast">广播剧情</a><a href="#teams">分组</a><a href="#rules">总规则</a><a href="#schedule">时间表</a><a href="#workspace">互动工作区</a><a href="#pending">待确认</a>
-</nav></header>
-<main class="wrap">
-<div class="hero"><div class="eyebrow">Two-day-one-night · Buddhist camp committee training</div><h1>锅铲电台</h1><div class="subtitle">《注意事项》｜中学生佛学生活营工委培训企划</div><p class="muted">一档迟迟未能播出的节目，六个待解决的任务，以及一群必须学会彼此协作的新进电台工作人员。</p><div class="stats"><div class="stat"><b>2D1N</b><span>两天一夜</span></div><div class="stat"><b>20</b><span>预计营员人数</span></div><div class="stat"><b>5 × 4</b><span>五组，每组四人</span></div><div class="stat"><b>6</b><span>章节任务</span></div></div></div>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#home"><span class="lamp" aria-hidden="true"></span>锅铲电台</a>
+      <span class="onair">ON AIR</span><span class="sp"></span>
+      <button class="ibtn" id="themeBtn" type="button">明/暗</button>
+      <button class="ibtn" type="button" onclick="window.print()">打印</button>
+    </div>
+    <nav class="tuner" id="nav" aria-label="页面导航"></nav>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
 
-<div class="tools" aria-label="企划互动工具">
-  <input id="planSearch" type="search" placeholder="搜索章节、玩法、规则或培训意义…" aria-label="搜索企划内容">
-  <button type="button" id="expandAll">展开全部</button>
-  <button type="button" id="collapseAll">收起全部</button>
-  <button type="button" id="clearSearch">清除搜索</button>
-  <span class="tool-status" id="progressText">任务准备进度：0 / 6</span>
-  <div class="progress"><span id="progressBar"></span></div>
-</div>
-
-<section id="overview"><h2>01｜企划概览</h2><div class="grid"><div class="box"><h3>活动目标</h3><ul><li>建立团队凝聚力与互信。</li><li>训练沟通、表达及主持能力。</li><li>提升判断、应变与任务分配能力。</li><li>培养独立行动及承担责任的意识。</li><li>理解不同岗位之间的关系与整体运作。</li></ul></div><div class="box"><h3>整体设计原则</h3><ul><li>以剧情串联六项任务，任务本身承担培训目的。</li><li>透过体验、复盘及总结，把游戏行为转化为学习。</li><li>营员不使用手机；如需电子设备，由工委安排少量电脑。</li><li>剧情不设置单一绝对反派，重点在于团队中的疏忽如何累积。</li></ul></div></div></section>
-<section id="story"><h2>02｜剧情主线</h2><p class="lead">营员成为锅铲电台的新进工作人员，接手一档一直无法播出的特别节目。</p><div class="box soft"><h3>故事起点</h3><p>电台留下了一批未整理的档案、一套故障的讯号装置，以及关于特别节目母带失踪的零碎记录。新进工作人员必须完成六项工作，逐步修复电台并找出节目无法播出的原因。</p></div><h3>明线：六项工作逐步推进</h3><ol><li>修复电台核心装置。</li><li>整理旧档案，重建母带失踪经过。</li><li>处理临时工作与突发事件。</li><li>访谈相关人员，筛选录音证词。</li><li>面对电台内部的身份与立场冲突。</li><li>完成电台各岗位工作，并整合最终节目。</li></ol><h3>暗线：六个逐渐浮现的问题</h3><div class="table-wrap"><table><thead><tr><th>章节</th><th>暗线问题</th></tr></thead><tbody><tr><td>嘈杂的声音</td><td>通知在传递过程中遗漏重要内容。</td></tr><tr><td>档案101</td><td>错误时间被当成正确时间，后续工作沿用错误版本。</td></tr><tr><td>随叫随到</td><td>所有人忙于回应，却没有分清事情的轻重缓急。</td></tr><tr><td>你说得对</td><td>选择性透露事实，资讯未经核实便被接受。</td></tr><tr><td>来人护驾</td><td>每个人保护自己的立场，逐渐各自为战。</td></tr><tr><td>电台发烧友</td><td>每个人完成自己的部分，却没有把成果整合起来。</td></tr></tbody></table></div><div class="callout" style="margin-top:15px"><b>最终反转</b><p>一直寻找的未播出节目，其实就是营员正在经历的这场佛学生活营。节目记录的不是某一个人的错误，而是每一次沟通、选择、合作与承担。</p></div></section>
-<section id="chapters"><h2>03｜六大章节与任务设计</h2><p class="muted">点击章节展开内容。任务时长包含讲解、执行及总结。</p>
-<details class="chapter" open><summary><span class="num">01</span><span class="chapter-title">嘈杂的声音<span class="en">The Number You Dialed Is Currently Unavailable</span></span><span class="duration">90 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 1</span><span class="tag">沟通与指令</span><h3>任务故事</h3><p>电台的讯号维修机器人发生故障，需要各组根据有限且不完整的图纸，分别制作不同模块，最后组合成完整装置。</p><h3>玩法与岗位</h3><ul><li>五组分别负责机器人不同模块，最后在中央组合。</li><li><b>Observer：</b>观察图纸并掌握资料。</li><li><b>Communicator：</b>把图纸资讯传递给Builder。</li><li><b>Builder：</b>负责搭建，过程中不能说话或回应。</li><li><b>Coordinator：</b>可查看图纸与模型、与其他组协调，并使用对讲机。</li><li>五组图纸分别设置不同缺漏：A组没有颜色标记；B组只有轮廓、没有尺寸；C组负责部分缺少若干方块；D组部分方块没有编号；E组缺少方向及连接提示。</li>
-<li>各组只掌握自己的模块资料；最终必须把五个模块放到中央区域组合，不能只顾完成本组部分。</li><li>Coordinator可与其他组Coordinator交换资讯；每次对讲机最多30秒，每组每轮最多联系两组，不可直接交换图纸。</li></ul><h3>检查重点</h3><ul><li>检查机器人结构是否稳固、模块是否接合。</li><li>核对颜色、方向、尺寸、方块数量及编号。</li><li>确认各组有没有交换关键资讯，而不是自行猜测。</li><li>可加入「系统错误：部分红色方块被误标为白色」等修正通知，观察团队能否重新核对。</li></ul><div class="meaning"><b>培训意义</b><br>训练清楚下达指令、完整接收讯息、主动确认及跨组沟通。听见不代表理解，传达也不代表对方正确接收。</div><p><b>复盘重点：</b>当资讯不完整时，有没有主动确认？有没有把重要细节遗漏？</p></div></details>
-<details class="chapter"><summary><span class="num">02</span><span class="chapter-title">档案101<span class="en">File 101</span></span><span class="duration">90 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 2</span><span class="tag">资讯整理与主动交流</span><h3>任务故事</h3><p>特别节目母带失踪，电台留下不同人员、地点、时间与事件的档案。各组必须透过分散的资料，重建事件经过。</p><h3>玩法与规则</h3><ul><li>档案分为时间卡、人物卡、地点卡、事件卡及证据卡。</li><li>各组成员持有不同卡片，卡片中混合真实、错误或不完整资讯。</li><li>不可直接交换卡片，只能透过口头描述与分享资料。</li><li>先完成初步拼接，再发放新的档案或时间记录。</li><li>发现错误时间后，重新排列时间线并核对证据。</li><li>最终将资料贴在大型时间线上，重建完整事件。</li></ul><h3>档案包配置（讨论方案）</h3><ul><li>每组可配置约50张档案卡，分为时间、人物、地点、事件、证据五类，每类约10张。</li><li>每位成员分到混合资料，包含真实、错误、重复或不完整资讯；卡片不能直接交给其他成员。</li><li>阶段一：先根据现有资料建立初步时间线。</li><li>阶段二：发放补充档案或新的时间记录，制造需要重新核对的关键点。</li><li>阶段三：揭露时间记录错误，团队必须修正排序，并说明采用哪些证据。</li></ul><p class="muted">卡片数量与具体内容属于讨论方案，制作前仍需编写完整答案及干扰资讯。</p><h3>资料整理方向</h3><ul><li>区分事实、推测与不确定资讯。</li><li>核对时间、人物、地点及证据来源。</li><li>主动分享自己掌握的内容，不等待别人询问。</li><li>发现矛盾时先核实，不急着下结论。</li></ul><div class="meaning"><b>培训意义</b><br>训练主动沟通、表达、资料分类、交叉核对与建立共同理解。完整答案通常不在某一个人手上。</div><p><b>复盘重点：</b>有没有主动分享？有没有把推测当事实？团队如何确认最终版本？</p></div></details>
-<details class="chapter"><summary><span class="num">03</span><span class="chapter-title">随叫随到<span class="en">One Call Away</span></span><span class="duration">150 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 3</span><span class="tag">分工、配合与优先顺序</span><h3>任务故事</h3><p>电台同时收到固定工作与突发通知。各组必须在有限人力资源下安排任务，并应对临时变化。</p><h3>资源规则（已确认）</h3><ul><li>每组拥有<b>8点人力资源</b>（已确认，取代旧版10点）。</li><li>每项任务至少安排2人，依任务成本锁定相应点数。</li><li>成员被安排执行任务期间，不能同时参加其他任务。</li><li>完成任务或正式撤回后，相关人力点才释放。</li><li>突发事件会要求团队重新判断优先级及调配人手。</li></ul><h3>固定任务站（当前设计）</h3><div class="table-wrap"><table><thead><tr><th>站点</th><th>任务内容</th><th>人力成本</th></tr></thead><tbody><tr><td>档案整理室</td><td>拼图</td><td>3点</td></tr><tr><td>讯号室</td><td>绳索雷射障碍</td><td>3点</td></tr><tr><td>节目制作室</td><td>数独＋象棋残局</td><td>4点</td></tr><tr><td>器材室</td><td>结构承重与轻微摇晃测试（使用安全材料）</td><td>4点</td></tr><tr><td>咨询柜台</td><td>找不同</td><td>3点</td></tr></tbody></table></div><h3>突发事件（当前设计）</h3><ul><li>场地问题：搬运物资至新位置（6点）。</li><li>重要资料失踪：派员到指定区域寻档（5点）。</li><li>工作人员缺席：接手站点工作（6点）。</li><li>错误通知已发：派员到各站更正（5点）。</li></ul><p>每组至少遇到两次突发事件。活动范围须预先划定；禁止在楼梯、湿滑地面及车辆通道奔跑。</p><h3>判断框架</h3><ul><li><b>Must do：</b>不处理会影响安全、基本运作或任务继续。</li><li><b>Should do：</b>对目标有帮助，但可以安排先后。</li><li><b>Want to do：</b>个人想做或偏好做，但当前并非必要。</li></ul><div class="meaning"><b>培训意义</b><br>训练分工、协调、资源管理与优先级判断。不是所有事情都能同时完成，懂得取舍才是真正的协调能力。</div><p><b>复盘重点：</b>团队如何决定先做什么？资源不足时如何协商、撤回或重新分配？</p></div></details>
-<details class="chapter"><summary><span class="num">04</span><span class="chapter-title">你说得对<span class="en">You = Correct</span></span><span class="duration">135 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 4</span><span class="tag">观察、聆听与辨别</span><h3>任务故事</h3><p>工作人员必须调查母带失踪事件，访谈五位相关人士，并从录音中筛选有用证词。</p><h3>五位NPC</h3><ul><li><b>热心前辈：</b>健谈、热心，提供大量但不全相关的内容。</li><li><b>冷淡主管：</b>严谨保守，只回答被问到的问题。</li><li><b>质疑者：</b>不轻易相信别人，会反驳其他证词。</li><li><b>紧张新人：</b>记得事情但容易说错细节。</li><li><b>神秘嘉宾：</b>谨慎沉默，知道重要资讯但不主动透露。</li></ul><h3>访谈规则</h3><ul><li>每组4人：Interviewer、Co-host、Note-taker、Producer。</li><li>五轮访谈；每轮12分钟（准备2分钟、调查7分钟、整理及换场3分钟）。</li><li>访谈需录音，之后筛选有效证词、闲聊、重复、不完整回答、矛盾及误解片段。</li><li>每组提交3段有效片段、1段争议片段、1段待确认片段，交给Mission 6使用。</li>
-<li>整理片段时标注人物、谈话主题及为何归类，避免只凭个人感觉删选。</li></ul><h3>提问与核实</h3><ul><li>使用开放式、确认式、追问式及比较式问题。</li><li>留意事实、遗漏、前后矛盾与未经证实的推测。</li><li>不要单凭紧张、停顿或眼神判断一个人说谎。</li><li>核对时间、人物、来源及其他证据。</li></ul><div class="meaning"><b>培训意义</b><br>训练提问、聆听、观察与辨别。听见不代表理解，看到不代表知道，判断前必须收集足够资讯。</div><p class="muted">五轮访谈合计约60分钟；135分钟任务时段还需容纳任务说明、访谈准备、录音整理、片段筛选及总结，具体分配留待执行版确认。</p><p><b>复盘重点：</b>有没有问到关键问题？有没有因为对方说得肯定就直接相信？</p></div></details>
-<details class="chapter"><summary><span class="num">05</span><span class="chapter-title">来人护驾<span class="en">Got Assassin</span></span><span class="duration">150 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 5</span><span class="tag">独立行动与承担选择</span><h3>任务故事</h3><p>电台内部出现不同立场。工作人员必须在隐藏身份、有限手牌及角色技能下，判断谁值得信任、何时行动，以及如何承担选择的后果。</p><h3>隐藏身份配置（暂定）</h3><div class="table-wrap"><table><thead><tr><th>阵营身份</th><th>游戏称呼</th><th>人数</th><th>身份状态</th></tr></thead><tbody><tr><td>主公</td><td>主播</td><td>1</td><td>公开身份</td></tr><tr><td>忠臣</td><td>幕后</td><td>5</td><td>隐藏身份</td></tr><tr><td>反贼</td><td>黑粉</td><td>11</td><td>隐藏身份</td></tr><tr><td>内奸</td><td>坤粉</td><td>3</td><td>隐藏身份</td></tr><tr><th>合计</th><th></th><th>20</th><th></th></tr></tbody></table></div><h3>岗位角色（角色牌与身份牌分开）</h3><ul><li>主持人</li><li>制作人</li><li>情报员</li><li>场务员</li></ul><p><b>身份人数为暂定配置：</b>1主播（主公）、5幕后（忠臣）、11黑粉（反贼）、3坤粉（内奸），合计20人。</p><p>岗位技能、HP、卡牌比例、每轮流程、胜利条件及六轮结束判定，均保留为后续细化项目。本版依照目前决定，暂不展开具体玩法规则。</p><h3>目前讨论过的机制方向</h3><ul><li>以HP及手牌进行回合制卡牌对抗。</li><li>角色岗位拥有不同能力，身份阵营保持隐藏。</li><li>前置任务表现可能影响Mission 5的角色奖励，具体方式待定。</li><li>被淘汰者进入「静音频道」成为观察员，不再影响游戏，可记录过程供复盘。</li></ul><div class="meaning"><b>培训意义</b><br>团队合作之外，个人也必须具备独立判断与行动能力。理解自己的角色、评估风险、主动寻找方法，并为自己的选择负责。</div><p><b>复盘重点：</b>有没有只等待别人指示？有没有理解自己的责任与行动后果？</p></div></details>
-<details class="chapter"><summary><span class="num">06</span><span class="chapter-title">电台发烧友<span class="en">Radio Fever</span></span><span class="duration">150 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 6</span><span class="tag">岗位责任与成果整合</span><h3>任务故事</h3><p>电台进入最终制作阶段。每组必须轮流完成不同岗位的实际工作，最后把各岗位成果整合成一档完整节目。</p><h3>五个工作站</h3><div class="table-wrap"><table><thead><tr><th>站点</th><th>工作内容</th></tr></thead><tbody><tr><td>动态游戏</td><td>完善动态游戏设计，测试流程与规则。</td></tr><tr><td>静态游戏</td><td>完善静态游戏设计，测试题目与玩法。</td></tr><tr><td>备菜下厨</td><td>分工洗菜、切菜、下厨及餐具整理。</td></tr><tr><td>场地整理</td><td>辨认需整理区域、寻找道具、分工打扫与归位。</td></tr><tr><td>剪辑</td><td>使用Mission 4筛选片段，结合前一天记忆剪辑故事并撰写文案。</td></tr></tbody></table></div><h3>五组轮换表（每站30分钟）</h3>
-<div class="rotation-tools"><label for="groupSelect">查看组别：</label><select id="groupSelect"><option>梵音</option><option>法音</option><option>慧声</option><option>慈声</option><option>觉音</option></select><span class="muted" id="rotationSummary">选择组别查看五轮站点安排。</span></div>
-<div class="table-wrap"><table><thead><tr><th>轮次</th><th>梵音</th><th>法音</th><th>慧声</th><th>慈声</th><th>觉音</th></tr></thead><tbody><tr><td>1</td><td>动态</td><td>静态</td><td>厨房</td><td>场地</td><td>剪辑</td></tr><tr><td>2</td><td>静态</td><td>厨房</td><td>场地</td><td>剪辑</td><td>动态</td></tr><tr><td>3</td><td>厨房</td><td>场地</td><td>剪辑</td><td>动态</td><td>静态</td></tr><tr><td>4</td><td>场地</td><td>剪辑</td><td>动态</td><td>静态</td><td>厨房</td></tr><tr><td>5</td><td>剪辑</td><td>动态</td><td>静态</td><td>厨房</td><td>场地</td></tr></tbody></table></div><p>建议每轮预留3分钟说明、22分钟执行、5分钟整理验收及换站。动态与静态游戏先完善各自的玩法雏形，再安排互换试玩；试玩后记录规则不清楚、难度不均或执行上有问题的地方。</p><ul><li><b>动态／静态游戏：</b>准备规则说明、材料、计分方式及测试记录。</li><li><b>备菜下厨：</b>明确洗菜、切菜、烹煮、餐具及清洁分工。</li><li><b>场地整理：</b>先辨认区域与道具归属，再分工整理及验收。</li><li><b>影片剪辑：</b>预先建立素材文件夹及片头模板；结合Mission 4录音片段和前一天记忆，排列故事、写文案并完成剪辑。</li></ul><p>厨房工作由工作人员监督；刀具、炉火及热食操作须有明确安全管理。</p><div class="meaning"><b>培训意义</b><br>做完自己的部分不代表整体完成。理解不同岗位的工作、做好交接、主动补位，才能把个人成果变成团队成果。</div><p><b>复盘重点：</b>有没有理解其他岗位的困难？有没有主动交接？最终成果是否完整？</p></div></details>
-</section>
-<section id="broadcast"><h2>04｜广播剧情与最终揭晓</h2><p>每章配合一段约30–60秒的回忆广播，作为章节转场或任务总结。广播不直接讲出答案，而是留下线索，逐步拼出电台的问题。</p><div class="grid"><div class="box"><b>第一章｜嘈杂的声音</b><p>对讲机杂讯与通知遗漏，提醒工作人员重新检查传递内容。</p></div><div class="box"><b>第二章｜档案101</b><p>旧档案看似完整，但时间记录有误，后续工作沿用错误版本。</p></div><div class="box"><b>第三章｜随叫随到</b><p>所有人都在忙碌，却没有人确认真正重要的事情。</p></div><div class="box"><b>第四章｜你说得对</b><p>访谈出现不同说法，部分内容被略过，证词仍需核实。</p></div><div class="box"><b>第五章｜来人护驾</b><p>紧急广播引发立场分裂，每个人都试图保护自己相信的一方。</p></div><div class="box"><b>第六章｜电台发烧友</b><p>各岗位都完成了工作，但节目仍缺少整合，必须重新连接成果。</p></div></div><h3>最终广播核心文案</h3><div class="box soft"><p>「这里是锅铲电台。各位工作人员，最后一档节目已经完成。</p><p>这档节目从来都不是关于某一宗事故，也不是要找出某一个做错事情的人。</p><p>完成自己的部分，不代表整件事情已经完成。我们需要听见别人的声音、确认资讯、分清轻重，也理解别人的工作。</p><p>这档一直没有播出的节目，就是这两天你们所经历的每一项任务、每一次讨论、每一次选择，以及每一次愿意帮助别人的行动。</p><p>这就是《注意事项》。</p><p><b>锅铲电台，正式收播。</b>」</p></div><h3>十三号档案柜｜隐藏支线</h3><p>药石后开放十三号档案柜。营员若发现相关线索，主动通知台长（营长）；经台长确认后可获得额外分数。该彩蛋不影响主线任务。</p></section>
-<section id="teams"><h2>05｜分组与称呼</h2><div class="grid"><div class="box"><b>梵音</b><p class="muted">第一组</p></div><div class="box"><b>法音</b><p class="muted">第二组</p></div><div class="box"><b>慧声</b><p class="muted">第三组</p></div><div class="box"><b>慈声</b><p class="muted">第四组</p></div><div class="box"><b>觉音</b><p class="muted">第五组</p></div></div><p class="muted">每组4人，共20人。组长可轮换，避免固定由同一人负责所有决策。</p></section>
-<section id="rules"><h2>06｜目前已确认的规则</h2><div class="grid"><div class="box"><h3>Mission 3</h3><p><b>每组8点人力资源。</b></p><p class="muted">任务成本及突发事件成本沿用当前设计表，执行时须确保不会超额配置。</p></div><div class="box"><h3>Mission 5 身份配置</h3><p>1主播（主公）</p><p>5幕后（忠臣）</p><p>11黑粉（反贼）</p><p>3坤粉（内奸）</p><p class="muted">共20人，当前为暂定身份配置。</p></div></div><h3>其余共通原则</h3><ul><li>任务时长包含讲解、执行及总结。</li><li>跑站及搬运活动须设定安全范围与工作人员监督。</li><li>营员不使用手机；电子需求由工委安排设备。</li><li>游戏任务结束后安排复盘，将行为经验连接到实际工委工作。</li></ul></section>
-<section id="schedule"><h2>07｜两天一夜时间表</h2><div class="timeline-day"><div class="day"><h3>第一天</h3><div class="event"><span class="time">08:30</span><span>报到、领取身份卡</span></div><div class="event"><span class="time">09:00</span><span>开场、工委介绍、守则、剧情介绍</span></div><div class="event"><span class="time">10:00</span><span>Mission 1｜嘈杂的声音</span></div><div class="event"><span class="time">11:30</span><span>午斋</span></div><div class="event"><span class="time">12:30</span><span>大休息</span></div><div class="event"><span class="time">13:30</span><span>Mission 2｜档案101</span></div><div class="event"><span class="time">15:00</span><span>Mission 3｜随叫随到</span></div><div class="event"><span class="time">17:30</span><span>佛曲</span></div><div class="event"><span class="time">18:00</span><span>药石、洗漱</span></div><div class="event"><span class="time">19:15</span><span>Mission 4｜你说得对</span></div><div class="event"><span class="time">21:30</span><span>心得分享、规则更新</span></div><div class="event"><span class="time">22:00</span><span>夜间剧情、睡前广播</span></div><div class="event"><span class="time">22:15</span><span>夜宵、洗漱</span></div><div class="event"><span class="time">22:45</span><span>关灯</span></div></div><div class="day"><h3>第二天</h3><div class="event"><span class="time">07:00</span><span>起床</span></div><div class="event"><span class="time">07:30</span><span>早课</span></div><div class="event"><span class="time">08:15</span><span>早餐</span></div><div class="event"><span class="time">09:00</span><span>Mission 5｜来人护驾</span></div><div class="event"><span class="time">11:30</span><span>午斋</span></div><div class="event"><span class="time">12:15</span><span>Mission 6｜电台发烧友</span></div><div class="event"><span class="time">15:15</span><span>培训营总结</span></div><div class="event"><span class="time">15:30</span><span>佛曲</span></div><div class="event"><span class="time">16:00</span><span>回顾影片、回向</span></div><div class="event"><span class="time">16:30</span><span>离营</span></div></div></div><h3>任务时长核对</h3><div class="table-wrap"><table><thead><tr><th>任务</th><th>时长</th><th>备注</th></tr></thead><tbody><tr><td>Mission 1</td><td>90分钟</td><td>含讲解及总结</td></tr><tr><td>Mission 2</td><td>90分钟</td><td>含讲解及总结</td></tr><tr><td>Mission 3</td><td>150分钟</td><td>含讲解及总结</td></tr><tr><td>Mission 4</td><td>135分钟</td><td>含讲解及总结</td></tr><tr><td>Mission 5</td><td>150分钟</td><td>含讲解及总结</td></tr><tr><td>Mission 6</td><td>150分钟</td><td>五站各30分钟，含讲解及总结</td></tr></tbody></table></div></section>
-
-<section id="workspace"><h2>08｜互动工作区</h2>
-<p class="muted">可勾选每项任务的筹备事项；进度会保存在当前浏览器。此区用于工委内部检查，不代表营员任务规则。</p>
-<div id="taskChecklists" class="grid"></div>
-<div class="notes"><h3>企划讨论记录</h3><p class="muted">可记录修改意见、会议决定或尚未解决的问题。内容仅保存在当前浏览器。</p><textarea id="planNotes" placeholder="例如：Mission 2档案卡内容由谁负责？Mission 4录音设备由谁准备？"></textarea><div class="row-actions"><button class="mini-btn" id="saveNotes">保存记录</button><button class="mini-btn" id="downloadNotes">导出记录 TXT</button><button class="mini-btn" id="clearNotes">清空记录</button><span class="tool-status" id="notesStatus"></span></div></div>
-</section>
-<section id="pending"><h2>09｜待确认／暂不细化项目</h2><div class="pending"><b>本版已根据最新回复更新以下确认事项：</b><ul><li>Mission 3：每组人力资源由10点调整为<b>8点</b>。</li><li>Mission 5：暂定1主播（主公）、5幕后（忠臣）、11黑粉（反贼）、3坤粉（内奸）。</li><li>Mission 5其余玩法与规则：<b>暂不进入细节</b>，保留为后续设计。</li><li>评分系统：<b>待定</b>。</li><li>工作人员及岗位分配：<b>待定</b>。</li></ul></div><h3>后续待处理清单</h3><ul class="check"><li>Mission 1各组图纸、模块结构与材料清单。</li><li>Mission 2档案卡完整内容、真假资讯比例及时间线答案。</li><li>Mission 3站点任务细节、8点资源分配及突发事件派发流程。</li><li>Mission 4五位NPC完整人物背景、访谈答案及录音筛选标准。</li><li>Mission 5身份技能、HP、卡牌规则、胜利条件与试玩平衡。</li><li>Mission 6各站任务执行表、厨房安全流程及影片剪辑交接。</li><li>评分机制与十三号档案柜奖励分数。</li><li>工委岗位、导师、NPC及台长职责分配。</li><li>六段广播完整录音稿与现场播放时机。</li></ul></section>
-<div class="footer">锅铲电台《注意事项》｜企划工作版本<br>已确认内容与待确认项目分开列示；未定规则不视为最终执行标准。</div>
-</main>
 <script>
-(() => {
-  const $ = (s, root=document) => root.querySelector(s);
-  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-  const keys = ['m1','m2','m3','m4','m5','m6'];
-  const checklistData = [
-    ['图纸与模块','确认五组各自图纸缺漏','准备积木及模块材料','测试对讲机与30秒规则','准备中央组合区及检查表'],
-    ['档案与答案','编写时间／人物／地点／事件／证据卡','准备真假及不完整资讯','制作初始与补充档案包','核对最终时间线答案'],
-    ['站点与突发事件','准备五个固定任务站','确认8点人力成本规则','制作突发事件通知卡','划定安全范围及工作人员位置'],
-    ['NPC与录音','完成五位NPC人物背景','准备访谈提示与证词逻辑','测试录音设备及档案命名','制定片段筛选与交接方式'],
-    ['身份与卡牌','确认身份牌与角色牌版面','讨论岗位及技能草案','完成胜利条件与回合流程','进行20人试玩及平衡调整'],
-    ['五站与成片','准备动态／静态游戏雏形','准备厨房材料及安全安排','准备场地整理区域与道具','准备剪辑电脑、模板及素材文件夹']
-  ];
-  const checklistRoot = $('#taskChecklists');
-  const storageKey = 'guochan_radio_task_checks_v2';
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch(e) {}
-  checklistData.forEach((items, i) => {
-    const card = document.createElement('div');
-    card.className = 'box';
-    const title = ['Mission 1｜嘈杂的声音','Mission 2｜档案101','Mission 3｜随叫随到','Mission 4｜你说得对','Mission 5｜来人护驾','Mission 6｜电台发烧友'][i];
-    card.innerHTML = `<h3>${title}</h3><div class="task-checks"><h4>筹备检查</h4></div>`;
-    const area = $('.task-checks', card);
-    items.forEach((label, j) => {
-      const id = keys[i] + '_' + j;
-      const row = document.createElement('label');
-      const input = document.createElement('input');
-      input.type = 'checkbox'; input.checked = !!saved[id];
-      const span = document.createElement('span'); span.textContent = label;
-      if(input.checked) row.classList.add('done');
-      input.addEventListener('change', () => {
-        saved[id] = input.checked; row.classList.toggle('done', input.checked);
-        try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch(e) {}
-        updateProgress();
-      });
-      row.append(input, span); area.append(row);
-    });
-    checklistRoot.append(card);
-  });
-  function updateProgress(){
-    const total = checklistData.reduce((n,a)=>n+a.length,0);
-    const done = Object.values(saved).filter(Boolean).length;
-    $('#progressText').textContent = `筹备进度：${done} / ${total}`;
-    $('#progressBar').style.width = (done/total*100) + '%';
-  }
-  updateProgress();
-
-  $('#expandAll').addEventListener('click', () => $$('.chapter').forEach(x=>x.open=true));
-  $('#collapseAll').addEventListener('click', () => $$('.chapter').forEach(x=>x.open=false));
-  $('#clearSearch').addEventListener('click', () => { $('#planSearch').value=''; filter(''); });
-  function filter(q){
-    q=q.trim().toLowerCase();
-    $$('main section').forEach(section=>{
-      const matched = !q || section.innerText.toLowerCase().includes(q);
-      section.classList.toggle('hidden-by-search', !matched);
-    });
-    $$('.chapter').forEach(ch=>{
-      const matched = !q || ch.innerText.toLowerCase().includes(q);
-      ch.classList.toggle('hidden-by-search', !matched);
-      if(q && matched) ch.open=true;
-    });
-  }
-  $('#planSearch').addEventListener('input', e=>filter(e.target.value));
-
-  const notes = $('#planNotes');
-  const notesKey = 'guochan_radio_plan_notes_v2';
-  try { notes.value = localStorage.getItem(notesKey) || ''; } catch(e) {}
-  $('#saveNotes').addEventListener('click', ()=>{
-    try { localStorage.setItem(notesKey, notes.value); $('#notesStatus').textContent='已保存'; }
-    catch(e){ $('#notesStatus').textContent='浏览器未允许保存，请导出TXT'; }
-  });
-  $('#clearNotes').addEventListener('click', ()=>{
-    if(confirm('确定清空讨论记录？')){ notes.value=''; try{localStorage.removeItem(notesKey);}catch(e){} $('#notesStatus').textContent='已清空';}
-  });
-  $('#downloadNotes').addEventListener('click', ()=>{
-    const blob = new Blob([notes.value], {type:'text/plain;charset=utf-8'});
-    const url = URL.createObjectURL(blob); const a=document.createElement('a');
-    a.href=url; a.download='锅铲电台_讨论记录.txt'; a.click(); URL.revokeObjectURL(url);
-  });
-
-  const groupSelect = $('#groupSelect');
-  if(groupSelect){
-    const names=['梵音','法音','慧声','慈声','觉音'];
-    const stations=[
-      ['动态','静态','厨房','场地','剪辑'],
-      ['静态','厨房','场地','剪辑','动态'],
-      ['厨房','场地','剪辑','动态','静态'],
-      ['场地','剪辑','动态','静态','厨房'],
-      ['剪辑','动态','静态','厨房','场地']
-    ];
-    const table = groupSelect.closest('section').querySelectorAll('table');
-    const rotationTable = [...table].find(t=>t.innerText.includes('轮次') && t.innerText.includes('梵音'));
-    function showGroup(){
-      const idx=names.indexOf(groupSelect.value);
-      $$('.active-cell', rotationTable).forEach(c=>c.classList.remove('active-cell'));
-      for(let r=0;r<5;r++){
-        const cell=rotationTable.rows[r+1].cells[idx+1];
-        cell.classList.add('active-cell');
-      }
-      $('#rotationSummary').textContent = `${names[idx]}：` + stations[idx].map((s,i)=>`第${i+1}轮 ${s}`).join('　/　');
-    }
-    groupSelect.addEventListener('change', showGroup); showGroup();
-  }
-})();
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('radio_workbook_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('radio_workbook_'+k,JSON.stringify(v))}catch(e){}}};
+const groups=['梵音','法音','慧声','慈声','觉音'];
+const chapters=[
+{n:1,zh:'嘈杂的声音',en:'THE NUMBER YOU DIALED IS CURRENTLY UNAVAILABLE',task:'LOST IN TRANSMISSION',time:'90分钟',theme:'沟通与指令传递',
+story:'电台的讯号维修装置出现故障。五个模块分别由五组负责，但每组收到的图纸都不完整。只有透过准确传达、确认和跨组沟通，才能把装置重新组装。',
+aim:['清楚下达指令','完整聆听与复述','使用对讲机简短沟通','发现资讯遗漏并主动确认','跨组协调及修正错误'],
+setup:['20人分为5组，每组4人；每组负责机器人一个模块。','角色分为 Observer、Communicator、Builder、Coordinator。','Observer只能看图纸并观察；Communicator负责传达；Builder负责搭建且不能说话；Coordinator可看图纸及模型、与其他组Coordinator沟通，并用对讲机。','Coordinator之间可交换资讯，但不可直接交换图纸；每次对讲机最多30秒，每组每轮最多联系两组。'],
+variations:['A组：图纸没有颜色标记。','B组：只有轮廓，没有尺寸标记。','C组：负责部分缺少若干方块。','D组：部分方块没有编号。','E组：缺少方向及连接提示。'],
+flow:['说明任务及岗位规则。','各组观察图纸、传达资讯并搭建自己的模块。','Coordinator透过对讲机跨组核对资讯。','五个模块集中到中央区域，组合成完整机器人。','加入系统错误通知，例如「部分红色方块被误标为白色」，要求检查修正。'],
+check:['机器人结构是否稳固、模块是否正确连接。','颜色、方向、尺寸、方块数量及编号是否正确。','是否主动交换关键资讯，而非自行猜测。','Builder是否遵守不能说话的角色限制。'],
+meaning:'沟通不是把话说出去就算完成。真正有效的沟通，需要清楚表达、认真聆听、复述确认，并确保重要资讯没有在传递过程中遗失。',
+closing:'如果我们没有听清楚、没有确认，或者没有把重要内容传达出去，再努力也可能做错方向。'},
+{n:2,zh:'档案101',en:'FILE 101',task:'THE MISSING FILE',time:'90分钟',theme:'资讯整理与主动交流',
+story:'电台寻找一份失踪的特别节目母带。档案散落在不同工作人员手中，每个人只掌握部分资讯，而且资料中混有错误、重复或不完整的记录。',
+aim:['主动分享手上资讯','提出问题并确认理解','区分事实、推测与未知','比较不同来源','整理时间顺序及事件关系'],
+setup:['每组讨论方案为约50张档案卡：时间、人物、地点、事件、证据各约10张。','成员各自拿到混合资料，包含真实、错误、重复或不完整资讯。','不能直接交换卡片，只能口头描述、提问和分享内容。','各组把资料整理到大型时间线，重建母带失踪经过。'],
+flow:['阶段一：根据现有资料建立初步时间线。','阶段二：提交初步结果后，发放补充档案或新的时间记录。','阶段三：发现某项时间记录错误，团队必须重新核对、修正排序。','最后说明采用哪些证据、排除哪些资料，以及仍有哪些未知。'],
+check:['有没有主动分享，而不是等待别人询问。','有没有核对来源及时间，而不是相信第一个答案。','能否说明事实、推测及不确定资讯的区别。','修正时有没有解释依据。'],
+meaning:'团队答案往往不在一个人手上。资讯必须被主动分享、比较和核实，才能从零散资料建立完整理解。',
+closing:'资料不完整时，不要急着下结论。先问、先分享、先核对，再决定什么才是正确答案。',
+caution:'约50张卡及每类10张属于讨论方案，制作前仍需完成卡片内容、正确答案及干扰资讯。'},
+{n:3,zh:'随叫随到',en:'ONE CALL AWAY',task:'THE UNEXPECTED REQUEST',time:'150分钟',theme:'分工、资源管理与优先顺序',
+story:'电台同时收到多个工作请求，固定站点仍在运作，突发事件又不断出现。每组必须在有限人力下判断先做什么、派谁处理，以及哪些事情可以延后。',
+aim:['明确负责人、协助者及汇报者','区分必须做、应该做和想做','在有限资源下取舍','遇到突发事件重新调配','及时汇报及确认完成'],
+setup:['每组拥有8点人力资源（已确认）。','每项任务所需点数会锁定；任务完成或正式撤回后才释放。','安排某项任务的成员不能同时参加其他任务。','每项任务至少2人；各组须遵守任务卡标示的最低人数及人数上限。'],
+stations:[['档案整理室',3,'至少2人','限时拼图：把分散档案拼成完整图像，可加入缺片、干扰片或错误拼片。','观察、分工、资料整理'],['讯号室',3,'至少2人','绳索雷射障碍：组员轮流穿越绳网，不触碰绳子，并把指定讯号物带到终点。','身体协调、口头指令、团队配合'],['节目制作室',4,'至少2人','益智组合：先完成数独，再解开象棋残局；两部分线索互有关联。','逻辑推理、资讯整合、判断'],['器材室',4,'至少2人','使用火柴棒或安全替代材料搭建结构，支撑指定物件并通过轻微摇晃测试。','规划、结构思考、执行'],['资讯柜台',3,'至少2人','找不同：比对两份相似图片或文件，找出细节差异；部分线索分散在组员手上。','观察、细节核对、资讯分享']],
+emergencies:[['现场场地出现问题',6,'在划定的安全路线内将指定道具运送到新场地并重新布置；禁止在楼梯及湿滑地面奔跑。'],['重要资料失踪',5,'在指定安全区域内按线索寻找档案盒，带回后说明判断依据；不得冲撞或争抢。'],['工作人员临时缺席',6,'重新分配职责并提出替代方案，确保原任务仍可运作。'],['错误通知已经发出',5,'找出错误通知，制作正确版本并向相关站点解释及更正。']],
+meaning:'不是所有事情都可以同时完成。协调者必须判断优先级、分配人力，并在状况改变时重新安排资源。',
+closing:'懂得安排顺序、判断轻重和分配资源，才是真正的协调能力。',
+priority:['Must do：不处理会影响安全、基本运作或任务继续，例如安全问题、关键器材故障。','Should do：对目标有帮助但可以安排先后，例如档案整理、完善流程。','Want to do：个人喜欢或希望完成，但当前并非最重要，例如装饰或反复调整格式。']},
+{n:4,zh:'你说得对',en:'YOU = CORRECT',task:'THE INTERROGATION',time:'135分钟',theme:'观察、聆听与辨别',
+story:'特别节目母带失踪经过涉及多位工作人员。各组需要像调查人员一样访问相关人士，录下证词，再筛选真正有用的片段。',
+aim:['设计开放式及确认式问题','认真聆听并追问细节','观察说法中的遗漏及矛盾','区分事实、记忆与推测','整理录音并交接给下一任务'],
+npcs:[['热心前辈','热心健谈，讲很多但不全相关。','可能认为制作组没有做好安排。'],['冷淡主管','严谨保守，只回答问题。','认为主持人没有掌握流程。'],['质疑者','不信任他人，常对证词提出反驳。','认为没有人确认最新通知。'],['紧张新人','容易紧张，记得事情但可能说错细节。','知道有一份通知被遗漏。'],['神秘嘉宾','沉默谨慎，知道重要资讯但不主动透露。','掌握关键时间安排，不会主动说出。']],
+roles:['Interviewer：主要提问及追问。','Co-host：协助提问、维持对话及观察。','Note-taker：记录重点、时间及待确认资讯。','Producer：负责录音、片段标记及流程。'],
+flow:['五轮NPC访谈，每轮约12分钟。','每轮可预留2分钟准备、7分钟访谈、3分钟整理及换场。','访谈录音可包含有效证词、闲聊、重复、不完整回答、矛盾及误解。','每组最后提交3段有效片段、1段争议片段、1段待确认片段，交给Mission 6。'],
+meaning:'听见不代表理解，看到不代表知道。访谈者需要先收集资讯，再核实人物、时间、来源和前后关系，不应因为对方说得肯定就直接相信。',
+closing:'判断事情之前，需要先收集足够的资讯。'},
+{n:5,zh:'来人护驾',en:'GOT ASSASSIN',task:'THE LAST BROADCAST',time:'150分钟',theme:'独立行动与承担选择',
+story:'电台进入最后广播前的紧张时刻。工作人员、支持者及反对者各有立场，营员必须在隐藏身份与不确定资讯中作出选择。',
+aim:['理解个人身份与目标','独立判断行动时机','管理自己的资源及选择','理解行动会带来后果','在需要时主动求助而非完全依赖他人'],
+identities:[['主播（主公）',1],['幕后（忠臣）',5],['黑粉（反贼）',11],['坤粉（内奸）',3]],
+roles:['岗位角色：主持人、制作人、情报员、场务员。','阵营身份与岗位角色分开，具体对应方式待设计。'],
+flow:['本章暂以三国杀式隐藏身份卡牌对抗为方向。','身份配置暂定为1主播、5幕后、11黑粉、3坤粉，共20人。','HP、技能、卡牌比例、回合流程、淘汰规则及胜利条件暂不进入细节。','淘汰者进入静音频道观察的想法保留为讨论方向，尚未定案。'],
+meaning:'团队需要合作，但个人也必须具备独立行动的能力。没有人能够永远替你决定，也没有人能够永远替你承担后果。',
+closing:'独立不等于自私；它意味着理解规则、作出判断，并为自己的选择负责。'},
+{n:6,zh:'电台发烧友',en:'RADIO FEVER',task:'THE FINAL EDIT',time:'150分钟',theme:'岗位责任与整体成果整合',
+story:'所有任务都已完成，但电台仍然缺少最后一档节目。五组需要分别接手不同工作岗位，再把游戏、厨房、场地及录音素材整合成完整成果。',
+aim:['理解不同岗位的工作内容','明确分工及交接责任','测试并修正游戏流程','安全完成厨房及场地工作','把个人成果整合为团队成果'],
+stations:[['动态游戏','完善动态游戏规则、材料及计分方式，并进行测试。'],['静态游戏','完善静态游戏规则、材料及计分方式，并进行测试。'],['备菜下厨','分工洗菜、切菜、下厨、餐具整理及厨房收尾。'],['场地整理','辨认需要整理的区域、确认道具归属、分工打扫并验收。'],['影片剪辑','使用Mission 4筛选片段，结合前一天记忆排列故事、写文案及剪辑。']],
+flow:['五组轮流，每站30分钟，共五轮。','动态及静态游戏先各自完善雏形，再互换试玩并记录问题。','厨房工作由工作人员监督刀具、炉火及卫生安全。','剪辑站提前准备电脑、剪辑软件、素材文件夹及片头模板。','每轮建议3分钟说明、22分钟执行、5分钟整理验收及换站。'],
+meaning:'完成自己的部分，不代表整件事情已经完成。理解自己的岗位是责任的开始；理解其他岗位，并把成果整合起来，才是真正的团队合作。',
+closing:'了解自己的岗位，是开始承担责任；理解其他岗位，才是真正学会团队合作。'}
+];
+const schedule=[
+['第一天','08:30','报到、领取身份卡'],['第一天','09:00','开场、工委介绍、守则及剧情介绍'],['第一天','10:00','Mission 1｜嘈杂的声音（90分钟）'],['第一天','11:30','午斋'],['第一天','12:30','大休息'],['第一天','13:30','Mission 2｜档案101（90分钟）'],['第一天','15:00','Mission 3｜随叫随到（150分钟）'],['第一天','17:30','佛曲'],['第一天','18:00','药石、洗漱'],['第一天','19:15','Mission 4｜你说得对（135分钟）'],['第一天','21:30','心得分享、规则更新'],['第一天','22:00','夜间剧情、睡前广播'],['第一天','22:15','夜宵、洗漱'],['第一天','22:45','关灯'],['第二天','07:00','起床'],['第二天','07:30','早课'],['第二天','08:15','早餐'],['第二天','09:00','Mission 5｜来人护驾（150分钟）'],['第二天','11:30','午斋'],['第二天','12:15','Mission 6｜电台发烧友（150分钟）'],['第二天','15:15','培训营总结'],['第二天','15:30','佛曲'],['第二天','16:00','回顾影片、回向'],['第二天','16:30','离营']];
+const rotation=[
+['动态游戏','静态游戏','备菜下厨','场地整理','影片剪辑'],
+['静态游戏','备菜下厨','场地整理','影片剪辑','动态游戏'],
+['备菜下厨','场地整理','影片剪辑','动态游戏','静态游戏'],
+['场地整理','影片剪辑','动态游戏','静态游戏','备菜下厨'],
+['影片剪辑','动态游戏','静态游戏','备菜下厨','场地整理']
+];
+const nav=[['home','总览','OVERVIEW'],['story','剧情','STORY'],['chapters','六章任务','MISSIONS'],...chapters.map(c=>['m'+c.n,'第'+c.n+'章','MISSION 0'+c.n]),['teams','分组','TEAMS'],['schedule','时间表','SCHEDULE'],['tools','互动工作区','WORKSPACE'],['pending','待确认','OPEN ITEMS']];
+function route(){let h=(location.hash||'#home').slice(1);return nav.some(x=>x[0]===h)?h:'home'}
+function navDraw(r){$('#nav').innerHTML=nav.map(x=>`<a href="#${x[0]}" ${x[0]===r?'aria-current="page"':''}><small>${x[2]}</small>${x[1]}</a>`).join('')}
+function card(t,b,cls=''){return `<div class="card ${cls}"><h3>${t}</h3>${b}</div>`}
+function list(arr){return `<ul class="l">${arr.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+function tbl(h,rows){return `<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function vHome(){return `<section class="hero"><div class="eyebrow">RULES • COMMUNICATION • TEAMWORK • RESPONSIBILITY</div><h1>《锅铲电台：注意事项》</h1><p class="sub">两天一夜中学生佛学生活营工委培训企划。营员以新进电台工作人员的身份，通过六个章节，逐步学习沟通、判断、协调、独立行动与承担责任。</p><div class="facts"><div><b>20</b><span>营员</span></div><div><b>5</b><span>行动小组</span></div><div><b>6</b><span>章节任务</span></div><div><b>2天1夜</b><span>活动形式</span></div><div><b>8点</b><span>每组人力（M3）</span></div></div><div class="grid g2"><div class="rule"><div class="no">ON AIR / PROGRAM</div><div class="tx">「那场一直没有播出的节目。」</div><p class="muted">每一章都是一段回忆。六个任务看似独立，最终会拼出同一个答案。</p></div><div class="card"><h3 style="margin-top:0">核心培训目标</h3>${list(['团队凝聚与沟通表达','主持、接待与聆听','判断、应变与资源分配','独立行动及责任承担','理解不同岗位与团队成果'])}</div></div><h2>六章任务导航</h2><div class="task-grid">${chapters.map(c=>`<a class="task-card" href="#m${c.n}" style="color:inherit;text-decoration:none"><div class="en">CHAPTER 0${c.n} / ${c.en}</div><h3>${c.zh}</h3><div class="muted">${c.theme} · ${c.time}</div></a>`).join('')}</div><h2>故事最终揭晓</h2><div class="callout">一直寻找的未播出节目，其实就是营员正在经历的这场佛学生活营。每一次讨论、选择、合作与愿意帮助别人的行动，都是节目的一部分。</div></section>`}
+function vStory(){return `<div class="eyebrow">THE STORYLINE</div><h1>剧情主线</h1><p class="sub">锅铲电台接手一档迟迟未能播出的特别节目，随着六个任务推进，逐步发现问题并重建节目。</p><div class="panel"><h3>明线：六个任务</h3>${list(['接手电台，修复核心装置。','整理旧档案，重建母带失踪经过。','处理临时工作与紧急事件。','访问相关人员，筛选录音片段。','面对不同立场与隐藏身份。','完成各岗位工作并整合最终节目。'])}</div><div class="panel"><h3>暗线：六个团队问题</h3>${tbl(['章节','逐步揭露的问题'],chapters.map((c,i)=>[c.zh,['通知传递遗漏重要内容','错误时间被当成正确时间','分不清必须做、应该做及想做','选择性透露资讯、没有核实','各自保护立场、各自为战','完成个人工作却没有整合成果'][i]]))}</div><div class="panel"><h3>最终结局</h3><p>最终广播揭晓：这档一直没有播出的节目，就是营员正在经历的两天一夜生活营。故事不是寻找一个犯错的人，而是看见团队如何从混乱中学习确认、沟通、判断与承担。</p></div><h2>十三号档案柜彩蛋</h2><p>药石后开放。若发现相关线索，主动通知台长（营长）；经确认后可获得额外分数。它是隐藏支线，不影响主任务。具体加分待定。</p>`}
+function vChapters(){return `<div class="eyebrow">MISSION INDEX</div><h1>六大章节与任务设计</h1><p class="sub">选择章节进入详细任务说明、执行流程及培训意义。</p><div class="task-grid">${chapters.map(c=>`<a class="task-card" href="#m${c.n}" style="color:inherit;text-decoration:none"><div class="en">CHAPTER 0${c.n} · ${c.en}</div><h3>${c.zh}</h3><p>${c.task}</p><span class="pill">${c.time}</span><span class="pill">${c.theme}</span></a>`).join('')}</div>`}
+function vMission(n){let c=chapters[n-1];let extra='';if(c.stations)extra+=`<h2>任务站设计</h2><div class="grid g2">${c.stations.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}${s[2]!==undefined?' · '+s[2]+'点':''}${s[3]?' · '+s[3]:''}</p>${s[4]?`<p class="muted">培训：${s[4]}</p>`:''}</div>`).join('')}</div>`;if(c.emergencies)extra+=`<h2>突发事件卡</h2>${tbl(['事件','点数','处理要求'],c.emergencies)}`;if(c.npcs)extra+=`<h2>NPC设定</h2>${tbl(['人物','性格','掌握的资讯方向'],c.npcs)}`;if(c.roles)extra+=`<h2>岗位分工</h2>${list(c.roles)}`;if(c.identities)extra+=`<h2>暂定隐藏身份人数</h2>${tbl(['身份','人数'],c.identities)}<p class="muted">以上人数为暂定配置，共20人；Mission 5具体规则暂不细化。</p>`;if(c.variations)extra+=`<h2>五组图纸差异</h2>${list(c.variations)}`;if(c.flow)extra+=`<h2>执行流程</h2>${list(c.flow)}`;if(c.check)extra+=`<h2>检查重点</h2>${list(c.check)}`;if(c.priority)extra+=`<h2>优先级判断</h2>${list(c.priority)}`;if(c.aim)extra+=`<h2>培训目标</h2><div class="goal">${c.aim.map(x=>`<span>${x}</span>`).join('')}</div>`;return `<div class="mission-head"><div class="code">CHAPTER 0${c.n} · ${c.en}</div><h1>${c.zh}</h1></div><div class="statline"><div class="card"><b>${c.time}</b><span class="muted">任务时段（含说明及总结）</span></div><div class="card"><b>${c.theme}</b><span class="muted">核心培训主题</span></div></div><div class="callout"><b>剧情背景</b><p>${c.story}</p></div><h2>玩法与规则</h2>${list(c.setup||[])}${extra}<div class="panel"><h3>培训意义</h3><p>${c.meaning}</p><p class="muted"><b>复盘总结：</b>${c.closing}</p></div>${c.caution?`<div class="callout"><b>制作提醒</b><p>${c.caution}</p></div>`:''}<div class="toolbar"><a class="btn alt" href="#m${Math.max(1,n-1)}">上一章</a><a class="btn" href="#m${Math.min(6,n+1)}">下一章</a></div>`}
+function vTeams(){return `<div class="eyebrow">GROUPS & ROLES</div><h1>分组与称呼</h1><p class="sub">20人分为5组，每组4人。</p><div class="grid g5">${groups.map((g,i)=>`<div class="card"><div class="eyebrow">GROUP 0${i+1}</div><h3>${g}</h3><p class="muted">4名营员</p></div>`).join('')}</div><h2>Mission 6 五组轮换表</h2><p class="muted">每轮30分钟，共五轮；动态及静态游戏须先准备雏形，再互换试玩。</p><div class="toolbar"><label>查看组别 <select id="rotationGroup">${groups.map(g=>`<option>${g}</option>`).join('')}</select></label><span id="rotationText" class="muted"></span></div><div id="rotationTable"></div><h2>Mission 1 角色分配</h2>${tbl(['角色','职责'],[['Observer','只看图纸并观察资料。'],['Communicator','把观察到的资讯传达给Builder。'],['Builder','负责搭建，不能说话或回应。'],['Coordinator','看图纸及模型，负责跨组协调与对讲机沟通。']])}`}
+function drawRotation(){let sel=$('#rotationGroup');if(!sel)return;let idx=groups.indexOf(sel.value);$('#rotationText').textContent=groups[idx]+'：'+rotation[idx].map((x,i)=>`第${i+1}轮 ${x}`).join('／');$('#rotationTable').innerHTML=tbl(['轮次',...groups],rotation.map((_,r)=>['第'+(r+1)+'轮',...rotation.map(col=>col[r])]));}
+function vSchedule(){return `<div class="eyebrow">TWO-DAY RUNSHEET</div><h1>两天一夜时间表</h1><p class="sub">以下时间为已确认的营会流程；每项Mission时段包含说明、执行与总结。</p><h2>第一天</h2>${tbl(['时间','活动'],schedule.filter(x=>x[0]==='第一天').map(x=>[x[1],x[2]]))}<h2>第二天</h2>${tbl(['时间','活动'],schedule.filter(x=>x[0]==='第二天').map(x=>[x[1],x[2]]))}<div class="callout">注意：Mission 6五站各30分钟，五轮合计150分钟；轮内建议3分钟说明、22分钟执行、5分钟整理验收及换站。</div>`}
+const checkItems=[
+['Mission 1','准备五组不同图纸','准备积木／乐高模块','测试对讲机与30秒限制','准备中央组合区及检查表'],
+['Mission 2','完成五类档案卡内容','设计真假、重复及不完整资讯','准备初始及补充档案包','核对最终时间线答案'],
+['Mission 3','准备五个固定任务站','制作突发事件卡','确认每站点数及人数限制','划定安全范围及工作人员位置'],
+['Mission 4','完成五位NPC背景及证词','准备帽子／口罩及访谈空间','测试录音设备','制作片段标记及交接方式'],
+['Mission 5','确认身份牌与岗位牌设计','讨论阵营及岗位对应','待制定HP、技能、卡牌及胜利规则','完成20人试玩与平衡测试'],
+['Mission 6','准备动态／静态游戏雏形','准备厨房材料与安全监督','确认场地整理区域及道具','准备剪辑电脑、素材与模板']
+];
+function vTools(){let checks=store.get('checks',{}),done=Object.values(checks).filter(Boolean).length,total=checkItems.reduce((n,x)=>n+x.length-1,0);return `<div class="eyebrow">WORKSPACE</div><h1>互动工作区</h1><p class="sub">筹备清单及讨论记录保存在当前浏览器。适合工委内部检查，不代表营员游戏规则。</p><div class="panel"><h3>筹备进度</h3><b id="checkCount">${done} / ${total}</b><div class="progress"><span id="checkBar" style="width:${done/total*100}%"></span></div></div><div class="task-grid">${checkItems.map((x,i)=>`<div class="task-card"><div class="en">MISSION 0${i+1}</div><h3>${x[0]}</h3><div class="checklist">${x.slice(1).map((t,j)=>`<label class="${checks[i+'_'+j]?'done':''}"><input type="checkbox" data-check="${i}_${j}" ${checks[i+'_'+j]?'checked':''}><span>${t}</span></label>`).join('')}</div></div>`).join('')}</div><div class="panel"><h2>讨论记录</h2><textarea id="notes" class="notearea" placeholder="记录会议决定、修改意见及待确认事项……">${esc(store.get('notes',''))}</textarea><div class="toolbar"><button class="btn" id="saveNotes">保存记录</button><button class="btn alt" id="exportNotes">导出TXT</button><button class="btn alt" id="clearNotes">清空</button><span id="noteStatus" class="small"></span></div></div>`}
+function vPending(){return `<div class="eyebrow">OPEN ITEMS</div><h1>待确认项目</h1><div class="grid g2">${card('已确认',list(['Mission 3每组人力资源改为8点。','Mission 5身份人数暂定：1主播（主公）、5幕后（忠臣）、11黑粉（反贼）、3坤粉（内奸）。','六章中英文标题已确定。','五组名称：梵音、法音、慧声、慈声、觉音。']))}${card('暂不进入细节',list(['Mission 5具体HP、技能、卡牌比例、回合流程及胜利条件。']))}${card('待定',list(['评分系统与加分细则。','工委岗位及工作人员分配。','十三号档案柜彩蛋具体加分。','Mission 2档案卡的最终内容及数量。']))}</div>`}
+function show(){let r=route();navDraw(r);let app=$('#app');if(r==='home')app.innerHTML=vHome();else if(r==='story')app.innerHTML=vStory();else if(r==='chapters')app.innerHTML=vChapters();else if(/^m[1-6]$/.test(r))app.innerHTML=vMission(+r.slice(1));else if(r==='teams')app.innerHTML=vTeams();else if(r==='schedule')app.innerHTML=vSchedule();else if(r==='tools')app.innerHTML=vTools();else app.innerHTML=vPending();if(r==='teams')drawRotation();if(r==='tools')bindTools();window.scrollTo(0,0)}
+function bindTools(){document.querySelectorAll('[data-check]').forEach(el=>el.addEventListener('change',()=>{let c=store.get('checks',{});c[el.dataset.check]=el.checked;store.set('checks',c);el.parentElement.classList.toggle('done',el.checked);let n=Object.values(c).filter(Boolean).length,total=checkItems.reduce((a,x)=>a+x.length-1,0);$('#checkCount').textContent=n+' / '+total;$('#checkBar').style.width=n/total*100+'%'}));$('#saveNotes').onclick=()=>{store.set('notes',$('#notes').value);$('#noteStatus').textContent='已保存'};$('#clearNotes').onclick=()=>{if(confirm('确定清空讨论记录？')){$('#notes').value='';store.set('notes','');$('#noteStatus').textContent='已清空'}};$('#exportNotes').onclick=()=>{let blob=new Blob([$('#notes').value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='锅铲电台_讨论记录.txt';a.click();URL.revokeObjectURL(url)}}
+$('#themeBtn').addEventListener('click',()=>{let d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'light':'dark';store.set('theme',d?'light':'dark')});
+let theme=store.get('theme','light');document.documentElement.dataset.theme=theme;
+addEventListener('hashchange',show);
+show();
 </script>
-
 </body></html>
