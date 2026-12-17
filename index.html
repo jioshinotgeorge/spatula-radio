@@ -53,6 +53,7 @@ nav.tuner a{flex:none;padding:9px 12px;font-size:13px;color:var(--muted);text-de
 nav.tuner a small{font:400 10px var(--f-mono);display:block;line-height:1;opacity:.8;margin-bottom:2px}
 nav.tuner a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
 nav.tuner a:hover{color:var(--ink)}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}.timeline .tl{background:var(--surface2);border:1px dashed var(--line);border-radius:8px;padding:10px 8px;min-height:84px;display:flex;flex-direction:column;gap:3px}.timeline .tl small{font-size:11px;color:var(--muted)}@media(max-width:600px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
 main{padding-block:28px 64px}
 h1,h2,h3{font-family:var(--f-disp);line-height:1.3;margin:0;text-wrap:balance}
 h2{font-size:22px;margin:36px 0 12px}
@@ -191,8 +192,8 @@ const tm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
 
 /* ---------- data ---------- */
 const DEPTS=['主持人','制作人','情报员','场务员'];
-const GROUPS=[['A','回声组','ECHO'],['B','讯号组','SIGNAL'],['C','调频组','TUNING'],['D','频段组','FREQUENCY'],['E','余波组','AFTERWAVE']];
-const RULES=['收到任何通知，请先复述一遍，再执行。','播音期间，请保持安静。','若通知与守则册冲突，以通知为准。','若守则册与通知冲突，请先向上级确认。','电台没有第十三号档案柜。若你看见它，请通知台长。','同一个节目不会同时出现两个版本。如发现，请保留较新的一份。','台长的广播永远有效。','午夜以后收到的通知，需要两人确认后才能执行。'];
+const GROUPS=[['A','梵音组','BRAHMA'],['B','法音组','DHARMA'],['C','慧声组','WISDOM'],['D','慈声组','COMPASSION'],['E','觉音组','AWAKENING']];
+const RULES=['收到任何通知，请先复述一遍，再执行。','播音期间，请保持安静。','若通知与守则册冲突，以通知为准。','若守则册与通知冲突，请先向上级确认。','电台没有第十三号档案柜。若你发现它，请通知台长；经确认可获得额外分数。','同一个节目不会同时出现两个版本。如发现，请保留较新的一份。','台长的广播永远有效。','药石后收到的特别通知，需要两人确认后才能执行。'];
 const SAFE='封底（永远有效）：安全守则不会被任何通知修改。若感到不舒服，请随时说「暂停」。';
 const MISSIONS=[
  {id:1,code:'MISSION 01',name:'LOST IN TRANSMISSION',zh:'沟通链',min:120,goals:['沟通','指令传达','聆听','信息确认','修正能力'],stage:'接收'},
@@ -210,13 +211,13 @@ const RUBRIC={
  6:[['规则清晰度与完整性',25],['趣味性与创意',20],['参与度与包容性',20],['流程、时间及现场执行',20],['团队分工与讲解表达',15]]};
 const WEIGHT=[15,15,20,15,15,20];
 const NOTE_NEW={2:1,4:1,5:1};
-const STATIONS=[{id:1,n:'档案整理室',en:'THE ARCHIVE ROOM',pts:3,lo:2,hi:2,w:'整理约20张混合文件卡，依线索排列事件顺序，并找出三处不合理记录。',f:'观察、判断、资料整理'},
- {id:2,n:'讯号室',en:'THE SIGNAL ROOM',pts:3,lo:2,hi:2,w:'一人持线路地图，另一人在棋盘上铺设路线，连接广播节点并避开障碍。',f:'指令准确度、聆听、修正'},
- {id:3,n:'节目制作室',en:'THE PRODUCTION DESK',pts:4,lo:2,hi:3,w:'为八项节目安排时间、场地及负责人；中途收到场地更改通知。',f:'统筹、优先级、逻辑判断'},
- {id:4,n:'器材室',en:'THE EQUIPMENT ROOM',pts:4,lo:2,hi:3,w:'根据不完整说明书用有限材料组装结构，并通过测试。材料中混有错误规格。',f:'分工、执行、资源判断'},
- {id:5,n:'资讯柜台',en:'THE INFORMATION COUNTER',pts:3,lo:2,hi:2,w:'根据互相矛盾的讯息，推理出正确的人物与交付地点组合。',f:'提问、信息整合、判断'}];
-const EMERG=[{id:'e1',n:'现场场地出现问题',pts:6,lo:2,hi:3,w:'8分钟内重新完成场地配置图。'},
- {id:'e2',n:'重要资料失踪',pts:5,lo:2,hi:4,w:'根据线索找出资料，并汇报位置及判断依据。'},
+const STATIONS=[{id:1,n:'档案整理室',en:'THE ARCHIVE ROOM',pts:3,lo:2,hi:2,w:'限时拼图：把分散档案拼成完整图像；可加入缺片、干扰片或错误拼片。',f:'观察、分工、资料整理'},
+ {id:2,n:'讯号室',en:'THE SIGNAL ROOM',pts:3,lo:2,hi:2,w:'绳索雷射障碍：组员轮流穿越绳网，不触碰绳子并把指定讯号物带到终点。',f:'身体协调、口头指令、团队配合'},
+ {id:3,n:'节目制作室',en:'THE PRODUCTION DESK',pts:4,lo:2,hi:3,w:'益智组合：先完成数独，再解开象棋残局；两部分线索互有关联。',f:'逻辑推理、资讯整合、判断'},
+ {id:4,n:'器材室',en:'THE EQUIPMENT ROOM',pts:4,lo:2,hi:3,w:'用火柴棒或安全替代材料搭建结构，支撑指定物件，并通过轻微摇晃测试。',f:'规划、结构思考、执行'},
+ {id:5,n:'资讯柜台',en:'THE INFORMATION COUNTER',pts:3,lo:2,hi:2,w:'找不同：比对两份相似图片或文件，找出所有细节差异；部分差异线索分散在组员手上。',f:'观察、细节核对、资讯分享'}];
+const EMERG=[{id:'e1',n:'现场场地出现问题',pts:6,lo:2,hi:3,w:'在划定的安全路线内，将指定道具运送到新场地并完成重新布置；禁止在楼梯及湿滑地面奔跑。'},
+ {id:'e2',n:'重要资料失踪',pts:5,lo:2,hi:4,w:'在指定安全区域内按线索寻找失踪档案盒，带回后说明判断依据；不得冲撞或争抢。'},
  {id:'e3',n:'工作人员临时缺席',pts:6,lo:2,hi:3,w:'重新分配职责并提出替代方案。'},
  {id:'e4',n:'错误通知已经发出',pts:5,lo:2,hi:4,w:'找出错误通知，制作正确版本并向部门解释。'}];
 const NPCS=[['热心前辈','非常健谈，容易离题，喜欢分享故事。','认为制作组没有做好安排。'],
@@ -241,11 +242,11 @@ const SCHED=[
  {d:1,s:'15:30',e:'18:00',t:'Mission 3：The Unexpected Request',k:'m',m:3,x:'说明10｜跑站110｜五组汇报20｜缓冲10'},
  {d:1,s:'18:00',e:'20:00',t:'晚餐及休息',k:'e',x:'—'},
  {d:1,s:'20:00',e:'21:15',t:'Mission 4：The Guest',k:'m',m:4,x:'说明5｜五轮访谈60（每轮12）｜访谈摘要整理10'},
- {d:1,s:'21:15',e:'22:00',t:'夜间剧情／规则更新，发放 Mission 5 秘密身份卡',k:'a',x:'为个人身份游戏铺垫。营员秘密领取身份卡，不得展示。',tg:'new'},
+ {d:1,s:'21:15',e:'22:00',t:'夜间剧情／规则更新，铺垫最终广播',k:'a',x:'不进行夜间游戏；只铺垫剧情。Mission 5 身份牌于次日游戏开始时发放。',tg:'new'},
  {d:1,s:'22:00',e:'23:00',t:'洗漱、点名、就寝（23:00前熄灯）',k:'e',x:'夜间由工作人员轮班值班。',tg:'new'},
  {d:2,s:'07:30',e:'08:00',t:'起床',k:'e',x:'—',tg:'new'},
  {d:2,s:'08:00',e:'09:00',t:'早餐',k:'e',x:'—'},
- {d:2,s:'09:00',e:'10:00',t:'Mission 5：The Rule Conflict',k:'m',m:5,x:'游戏45分钟（说明5｜交流10｜查验3｜更新8｜辩论7｜投票4｜揭晓8），其余15分钟为收卡与过渡。'},
+ {d:2,s:'09:00',e:'10:00',t:'Mission 5：The Last Broadcast',k:'m',m:5,x:'游戏45分钟（说明5｜交流10｜查验3｜更新8｜辩论7｜投票4｜揭晓8），其余15分钟为收卡与过渡。'},
  {d:2,s:'10:00',e:'10:45',t:'复盘及规则整理',k:'a',x:'从信息混乱建立共识。'},
  {d:2,s:'10:45',e:'12:30',t:'Mission 6：The Event Rescue',k:'m',m:6,x:'领取与理解10｜讨论完善50｜内部测试25｜布置20'},
  {d:2,s:'12:30',e:'13:30',t:'午餐',k:'e',x:'—'},
@@ -262,7 +263,7 @@ const ISSUES=[
  ['Mission 3：10点人力点数不会成为限制','每组4人、每项任务至少2人，最多同时进行2项任务，最大占用8点。改为8点，取舍才成立。可在 Mission 3 的模拟器里亲自试。',['fix','ask'],'mission-3'],
  ['Mission 3 资源调度示例人数超出','档案整理室2人加节目制作室2至3人，最多5人，超出每组4人。按人数与点数同时重算。',['fix'],'mission-3'],
  ['Mission 3 站点容量与放弃规则不明','每站同时只接待一组、任务限时12至15分钟、设候补任务，任务卡统一标明「放弃后进度」。',['new'],'mission-3'],
- ['Mission 5 尚未成形','补充身份数量、守则卡配置、流程与计分，作为 V0.1 讨论稿。',['new','ask'],'mission-5'],
+ ['Mission 5 换皮卡牌系统需平衡测试','补充身份数量、守则卡配置、流程与计分，作为 V0.1 讨论稿。',['new','ask'],'mission-5'],
  ['Mission 6 试玩时间不够','75分钟难以容纳五组轮流讲解、试玩、评分。提供摊位式与全场轮流两种方案并核算时间。',['new','ask'],'mission-6'],
  ['Mission 6 流程编号为5至10','改为1至6。',['fix'],'mission-6'],
  ['部门身份与任务角色没有对应','Mission 1、4 给出对应关系；Mission 4 每人至少担任一次访问者。',['new'],'teams'],
@@ -274,8 +275,8 @@ const ISSUES=[
  ['时间表缺起床、就寝、缓冲与结束时间','已补入，并写出各 Mission 内部时间分配。',['fix'],'schedule'],
  ['没有成效评估与营后衔接','营前营后自评、营后一至三个月追踪是否报名工委。',['new'],'home']];
 const CHECK={
- '待确认（含原稿第十二章）':['确认四个部门的正式名称及「场务员／外勤员」称呼','确认五个小组名称，或改为营员现场抽签命名','确定 Mission 3 人力点数上限（建议8点）','选定 Mission 6 试玩形式（全场轮流或摊位式）','确认部门身份与任务角色的对应方式','确认六个 Mission 的总分权重','确认10位工作人员的实际排班与机动支援','确认 Mission 5 守则卡内容与真伪比例，营前试玩一次','制定统一的安全规则；安全、饮食、身体活动及设备操作的规则不参与真假机制'],
- '制作与物资':['Mission 1：五组图纸、模型材料（含红、白方块）、系统错误通知','Mission 2：每组四份互相依赖的档案与第二轮补充文件','Mission 3：五个任务站、任务卡、紧急事件卡至少12张、资源板与计分板','Mission 4：五份NPC角色卡，帽子与口罩，访问场地','Mission 5：身份卡20张、守则卡10张、线索卡、更新通知卡、投票牌','Mission 6：五份不同且不完整的游戏计划书、替代材料箱、评分表','广播音效设备、计时器与铃、急救箱'],
+ '待确认（含原稿第十二章）':['确认四个部门的正式名称及「场务员／外勤员」称呼','确认五个小组名称（梵音、法音、慧声、慈声、觉音）','确定 Mission 3 人力点数上限（建议8点）','选定 Mission 6 试玩形式（全场轮流或摊位式）','确认部门身份与任务角色的对应方式','确认六个 Mission 的总分权重','确认10位工作人员的实际排班与机动支援','确认 Mission 5 四岗位技能、隐藏阵营、HP与胜利条件，营前试玩一次','制定统一的安全规则；安全、饮食、身体活动及设备操作的规则不参与真假机制'],
+ '制作与物资':['Mission 1：五组图纸、模型材料（含红、白方块）、系统错误通知','Mission 2：时间／人物／地点／事件／证据卡各10张，含假资讯','Mission 3：五个任务站、任务卡、紧急事件卡至少12张、资源板与计分板','Mission 4：五份NPC角色卡，帽子与口罩，访问场地','Mission 5：四类岗位角色卡20张、阵营牌20张、行动牌、技能牌、讯号点奖励卡、生命值标记','Mission 6：五份不同且不完整的游戏计划书、替代材料箱、评分表','广播音效设备、计时器与铃、急救箱'],
  '安全与营前':['家长同意书、紧急联络人、健康与药物登记','饮食需求登记（含素食与过敏）','确认保险与营地医疗联络方式，至少一位工作人员持急救资格','宿舍分区、夜间值班表与点名时间','确认散营时间与家长接送安排']};
 
 /* ---------- routing ---------- */
@@ -365,43 +366,58 @@ function seg(parts,cls){const t=parts.reduce((a,p)=>a+p[1],0);return `<div class
 /* M1 */
 let m1l=0,clk={m1:{left:180,run:false},m4:{left:720,run:false}};
 function m1(){
- const L=[['基础通讯限制',['Observer 只能与 Communicator 沟通并传递图纸内容。','Communicator 准确转述，不得自行解释或补充。','Builder 依口头指令搭建，全程沉默。','Coordinator 可看图纸与模型，只能说「对／错」或相似度，例如「约六成相似」。','Coordinator 不可指出具体位置、颜色、方向或修改方法。'],null],
-  ['通讯中断',['任务中段发布 SYSTEM NOTICE 01：接下来三分钟，所有 Communicator 不得使用语言传递信息。','小组须自行调整沟通方式，仍须遵守各角色权限。','统一口径：允许手势、肢体动作与在白纸上画图；不允许发声、书写文字或指向图纸。'],'SYSTEM NOTICE 01：通讯系统出现短暂故障。接下来三分钟，所有 <b>Communicator</b> 不得使用语言传递信息。'],
-  ['系统错误',['任务接近完成时发布 SYSTEM ERROR，只指出错误类型，不提供错误位置。','各组须重新核对图纸及模型，并通过既定沟通链完成修正。','图纸设计须确保每组都含有红色与白色方块。'],'SYSTEM ERROR：颜色识别系统出现错误，所有<b>红色方块</b>已被错误标记为<b>白色方块</b>。请各组检查原始设计，并修正所有错误标记。']][m1l];
- return `<p>五个小组共同重建一份被拆分的设备布局图。每组掌握的图纸不同，最终五组的模型必须能拼接成完整结构。</p>
- <h2>沟通链 ${tag('fix')}</h2>
- <div class="panel"><div class="chain"><div class="node see"><b>Observer</b>情报员<br>可看图纸</div><div class="arrow">→</div><div class="node"><b>Communicator</b>主持人<br>不看图纸，只转述</div><div class="arrow">→</div><div class="node"><b>Builder</b>场务员<br>不看图纸，全程沉默</div>
- <div></div><div></div><div></div><div></div><div class="arrow">↑</div>
- <div></div><div></div><div></div><div></div><div class="node see"><b>Coordinator</b>制作人<br>看图纸与模型<br>只说对／错／相似度</div></div>
- <p class="muted" style="font-size:13px;margin:12px 0 0">部门身份与任务角色的对应为建议方案 ${tag('new')}。原稿把 Coordinator 的限制写在 Observer 一栏，已归回各自角色。</p></div>
+ const L=[
+  ['基础通讯与图纸缺失',['Observer 负责阅读图纸、标记自己发现的缺漏，并向 Coordinator 汇报。','Communicator 负责把建造指令清楚传达给 Builder。','Builder 只负责动手搭建；全程不能说话、不能回应，也不能查看图纸。','Coordinator 可以查看图纸与模型、与任何人沟通，并整合本组及其他组资讯。','Coordinator 可使用对讲机与其他组 Coordinator 交换资讯；不得把实体图纸交给其他组。'],null],
+  ['通讯中断',['任务中段发布 SYSTEM NOTICE 01：Communicator 接下来三分钟不得使用语言传递信息。','Coordinator 仍可正常沟通及使用对讲机；Builder 依旧不能回应。','小组须调整沟通方式，但不得违反 Builder 的限制。'],'SYSTEM NOTICE 01：通讯系统出现短暂故障。接下来三分钟，所有 <b>Communicator</b> 不得使用语言传递信息。'],
+  ['系统错误',['任务接近完成时发布 SYSTEM ERROR：部分颜色标记被系统错误覆盖。','各组须重新核对原始图纸与模型，并通过 Coordinator 跨组确认。','图纸应包含红色与白色方块，方便检验错误。'],'SYSTEM ERROR：颜色识别系统出现错误，所有<b>红色方块</b>已被错误标记为<b>白色方块</b>。请各组检查原始设计并修正。']
+ ][m1l];
+ const missing=[['A组','整体图纸无颜色标记'],['B组','只有轮廓，没有尺寸标记'],['C组','自己负责的区域缺少几个方块'],['D组','部分方块缺少编号／定位标记'],['E组','部分结构缺少方向与颜色提示']];
+ return `<p>五组共同重建一份设备布局图。每组拿到的都是整体布局，但图纸缺失的资讯不同；没有任何一组单独拥有全部答案。最终五组模型必须能够正确拼接。</p>
+ <h2>角色分工与通讯链 ${tag('fix')}</h2>
+ <div class="panel"><div class="chain"><div class="node see"><b>Observer</b>观察员<br>读图、标记缺漏</div><div class="arrow">→</div><div class="node"><b>Communicator</b>传达员<br>转述建造指令</div><div class="arrow">→</div><div class="node"><b>Builder</b>建造员<br>只动手、不回应</div><div class="node see"><b>Coordinator</b>协调员<br>看图、看模型、跨组沟通</div></div>
+ <p class="muted" style="font-size:13px;margin:12px 0 0">Coordinator 不再受「只能说对／错」的限制；其核心任务是整合资讯、判断缺漏，并主动联络其他组 Coordinator。Builder 的沉默规则维持不变。</p></div>
+ <h2>五组图纸的缺失设计 ${tag('new')}</h2>
+ ${tbl(['小组','共同拥有','各组缺失'],missing.map(x=>[x[0],'整体布局图',x[1]]))}
+ <h2>对讲机交换机制 ${tag('new')}</h2>
+ <ul class="l"><li>只有 Coordinator 可以使用对讲机联系其他组 Coordinator。</li><li>每次通话建议最多30秒；每组每轮最多主动联系两组。</li><li>可以口头交换资讯、描述差异，但不能直接交出或拍摄图纸。</li><li>Coordinator 可以与自己组任何人沟通，Builder 仍然不能回应。</li></ul>
  <h2>三层限制与剧情通知</h2>
- <div class="chips" role="group" aria-label="层级">${['第一层','第二层','第三层'].map((n,i)=>`<button type="button" class="chip" data-act="m1l" data-v="${i}" aria-pressed="${m1l===i}">${n}：${['基础通讯限制','通讯中断','系统错误'][i]}</button>`).join('')}</div>
+ <div class="chips" role="group" aria-label="层级">${['第一层','第二层','第三层'].map((n,i)=>`<button type="button" class="chip" data-act="m1l" data-v="${i}" aria-pressed="${m1l===i}">${n}：${['基础通讯','通讯中断','系统错误'][i]}</button>`).join('')}</div>
  <div class="panel"><ul class="l" style="margin-top:0">${L[1].map(x=>`<li>${x}</li>`).join('')}</ul>${L[2]?`<div class="notice" role="status">${L[2]}</div>`:''}
  ${m1l===1?`<div class="row2" style="margin-top:14px"><div class="clock" data-clk="m1" aria-live="off">${fmtClk(clk.m1.left)}</div><button class="btn acc" type="button" data-act="clk" data-id="m1">开始／暂停</button><button class="btn alt" type="button" data-act="clkr" data-id="m1" data-s="180">重置3分钟</button></div>`:''}</div>
  <h2>时间分配 ${tag('new')}</h2>${seg([['说明',10],['搭建',70],['拼接',15],['复盘',15],['缓冲',10]],['s1','s2','s3','s4','s5'])}
- <div class="ruler" style="margin-top:10px"><i style="left:25%">▲ 通知01（约第30分）</i></div>
- <div class="ruler"><i style="left:50%">▲ SYSTEM ERROR（约第60分）</i></div>
- <h2>完成条件</h2><ul class="l"><li>各组模型符合原始图纸，五组模型能正确拼接。</li><li>观察沟通链是否清晰、准确，有无遗漏或擅自补充。</li><li>观察 Builder 能否在不能说话的情况下持续执行。</li><li>观察 Coordinator 是否遵守只能提供对错或相似度的限制。</li></ul>
- <details><summary>可选：分两轮、中途换角</summary><div>如果时间允许，可分两轮进行，第二轮换角并换一份图纸，让每位营员体验不同角色。${tag('ask')}</div></details>${rub(1)}`;
+ <h2>完成条件</h2><ul class="l"><li>五组模型可正确拼接，且符合完整图纸。</li><li>观察 Coordinator 是否主动跨组交换资讯，而非等待别人提供。</li><li>观察 Communicator 指令是否准确，Builder 是否遵守不能回应的限制。</li><li>复盘重点：缺少资讯时，团队如何发现、提问、交换与验证。</li></ul>${rub(1)}`;
 }
 function fmtClk(s){return pad(Math.floor(s/60))+':'+pad(s%60)}
 
 /* M2 */
 let m2s=0,m2p=0;
 const FR=[['事件时间线','18:00 节目开始排练｜18:40 收到场地更换通知｜19:10 开播时间到，嘉宾未到场。'],['人物及职责','小林：负责联络嘉宾｜阿杰：负责确认场地｜台长：发布最终通知。'],['事件经过','场地更换通知发给了阿杰。阿杰以为小林会转告嘉宾。小林没有收到通知。'],['相关指令及备注','备注：通知须由发布人亲自确认已被接收。本次无人确认。']];
+const M2_CATEGORIES=[
+ ['时间卡',['08:10 收到第一则通知','08:25 原定集合时间','08:40 有人声称已更改地点']],
+ ['人物卡',['林同学：负责联络嘉宾','陈同学：负责场地与器材','台长：负责发布最终版本']],
+ ['地点卡',['主控制室','旧活动室','临时集合点']],
+ ['事件卡',['通知被转发一次','现场人员发现设备未到','有人按旧版本开始布置']],
+ ['证据卡',['聊天记录只显示已发送','纸本通知没有版本编号','录音中出现另一段集合时间']]
+];
+let m2Stage=0,m2Cat=0;
 function m2(){
- const you=['A','B','C','D'];
- return `<p>电台要还原一场过去出问题的活动，档案被拆成四份，每人只掌握一部分，只能口头转述。下面用一个<b>示例事件</b>演示一轮会发生什么。</p>
- <h2>演示：信息拼图 ${tag('new')}</h2>
- <div class="panel"><div class="chips" role="group" aria-label="步骤">${['① 各看各的','② 口述汇总','③ 补充文件'].map((n,i)=>`<button type="button" class="chip" data-act="m2s" data-v="${i}" aria-pressed="${m2s===i}">${n}</button>`).join('')}</div>
- <div class="grid g4" style="margin-top:14px">${FR.map((f,i)=>{const open=m2s>0||m2p===i;return `<button type="button" class="card flip" data-act="m2p" data-v="${i}" ${m2s>0?'disabled':''} style="${m2p===i&&m2s===0?'border-color:var(--accent)':''}"><div class="eyebrow">成员${you[i]}</div><b>${f[0]}</b><div class="${open?'':'blur'}" style="font-size:13px;margin-top:6px">${open?f[1]:'这份文件只有持有人能读。点这里想象成你是成员'+you[i]}</div></button>`}).join('')}</div>
- ${m2s===0?'<p class="muted" style="margin:12px 0 0;font-size:13px">第一步：每个人只能看自己那份，不能展示、转交或拍摄。</p>':''}
- ${m2s>=1?`<p style="margin:14px 0 4px"><b>小组第一轮结论：</b>遗漏发生在「阿杰 → 小林」的转告环节。</p>`:''}
- ${m2s>=2?`<div class="notice" style="margin-top:10px"><b>补充文件</b>：通知本来就只发给了阿杰一个人。台长发布时，没有给小林发，也没有确认全员收到。</div><p style="margin:10px 0 0"><b>第二轮结论：</b>遗漏发生在<b>台长发布通知时没有确认全员接收</b>。小组需要说明为什么改变了原来的结论。</p>`:''}</div>
- <h2>核心规则</h2><ul class="l"><li>每位成员只能阅读自己持有的文件，由组内抽签分配，不按部门。${tag('new')}</li><li>不允许展示、转交、拍摄或让别人直接阅读。</li><li>只能口头转述；允许提问、重复确认及记录。</li><li>五组使用同一事件，但日期、人名、细节小幅变化，避免偷听套答案。${tag('new')}</li></ul>
- <h2>最终任务</h2><ol class="l"><li>排列事件发生的正确顺序。</li><li>找出信息传递出现问题的环节。</li><li>判断哪些人员或岗位在什么环节遗漏了信息。</li><li>提出避免类似问题再次发生的方法。</li></ol>
- <p><b>观察重点：</b>成员是否愿意承认信息不完整或判断错误；是否先确认再下结论；是否能整合不同人的资料。</p>
- <h2>时间分配 ${tag('new')}</h2>${seg([['说明',10],['第一轮',40],['提交',5],['第二轮',20],['复盘',10],['缓冲',5]],['s1','s2','s3','s2','s4','s5'])}${rub(2)}`;
+ const cats=M2_CATEGORIES;
+ return `<p>每个人拿到的不是单一线索，而是一份「看似完整、却混入假资讯」的个人档案。全组再共同取得一副卡牌，必须透过提问、交叉核对与排序，拼出完整事发经过。</p>
+ <h2>资料卡结构：五类 × 各10张 ${tag('new')}</h2>
+ <div class="grid g5">${cats.map((c,i)=>`<button class="card flip" type="button" data-act="m2cat" data-v="${i}" style="text-align:left;cursor:pointer;border-color:${m2Cat===i?'var(--accent)':'var(--line)'}"><div class="eyebrow">CATEGORY 0${i+1}</div><b>${c[0]}</b><div class="muted" style="font-size:12px">10张不同描述</div></button>`).join('')}</div>
+ <div class="panel" style="margin-top:12px"><div class="row2" style="justify-content:space-between"><b>${cats[m2Cat][0]}｜样卡预览</b><span class="tag t-new">示意卡</span></div><div class="card-hand">${cats[m2Cat][1].map((x,i)=>`<div class="play-card"><span class="ctype">样卡 0${i+1}</span><span class="cname">${x}</span><span class="ctext">${i===1?'注意：描述可能真实，但不一定代表最终事实。':'需要与其他类别的卡片交叉核对。'}</span></div>`).join('')}</div><p class="muted" style="font-size:12px;margin:10px 0 0">这里只展示每类3张样卡。正式版本每类10张，共50张；每张卡描述不同人物、时间、地点、事件或证据。</p></div>
+ <h2>拼接流程面板</h2>
+ <div class="panel"><div class="chips" role="group" aria-label="流程">${['① 独立阅读','② 交换资讯','③ 排列时间线','④ 还原与报告'].map((x,i)=>`<button type="button" class="chip" data-act="m2s" data-v="${i}" aria-pressed="${m2Stage===i}">${x}</button>`).join('')}</div>
+ ${m2Stage===0?`<p style="margin-top:12px">每人先阅读自己的完整版档案。档案中混有正确、过时、错误及刻意误导的描述。不可直接展示或转交，只能口述内容。</p><div class="notice">个人档案看起来完整，不代表内容全部正确。每个人都必须主动提出自己不确定的地方。</div>`:''}
+ ${m2Stage===1?`<p style="margin-top:12px">组员逐一分享线索，其他人可以追问：谁提供的？什么时候收到？有没有原始记录？是否与其他卡片矛盾？</p><div class="grid g2"><div class="card"><b>已确认</b><p class="muted">有两个以上独立线索支持。</p></div><div class="card"><b>待查证</b><p class="muted">只有单一来源或与其他资讯冲突。</p></div></div>`:''}
+ ${m2Stage===2?`<p style="margin-top:12px">把卡片像剪辑影片一样放上时间轴。时间、人物、地点、事件、证据必须互相对应；无法确认的卡片先放在「待核实区」。</p><div class="timeline">${['起因','通知发出','资讯转递','现场变化','结果'].map((x,i)=>`<div class="tl"><span class="mono">0${i+1}</span><b>${x}</b><small>放入相关卡片</small></div>`).join('')}</div>`:''}
+ ${m2Stage===3?`<p style="margin-top:12px">每组用3分钟讲述完整经过，并说明哪些卡片被排除、哪些资讯曾经误导判断，以及最终依据是什么。</p><div class="notice"><b>报告必须包含：</b>事件经过、关键人物与职责、错误资讯、证据来源、最终判断及改善方法。</div>`:''}</div>
+ <h2>复杂度设计：四种干扰</h2>
+ ${tbl(['干扰类型','卡片表现','需要做的判断'],[['错误时间','事件真实，但时间不对','比对时间记录与先后关系'],['错误人物','人物真实，但责任归属错误','确认谁实际接收／执行'],['错误地点','描述真实，地点被写错','对照场地记录与现场证据'],['因果误导','两件事都发生，但先后关系被误解','分清相关与因果']])}
+ <h2>建议执行规则</h2><ul class="l"><li>每组获得一副50张卡牌：时间、人物、地点、事件、证据各10张；每组另有成员个人档案，里面混有真假资讯。</li><li>卡片不可只按类别分配给固定成员；每个人都应持有不同类别、不同可信程度的资讯。</li><li>允许口述、提问、记录与把卡片放上时间线；未核实卡片先放在待查区。</li><li>第二轮由工作人员追加一张新证据或更正通知，要求小组修正原有时间线。</li><li>各组事件主轴相同，但人物名称或细节可稍作变化，避免直接抄答案。</li></ul>
+ <h2>最终任务与观察重点</h2><ol class="l"><li>排列正确的事件顺序，拼成完整时间线。</li><li>讲述事件经过，并说明人物、地点与责任。</li><li>指出假资讯、过时资讯及误导因果。</li><li>解释如何交叉核实，以及哪些判断需要修正。</li></ol>
+ <p><b>观察重点：</b>主动分享、提问质量、证据意识、资讯整合、愿意承认与修正错误。</p>
+ <h2>时间分配参考</h2>${seg([['说明',8],['个人阅读',10],['交换资讯',22],['排列时间线',20],['补充证据与修正',15],['报告',10],['复盘',5]],['s1','s2','s3','s2','s4','s3','s5'])}${rub(2)}`;
 }
 
 /* M3 simulator */
@@ -471,11 +487,10 @@ function phase4(){const e=720-clk.m4.left;return e<120?'阶段：准备':e<600?'
 
 /* M5 — original card-game adaptation inspired by strategic hand-management games */
 const M5_IDENTITIES=[
- {id:'keeper',name:'规则保管者',count:3,desc:'持有一张真实有效的核心守则。',skill:'守则释义：每局一次，可公开说明自己持有的守则适用条件，并获得台长一次「条件确认」答复。'},
- {id:'staff',name:'普通工作人员',count:7,desc:'持有一张线索卡。',skill:'交叉核对：每局一次，可指定另一位玩家与你交换一条口述线索（不交换实体卡）。'},
- {id:'receiver',name:'错误通知接收者',count:4,desc:'持有一张过时或错误通知，自己不一定知道真伪。',skill:'更正追踪：当你的通知被质疑时，可向台长询问其发布时间或来源是否完整。'},
- {id:'auditor',name:'查验员',count:2,desc:'持有查验权限。',skill:'台长查验：每局一次，秘密选择一张候选守则，台长只向你确认「有效／非有效」；你决定是否公开结果。'},
- {id:'goal',name:'特别任务员',count:4,desc:'持有普通线索与个人目标。',skill:'个人委托：完成隐藏目标可获个人表现加分；不得以破坏全体任务为代价。'}
+ {id:'host',name:'主持人',count:5,hp:4,desc:'负责沟通、协调与稳定团队。',skill:'临场接话：每回合一次，自己或一名队友受到伤害时，可弃1张手牌，将该次伤害减少1点。'},
+ {id:'producer',name:'制作人',count:5,hp:4,desc:'负责资源调度与手牌管理。',skill:'流程调度：每回合一次，弃1张手牌后抽2张牌，再弃1张牌。'},
+ {id:'intel',name:'情报员',count:5,hp:3,desc:'负责查验、观察与资讯判断。',skill:'档案解密：每回合一次，查看一名玩家的1张随机手牌，或查看牌堆顶2张并调整顺序。'},
+ {id:'stage',name:'场务员',count:5,hp:5,desc:'负责保护队友与现场支援。',skill:'紧急支援：每回合一次，可替一名队友承受1点伤害。'}
 ];
 const M5_RULES=[
  {id:'R01',title:'收到通知后先复述，再执行',status:'valid',text:'发布者必须确认接收者已复述关键时间、地点与责任人。'},
@@ -506,7 +521,7 @@ const M5_OBJECTIVES=[
  '记录员：在投票前整理「已核实／待核实／已排除」清单，并获得至少半数玩家认可。'
 ];
 let M5G={
- counts:[3,7,4,2,4],identityDeck:[],ruleDeck:[],tacticDeck:[],hands:[],drawn:null,
+ counts:[5,5,5,5],identityDeck:[],ruleDeck:[],tacticDeck:[],hands:[],drawn:null,
  reveal:false,round:1,turn:0,played:[],votes:Array(10).fill(false),started:false,seed:17
 };
 function m5Count(){return M5G.counts.reduce((a,b)=>a+b,0)}
@@ -520,47 +535,41 @@ function m5Build(){
 }
 function m5DrawIdentity(){if(!M5G.identityDeck.length)m5Build();M5G.drawn=M5G.identityDeck.pop();M5G.started=true}
 function m5DrawTactic(){if(!M5G.tacticDeck.length)M5G.tacticDeck=m5Shuffle(M5_TACTICS.concat(M5_TACTICS),M5G.seed+M5G.turn+99);const c=M5G.tacticDeck.pop();M5G.played.unshift(c);M5G.turn++;if(M5G.turn>=20){M5G.turn=0;M5G.round=2}}
+let m5CardDrawn=null,m5Hp=[4,4,3,5],m5RoleIndex=0,m5Signal=0;
+const M5_SAMPLE_CARDS=[
+ {name:'讯号噪音',type:'干扰牌',desc:'指定一名玩家，造成1点伤害。'},
+ {name:'备用线路',type:'防御牌',desc:'抵消一次对你造成的伤害。'},
+ {name:'频道切换',type:'行动牌',desc:'本回合可重新选择行动目标。'},
+ {name:'机密档案',type:'情报牌',desc:'查看一名玩家的一张随机手牌。'},
+ {name:'紧急维修',type:'补给牌',desc:'回复1点生命值，不能超过角色上限。'}
+];
 function m5(){
- const total=m5Count(),valid=M5_RULES.filter(x=>x.status==='valid').length;
- const revealed=M5G.reveal;
- return `<div class="alert">${tag('new')} 融合修订：保留原稿「20人个人身份、共同选出五条有效守则」的核心目标，加入原创的身份技能、手牌、行动牌、回合与投票机制。玩法借鉴策略卡牌游戏的节奏，但卡牌名称、效果与世界观均为《锅铲电台》原创。</div>
- <h2>游戏目标与胜负条件</h2>
- <div class="grid g2"><div class="card"><b>全体共同目标</b><p>从10张候选守则中选出5张作为《全台广播》。其中5张有效、3张过时、2张伪造；选中的有效守则达到4张或以上，全体任务成功。</p></div><div class="card"><b>个人目标</b><p>每人有一张身份卡和一项个人委托。个人目标只奖励良好参与、核实与沟通行为，不允许以破坏全体任务为胜利条件。</p></div></div>
- <div class="seg" style="max-width:520px;margin-top:12px"><div class="s3" style="flex:5">有效 5</div><div class="s4" style="flex:3">过时 3</div><div class="s2" style="flex:2">伪造 2</div></div>
- <p class="muted" style="font-size:12px;margin-top:5px">安全守则、饮食、身体活动、设备操作与休息规定不进入卡牌池，永远有效且不接受挑战。</p>
- <h2>身份牌配置（20人）</h2>
- <div class="panel"><div class="tw"><table><thead><tr><th>身份</th><th class="n">人数</th><th>身份能力</th></tr></thead><tbody>${M5_IDENTITIES.map((r,i)=>`<tr><td><b>${r.name}</b></td><td class="n"><div class="row2" style="gap:4px;flex-wrap:nowrap;justify-content:flex-end"><button class="btn alt" type="button" style="padding:2px 8px" data-act="m5count" data-i="${i}" data-d="-1">−</button><b class="mono">${M5G.counts[i]}</b><button class="btn alt" type="button" style="padding:2px 8px" data-act="m5count" data-i="${i}" data-d="1">+</button></div></td><td>${r.skill}</td></tr>`).join('')}</tbody></table></div><p class="${total===20?'':'alert'}" style="margin:10px 0 0"><b class="mono">合计 ${total}/20</b> ${total===20?'<span style="color:var(--ok)">✓ 人数正确</span>':'请调整至20人后再洗牌。'}</p></div>
- <h2>卡牌类型</h2>
- <div class="grid g3">
- <div class="card"><div class="eyebrow">01 · 身份牌</div><h3>身份与个人委托</h3><p class="muted">决定你掌握什么信息、拥有什么能力，以及个人观察目标。</p></div>
- <div class="card"><div class="eyebrow">02 · 守则牌</div><h3>10张候选守则</h3><p class="muted">5张有效、3张过时、2张伪造。每张有编号、内容、来源与状态。</p></div>
- <div class="card"><div class="eyebrow">03 · 行动牌</div><h3>行动与查验</h3><p class="muted">核对来源、交叉询问、公开档案、版本追溯等，帮助全场收集证据。</p></div>
- </div>
- <h2>卡牌预览与洗牌</h2>
- <div class="panel">
- <div class="card-toolbar"><button class="btn acc" type="button" data-act="m5shuffle" ${total!==20?'disabled':''}>洗牌并开始新局</button><button class="btn alt" type="button" data-act="m5identity">抽取一张身份样卡</button><button class="btn alt" type="button" data-act="m5tactic">抽取行动牌</button><button class="btn alt" type="button" data-act="m5reveal">${revealed?'隐藏真伪':'台长揭晓真伪'}</button></div>
- <p class="muted" style="font-size:12px;margin:8px 0">这是供筹备团队测试的卡牌样机。正式营会时应把身份牌与线索卡实体印制，营员各自秘密领取；网站不应在营员面前公开身份牌堆。</p>
- ${M5G.drawn?`<div class="card" style="margin-top:12px;border-color:var(--accent)"><div class="eyebrow">抽到的身份样卡</div><h3 style="margin:4px 0">${M5G.drawn.name}</h3><p>${M5G.drawn.desc}</p><p><b>能力：</b>${M5G.drawn.skill}</p><p><b>个人委托：</b>${M5G.drawn.objective}</p></div>`:''}
- <h3>候选守则牌（台长／工作人员视角）</h3><div class="card-hand">${M5_RULES.map(r=>`<div class="play-card ${revealed?'rule-'+(r.status==='valid'?'valid':r.status==='old'?'old':'fake'):''}"><span class="ctype">${r.id} · ${revealed?(r.status==='valid'?'有效':r.status==='old'?'过时':'伪造'):'状态封存'}</span><span class="cname">${r.title}</span><span class="ctext">${r.text}</span></div>`).join('')}</div>
- <h3>行动牌样例</h3><div class="card-hand">${M5_TACTICS.map(c=>`<div class="play-card"><span class="ctype">${c.type}</span><span class="cname">${c.name}</span><span class="ctext">${c.desc}</span></div>`).join('')}</div>
- </div>
- <h2>回合机制（策略卡牌式）</h2>
- <div class="panel">
- <div class="card-stat"><div class="card"><span class="muted">每人行动回合</span><b>1次</b><span class="muted">约30秒</span></div><div class="card"><span class="muted">全场行动轮</span><b>20人</b><span class="muted">依座位顺序</span></div><div class="card"><span class="muted">主要目标</span><b>5选5</b><span class="muted">有效守则至少4张</span></div></div>
- <ol class="l"><li><b>准备阶段：</b>每人领取1张身份牌、1张个人委托、1张线索牌及1张行动牌；身份与委托不可展示，线索可口述。</li><li><b>摸牌阶段：</b>轮到自己时，从行动牌堆抽1张；手牌上限3张，超出时弃至3张。</li><li><b>行动阶段：</b>每人可使用1张行动牌，或选择「公开线索／询问／暂不行动」。每张牌使用后弃置。</li><li><b>响应阶段：</b>被询问者可口述来源、时间与接收对象；不得强迫展示身份牌。查验结果由台长按卡牌说明公布。</li><li><b>讨论阶段：</b>20人完成一轮行动后，开放3至5分钟自由讨论，整理已核实、待核实及排除的候选守则。</li><li><b>投票阶段：</b>每人获得5枚选票，每张候选守则最多投1票；投给自己认为应进入广播的5张守则。全场汇总后，票数最高的5张入选。平票时由台长主持一次限时复核后再投票。</li><li><b>揭晓阶段：</b>台长公开10张守则的真伪、来源与版本，计算全体准确度，再结算个人委托。</li></ol>
- </div>
- <h2>45分钟流程</h2>
- ${seg([['说明及发牌',5],['第一轮交流',10],['行动回合',10],['第二轮线索更新',8],['提案与辩论',7],['投票及揭晓',5]],['s1','s2','s3','s2','s4','s1'])}
- <p class="muted" style="font-size:13px;margin-top:7px">建议营前一晚只发身份牌与个人委托，不进行夜间行动；正式45分钟游戏在第二天早上进行，保留睡眠时间。</p>
- <h2>个人委托与计分</h2>
- <ul class="l">${M5_OBJECTIVES.map(x=>`<li>${x}</li>`).join('')}</ul>
- <p>个人表现评分仍沿用：广播准确度30、信息核实行为20、表达与立场15、对共识的贡献20、承认或修正错误15。每组4人的个人分取平均，计入该组 Mission 5 分数。</p>
- <h2>规则边界与裁判口径</h2>
- <ul class="l"><li>不设淘汰、攻击、伤害或必须说谎的身份；所有人从开始到结束都能参与。</li><li>行动牌不能夺走他人身份牌、强制公开私人卡牌，或取消他人发言权。</li><li>玩家可以选择暂不公开手牌，但不得伪造工作人员签发的证据。</li><li>台长只确认卡牌规则和来源，不代替玩家决定投票。</li><li>任何人说「暂停」，立即停止游戏；安全守则永远有效，不参与真假机制。</li></ul>
- <h2>工作人员营前准备</h2>
- <ul class="l"><li>印制20张身份牌、20张个人委托、10张候选守则牌、至少30张行动牌及10张线索牌。</li><li>每张守则牌背面标注编号，正面印内容；工作人员另备真伪答案表。</li><li>台长与计分员使用同一份答案表；营员不得提前看到状态。</li><li>试玩时检查每张卡的效果是否清楚、是否可能让某位营员长期无事可做。</li></ul>
- <h2>本版待测试事项</h2>
- <ul class="l"><li>20人依序行动是否能在10分钟内完成；若超时，改为每组代表轮流使用行动牌，其余成员仍可自由交流。</li><li>行动牌数量及每人初始手牌数量是否平衡。</li><li>守则牌内容与身份线索是否能让营员通过交叉验证找出至少4张有效规则。</li></ul>
+ const total=m5Count();
+ return `<div class="alert">${tag('new')} Mission 5 改为《THE LAST BROADCAST》：以三国杀式的回合、血条、角色技能、抽牌与阵营目标为参考，所有角色、技能与卡牌均为原创。此面板是机制提案，不是完整可玩的线上游戏。</div>
+ <h2>故事目标：完成最后一次广播</h2>
+ <div class="grid g2"><div class="card"><b>播出组</b><p>收集节目片段、保护关键角色，并在限定回合内完成广播。</p><span class="tag t-ok">建议16人</span></div><div class="card"><b>干扰组</b><p>阻止节目片段集齐，或在广播启动前让关键设备失效。</p><span class="tag t-warn">建议4人</span></div></div>
+ <p class="muted" style="font-size:12px">阵营与岗位独立：主持人、制作人、情报员、场务员都可能属于任一阵营。阵营比例与胜利条件需经试玩调整。</p>
+ <h2>四种岗位角色卡（20人）</h2>
+ <div class="panel"><div class="tw"><table><thead><tr><th>角色</th><th>人数</th><th>HP</th><th>定位与专属技能</th></tr></thead><tbody>${M5_IDENTITIES.map((r,i)=>`<tr><td><b>${r.name}</b></td><td>${M5G.counts[i]}</td><td><b class="mono">${r.hp}</b></td><td>${r.desc}<br><span class="muted">${r.skill}</span></td></tr>`).join('')}</tbody></table></div><p class="${total===20?'':'alert'}" style="margin:10px 0 0"><b class="mono">合计 ${total}/20</b> ${total===20?'✓ 人数正确':'请调整至20人。'}</p></div>
+ <h2>血条与角色样卡</h2>
+ <div class="grid g4">${M5_IDENTITIES.map((r,i)=>`<div class="card"><div class="eyebrow">${r.name}</div><div class="mono" style="font-size:22px;font-weight:700">${'♥'.repeat(m5Hp[i])}<span class="muted">${'♡'.repeat(r.hp-m5Hp[i])}</span></div><p class="muted" style="font-size:12px">初始生命 ${r.hp} HP</p><button class="btn alt" type="button" data-act="m5hp" data-i="${i}" data-d="-1">受伤 −1</button> <button class="btn alt" type="button" data-act="m5hp" data-i="${i}" data-d="1">回复 +1</button><p class="muted" style="font-size:11px">此处为筹备预览血条，非20名玩家的实时状态。</p></div>`).join('')}</div>
+ <h2>卡牌类型与抽卡预览</h2>
+ <div class="grid g3">${[['干扰牌','造成伤害或限制行动'],['防御牌','抵挡伤害、保护队友'],['行动牌','改变行动顺序或目标'],['情报牌','查看、核对或交换资讯'],['补给牌','回复生命、补充手牌'],['节目片段牌','完成播出组的共同目标']].map((x,i)=>`<div class="card"><div class="eyebrow">CARD TYPE 0${i+1}</div><b>${x[0]}</b><p class="muted" style="font-size:12px">${x[1]}</p></div>`).join('')}</div>
+ <div class="panel"><div class="card-toolbar"><button class="btn acc" type="button" data-act="m5drawsample">抽一张行动牌样卡</button><button class="btn alt" type="button" data-act="m5drawrole">抽一张岗位样卡</button><button class="btn alt" type="button" data-act="m5sig" data-d="1">模拟取得讯号点 +1</button></div>
+ ${m5CardDrawn?`<div class="play-card" style="margin-top:12px;border-color:var(--accent)"><span class="ctype">${m5CardDrawn.type}</span><span class="cname">${m5CardDrawn.name}</span><span class="ctext">${m5CardDrawn.desc}</span></div>`:''}
+ <p style="margin:12px 0 0"><b>目前模拟讯号点：</b><span class="mono">${m5Signal}</span> 点 <span class="muted">（可用于兑换额外抽牌或一次性技能，兑换比例待试玩。）</span></p></div>
+ <h2>前置任务奖励：把 Mission 1–4 带进最终局</h2>
+ ${tbl(['来源任务','取得方式','Mission 5用途'],[['Mission 1｜通讯牌','成功补足其他组缺失资讯／有效跨组联络','保护、交换或传递手牌'],['Mission 2｜查证牌','找出假资讯并说明证据链','查验一张手牌或守则线索'],['Mission 3｜补给牌','完成紧急任务或有效调度人力','回复1 HP或补充手牌'],['Mission 4｜情报牌','从NPC取得隐藏资讯并追问来源','查看情报、保护队友或获得额外抽牌']])}
+ <p class="muted" style="font-size:12px">建议每组先取得团队奖励，再平均分配给组员个人使用；避免奖励只集中在表现最突出的一个人身上。十三号档案柜可额外奖励讯号点。</p>
+ <h2>回合流程参考</h2>
+ <ol class="l"><li><b>准备：</b>每人领取岗位角色卡、隐藏阵营卡、初始手牌与生命值标记。</li><li><b>摸牌：</b>轮到自己时抽2张牌，手牌上限建议5张。</li><li><b>行动：</b>使用攻击、防御、情报、补给或节目片段牌；每回合建议最多打出1张主要行动牌。</li><li><b>发动技能：</b>每种岗位每回合最多发动一次专属技能。</li><li><b>结束：</b>检查手牌上限与状态，轮到下一位玩家。</li></ol>
+ <h2>胜利条件建议</h2>
+ <div class="grid g2"><div class="card"><b>播出组胜利</b><p>在第6轮结束前集齐3张节目片段，并启动广播。</p></div><div class="card"><b>干扰组胜利</b><p>第6轮结束时仍未启动广播，或所有节目片段持有人均失去行动能力。</p></div></div>
+ <h2>淘汰与参与感</h2>
+ <p>HP归零即进入「静音状态」：不能攻击或使用一般行动牌，但可以担任观察员，记录关键情报；每轮可使用一次「最后通告」，让一名玩家抽取1张防御牌。这样保留血条淘汰感，同时避免过早出局后完全无事可做。</p>
+ <h2>卡牌样例</h2><div class="card-hand">${M5_SAMPLE_CARDS.map(c=>`<div class="play-card"><span class="ctype">${c.type}</span><span class="cname">${c.name}</span><span class="ctext">${c.desc}</span></div>`).join('')}</div>
+ <h2>时间与测试建议</h2>${seg([['说明与发牌',5],['第一阶段',10],['第二阶段',10],['最终广播',10],['结算与复盘',10]],['s1','s2','s3','s4','s5'])}
+ <ul class="l"><li>建议先安排45分钟试玩；若回合太慢，再缩短为每轮由代表执行行动。</li><li>测试角色平衡、HP差距、阵营胜率、抽牌节奏与淘汰后的参与感。</li><li>不要让Mission 1–4奖励直接增加大量伤害；跨任务奖励以防御、查验、补给与额外选择为主。</li><li>所有实体卡牌效果必须写明：使用时机、目标、持续时间、能否抵挡及是否每局限用一次。</li></ul>
  ${rub(5)}`;
 }
 /* M6 */
@@ -661,7 +670,7 @@ const act={
  m1l(a){m1l=+a.dataset.v;show()},
  clk(a){const c=clk[a.dataset.id];c.run=!c.run},
  clkr(a){const c=clk[a.dataset.id];c.run=false;c.left=+a.dataset.s;tick(true)},
- m2s(a){m2s=+a.dataset.v;show()},m2p(a){m2p=+a.dataset.v;show()},
+ m2s(a){m2Stage=+a.dataset.v;show()},m2cat(a){m2Cat=+a.dataset.v;show()},m2p(a){m2p=+a.dataset.v;show()},
  simPreset(){sim.act=[];sim.log=[];sim.pend=null;simStart(STATIONS[0],1,2);simStart(STATIONS[2],3,2);simPush('收到紧急事件「重要资料失踪」。');sim.pend=EMERG[1];m3draw()},
  simReset(){sim.act=[];sim.log=[];sim.pend=null;sim.done=0;sim.drop=0;m3draw()},
  simGo(a){const s=STATIONS.find(x=>x.id==a.dataset.id);simStart(s,s.id,+a.dataset.n);m3draw()},
@@ -675,6 +684,10 @@ const act={
  m5identity(){if(!M5G.identityDeck.length)m5Build();m5DrawIdentity();show()},
  m5tactic(){m5DrawTactic();show()},
  m5reveal(){M5G.reveal=!M5G.reveal;show()},
+ m5hp(a){const i=+a.dataset.i;m5Hp[i]=Math.max(0,Math.min(M5_IDENTITIES[i].hp,m5Hp[i]+(+a.dataset.d)));show()},
+ m5drawsample(){m5CardDrawn=M5_SAMPLE_CARDS[Math.floor(Math.random()*M5_SAMPLE_CARDS.length)];show()},
+ m5drawrole(){const r=M5_IDENTITIES[Math.floor(Math.random()*4)];m5CardDrawn={name:r.name,type:'岗位样卡 · '+r.hp+' HP',desc:r.skill};show()},
+ m5sig(a){m5Signal=Math.max(0,m5Signal+(+a.dataset.d));show()},
  m6m(a){M6S.mode=a.dataset.v;show()},
  schD(a){schD=+a.dataset.v;schOpen=-1;show()},schO(a){const i=+a.dataset.i;schOpen=schOpen===i?-1:i;show()},
  stC(a){const v=+a.dataset.v;stC=stC===v?-1:v;show()},
