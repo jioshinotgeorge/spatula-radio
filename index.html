@@ -11,27 +11,178 @@ a{color:inherit}header{position:sticky;top:0;background:rgba(255,255,255,.96);ba
 section{padding-top:30px}h2{font-size:25px;line-height:1.3;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid #bbb}h3{font-size:18px;margin:22px 0 8px}h4{font-size:15px;margin:15px 0 5px}.muted{color:var(--muted)}.lead{font-size:17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box{border:1px solid var(--line);border-radius:var(--radius);padding:15px;background:#fff}.box.soft{background:var(--soft)}.tag{display:inline-block;font:11px ui-monospace,monospace;border:1px solid #bbb;border-radius:4px;padding:2px 6px;margin:0 5px 5px 0;color:#444}.chapter{border:1px solid #ccc;border-radius:12px;margin:14px 0;overflow:hidden}.chapter summary{cursor:pointer;list-style:none;padding:16px;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center}.chapter summary::-webkit-details-marker{display:none}.chapter summary:after{content:'＋';font-size:20px;color:#555}.chapter[open] summary:after{content:'−'}.num{font:12px ui-monospace,monospace;color:#666}.chapter-title{font-size:18px;font-weight:800}.en{display:block;font-size:12px;color:#666;font-weight:500;margin-top:2px}.duration{font:11px ui-monospace,monospace;border:1px solid #ccc;padding:3px 7px;border-radius:4px;white-space:nowrap}.chapter-body{padding:0 18px 18px 70px;border-top:1px solid #eee}.chapter-body ul{padding-left:20px;margin:6px 0}.meaning{border-left:3px solid #111;padding:9px 12px;background:#f5f5f5;margin:12px 0}.callout{border:1px solid #111;padding:14px;border-radius:8px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e5e5e5;vertical-align:top}th{background:#f3f3f3;font-weight:700}tr:last-child td{border-bottom:0}.timeline-day{display:grid;grid-template-columns:1fr 1fr;gap:14px}.day{border:1px solid var(--line);border-radius:10px;padding:14px}.event{display:grid;grid-template-columns:68px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #eee}.event:last-child{border-bottom:0}.time{font:12px ui-monospace,monospace;color:#555}.check{padding-left:0;list-style:none}.check li{padding:5px 0;border-bottom:1px solid #eee}.check li:before{content:'□';margin-right:9px}.pending{background:#f4f4f4;border:1px dashed #999;padding:12px;border-radius:8px}.footer{margin-top:50px;padding-top:15px;border-top:1px solid #bbb;color:#666;font-size:12px}
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.timeline-day{grid-template-columns:1fr}.chapter summary{grid-template-columns:32px 1fr auto;padding:13px}.chapter-body{padding:0 14px 15px}.wrap{padding:20px 15px 60px}.hero{padding-top:25px}}
 @media print{header,nav,.print{display:none!important}.wrap{max-width:none;padding:0}.chapter{break-inside:avoid}.chapter:not([open]) .chapter-body{display:block}body{font-size:12px}.hero{padding-top:0}}
+
+/* Interactive workspace */
+.tools{position:sticky;top:92px;z-index:8;background:rgba(255,255,255,.97);border:1px solid #ddd;border-radius:10px;padding:10px;margin:18px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools input{flex:1;min-width:180px;border:1px solid #ccc;border-radius:6px;padding:9px 11px;font:inherit}
+.tools button,.mini-btn{background:#fff;border:1px solid #aaa;border-radius:6px;padding:8px 11px;cursor:pointer;font:inherit;font-size:13px}
+.tools button:hover,.mini-btn:hover{background:#111;color:#fff;border-color:#111}
+.progress{height:5px;background:#eee;border-radius:8px;overflow:hidden;flex-basis:100%}.progress span{display:block;height:100%;width:0;background:#111;transition:width .2s}
+.tool-status{font-size:12px;color:#666;white-space:nowrap}
+.chapter-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.task-checks{border:1px dashed #bbb;border-radius:8px;padding:12px;margin:14px 0;background:#fafafa}
+.task-checks h4{margin:0 0 8px}
+.task-checks label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px}
+.task-checks input{margin-top:5px;accent-color:#111}
+.task-checks label.done span{text-decoration:line-through;color:#888}
+.notes{border:1px solid #ddd;border-radius:10px;padding:14px;margin:22px 0}
+.notes textarea{width:100%;min-height:110px;border:1px solid #ccc;border-radius:6px;padding:10px;font:14px/1.6 inherit;resize:vertical}
+.notes .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rotation-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.rotation-tools select{padding:8px;border:1px solid #bbb;border-radius:6px;background:#fff}
+.rotation-table td.active-cell{background:#111;color:#fff;font-weight:700}
+.hidden-by-search{display:none!important}
+@media(max-width:650px){.tools{top:84px}.tool-status{width:100%}}
+@media print{.tools,.chapter-actions,.task-checks,.notes,.rotation-tools{display:none!important}}
+
 </style>
 </head><body>
 <header><div class="bar"><div class="brand">锅铲电台</div><span class="onair">ON AIR / PLANNING FILE</span><span class="grow"></span><button class="print" onclick="window.print()">打印 / PDF</button></div><nav>
-<a href="#overview">企划概览</a><a href="#story">剧情主线</a><a href="#chapters">六大任务</a><a href="#broadcast">广播剧情</a><a href="#teams">分组</a><a href="#rules">总规则</a><a href="#schedule">时间表</a><a href="#pending">待确认</a>
+<a href="#overview">企划概览</a><a href="#story">剧情主线</a><a href="#chapters">六大任务</a><a href="#broadcast">广播剧情</a><a href="#teams">分组</a><a href="#rules">总规则</a><a href="#schedule">时间表</a><a href="#workspace">互动工作区</a><a href="#pending">待确认</a>
 </nav></header>
 <main class="wrap">
 <div class="hero"><div class="eyebrow">Two-day-one-night · Buddhist camp committee training</div><h1>锅铲电台</h1><div class="subtitle">《注意事项》｜中学生佛学生活营工委培训企划</div><p class="muted">一档迟迟未能播出的节目，六个待解决的任务，以及一群必须学会彼此协作的新进电台工作人员。</p><div class="stats"><div class="stat"><b>2D1N</b><span>两天一夜</span></div><div class="stat"><b>20</b><span>预计营员人数</span></div><div class="stat"><b>5 × 4</b><span>五组，每组四人</span></div><div class="stat"><b>6</b><span>章节任务</span></div></div></div>
+
+<div class="tools" aria-label="企划互动工具">
+  <input id="planSearch" type="search" placeholder="搜索章节、玩法、规则或培训意义…" aria-label="搜索企划内容">
+  <button type="button" id="expandAll">展开全部</button>
+  <button type="button" id="collapseAll">收起全部</button>
+  <button type="button" id="clearSearch">清除搜索</button>
+  <span class="tool-status" id="progressText">任务准备进度：0 / 6</span>
+  <div class="progress"><span id="progressBar"></span></div>
+</div>
+
 <section id="overview"><h2>01｜企划概览</h2><div class="grid"><div class="box"><h3>活动目标</h3><ul><li>建立团队凝聚力与互信。</li><li>训练沟通、表达及主持能力。</li><li>提升判断、应变与任务分配能力。</li><li>培养独立行动及承担责任的意识。</li><li>理解不同岗位之间的关系与整体运作。</li></ul></div><div class="box"><h3>整体设计原则</h3><ul><li>以剧情串联六项任务，任务本身承担培训目的。</li><li>透过体验、复盘及总结，把游戏行为转化为学习。</li><li>营员不使用手机；如需电子设备，由工委安排少量电脑。</li><li>剧情不设置单一绝对反派，重点在于团队中的疏忽如何累积。</li></ul></div></div></section>
 <section id="story"><h2>02｜剧情主线</h2><p class="lead">营员成为锅铲电台的新进工作人员，接手一档一直无法播出的特别节目。</p><div class="box soft"><h3>故事起点</h3><p>电台留下了一批未整理的档案、一套故障的讯号装置，以及关于特别节目母带失踪的零碎记录。新进工作人员必须完成六项工作，逐步修复电台并找出节目无法播出的原因。</p></div><h3>明线：六项工作逐步推进</h3><ol><li>修复电台核心装置。</li><li>整理旧档案，重建母带失踪经过。</li><li>处理临时工作与突发事件。</li><li>访谈相关人员，筛选录音证词。</li><li>面对电台内部的身份与立场冲突。</li><li>完成电台各岗位工作，并整合最终节目。</li></ol><h3>暗线：六个逐渐浮现的问题</h3><div class="table-wrap"><table><thead><tr><th>章节</th><th>暗线问题</th></tr></thead><tbody><tr><td>嘈杂的声音</td><td>通知在传递过程中遗漏重要内容。</td></tr><tr><td>档案101</td><td>错误时间被当成正确时间，后续工作沿用错误版本。</td></tr><tr><td>随叫随到</td><td>所有人忙于回应，却没有分清事情的轻重缓急。</td></tr><tr><td>你说得对</td><td>选择性透露事实，资讯未经核实便被接受。</td></tr><tr><td>来人护驾</td><td>每个人保护自己的立场，逐渐各自为战。</td></tr><tr><td>电台发烧友</td><td>每个人完成自己的部分，却没有把成果整合起来。</td></tr></tbody></table></div><div class="callout" style="margin-top:15px"><b>最终反转</b><p>一直寻找的未播出节目，其实就是营员正在经历的这场佛学生活营。节目记录的不是某一个人的错误，而是每一次沟通、选择、合作与承担。</p></div></section>
 <section id="chapters"><h2>03｜六大章节与任务设计</h2><p class="muted">点击章节展开内容。任务时长包含讲解、执行及总结。</p>
-<details class="chapter" open><summary><span class="num">01</span><span class="chapter-title">嘈杂的声音<span class="en">The Number You Dialed Is Currently Unavailable</span></span><span class="duration">90 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 1</span><span class="tag">沟通与指令</span><h3>任务故事</h3><p>电台的讯号维修机器人发生故障，需要各组根据有限且不完整的图纸，分别制作不同模块，最后组合成完整装置。</p><h3>玩法与岗位</h3><ul><li>五组分别负责机器人不同模块，最后在中央组合。</li><li><b>Observer：</b>观察图纸并掌握资料。</li><li><b>Communicator：</b>把图纸资讯传递给Builder。</li><li><b>Builder：</b>负责搭建，过程中不能说话或回应。</li><li><b>Coordinator：</b>可查看图纸与模型、与其他组协调，并使用对讲机。</li><li>各组图纸设置不同缺漏：缺颜色、尺寸、方块、编号、方向或连接提示。</li><li>Coordinator可与其他组Coordinator交换资讯；每次对讲机最多30秒，每组每轮最多联系两组，不可直接交换图纸。</li></ul><h3>检查重点</h3><p>机器人结构、颜色、方向、模块连接及跨组资讯是否完整。最终可加入系统错误通知，要求营员检查并修正。</p><div class="meaning"><b>培训意义</b><br>训练清楚下达指令、完整接收讯息、主动确认及跨组沟通。听见不代表理解，传达也不代表对方正确接收。</div><p><b>复盘重点：</b>当资讯不完整时，有没有主动确认？有没有把重要细节遗漏？</p></div></details>
-<details class="chapter"><summary><span class="num">02</span><span class="chapter-title">档案101<span class="en">File 101</span></span><span class="duration">90 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 2</span><span class="tag">资讯整理与主动交流</span><h3>任务故事</h3><p>特别节目母带失踪，电台留下不同人员、地点、时间与事件的档案。各组必须透过分散的资料，重建事件经过。</p><h3>玩法与规则</h3><ul><li>档案分为时间卡、人物卡、地点卡、事件卡及证据卡。</li><li>各组成员持有不同卡片，卡片中混合真实、错误或不完整资讯。</li><li>不可直接交换卡片，只能透过口头描述与分享资料。</li><li>先完成初步拼接，再发放新的档案或时间记录。</li><li>发现错误时间后，重新排列时间线并核对证据。</li><li>最终将资料贴在大型时间线上，重建完整事件。</li></ul><h3>资料整理方向</h3><ul><li>区分事实、推测与不确定资讯。</li><li>核对时间、人物、地点及证据来源。</li><li>主动分享自己掌握的内容，不等待别人询问。</li><li>发现矛盾时先核实，不急着下结论。</li></ul><div class="meaning"><b>培训意义</b><br>训练主动沟通、表达、资料分类、交叉核对与建立共同理解。完整答案通常不在某一个人手上。</div><p><b>复盘重点：</b>有没有主动分享？有没有把推测当事实？团队如何确认最终版本？</p></div></details>
-<details class="chapter"><summary><span class="num">03</span><span class="chapter-title">随叫随到<span class="en">One Call Away</span></span><span class="duration">150 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 3</span><span class="tag">分工、配合与优先顺序</span><h3>任务故事</h3><p>电台同时收到固定工作与突发通知。各组必须在有限人力资源下安排任务，并应对临时变化。</p><h3>资源规则（已确认）</h3><ul><li>每组拥有<b>8点人力资源</b>。</li><li>每项任务至少安排2人，依任务成本锁定相应点数。</li><li>成员被安排执行任务期间，不能同时参加其他任务。</li><li>完成任务或正式撤回后，相关人力点才释放。</li><li>突发事件会要求团队重新判断优先级及调配人手。</li></ul><h3>固定任务站（当前设计）</h3><div class="table-wrap"><table><thead><tr><th>站点</th><th>任务内容</th><th>人力成本</th></tr></thead><tbody><tr><td>档案整理室</td><td>拼图</td><td>3点</td></tr><tr><td>讯号室</td><td>绳索雷射障碍</td><td>3点</td></tr><tr><td>节目制作室</td><td>数独＋象棋残局</td><td>4点</td></tr><tr><td>器材室</td><td>结构承重与轻微摇晃测试（使用安全材料）</td><td>4点</td></tr><tr><td>咨询柜台</td><td>找不同</td><td>3点</td></tr></tbody></table></div><h3>突发事件（当前设计）</h3><ul><li>场地问题：搬运物资至新位置（6点）。</li><li>重要资料失踪：派员到指定区域寻档（5点）。</li><li>工作人员缺席：接手站点工作（6点）。</li><li>错误通知已发：派员到各站更正（5点）。</li></ul><p>每组至少遇到两次突发事件。活动范围须预先划定；禁止在楼梯、湿滑地面及车辆通道奔跑。</p><h3>判断框架</h3><ul><li><b>Must do：</b>不处理会影响安全、基本运作或任务继续。</li><li><b>Should do：</b>对目标有帮助，但可以安排先后。</li><li><b>Want to do：</b>个人想做或偏好做，但当前并非必要。</li></ul><div class="meaning"><b>培训意义</b><br>训练分工、协调、资源管理与优先级判断。不是所有事情都能同时完成，懂得取舍才是真正的协调能力。</div><p><b>复盘重点：</b>团队如何决定先做什么？资源不足时如何协商、撤回或重新分配？</p></div></details>
-<details class="chapter"><summary><span class="num">04</span><span class="chapter-title">你说得对<span class="en">You = Correct</span></span><span class="duration">135 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 4</span><span class="tag">观察、聆听与辨别</span><h3>任务故事</h3><p>工作人员必须调查母带失踪事件，访谈五位相关人士，并从录音中筛选有用证词。</p><h3>五位NPC</h3><ul><li><b>热心前辈：</b>健谈、热心，提供大量但不全相关的内容。</li><li><b>冷淡主管：</b>严谨保守，只回答被问到的问题。</li><li><b>质疑者：</b>不轻易相信别人，会反驳其他证词。</li><li><b>紧张新人：</b>记得事情但容易说错细节。</li><li><b>神秘嘉宾：</b>谨慎沉默，知道重要资讯但不主动透露。</li></ul><h3>访谈规则</h3><ul><li>每组4人：Interviewer、Co-host、Note-taker、Producer。</li><li>五轮访谈；每轮12分钟（准备2分钟、调查7分钟、整理及换场3分钟）。</li><li>访谈需录音，之后筛选有效证词、闲聊、重复、不完整回答、矛盾及误解片段。</li><li>每组提交3段有效片段、1段争议片段、1段待确认片段，交给Mission 6使用。</li></ul><h3>提问与核实</h3><ul><li>使用开放式、确认式、追问式及比较式问题。</li><li>留意事实、遗漏、前后矛盾与未经证实的推测。</li><li>不要单凭紧张、停顿或眼神判断一个人说谎。</li><li>核对时间、人物、来源及其他证据。</li></ul><div class="meaning"><b>培训意义</b><br>训练提问、聆听、观察与辨别。听见不代表理解，看到不代表知道，判断前必须收集足够资讯。</div><p><b>复盘重点：</b>有没有问到关键问题？有没有因为对方说得肯定就直接相信？</p></div></details>
-<details class="chapter"><summary><span class="num">05</span><span class="chapter-title">来人护驾<span class="en">Got Assassin</span></span><span class="duration">150 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 5</span><span class="tag">独立行动与承担选择</span><h3>任务故事</h3><p>电台内部出现不同立场。工作人员必须在隐藏身份、有限手牌及角色技能下，判断谁值得信任、何时行动，以及如何承担选择的后果。</p><h3>隐藏身份配置（暂定）</h3><div class="table-wrap"><table><thead><tr><th>阵营身份</th><th>游戏称呼</th><th>人数</th><th>身份状态</th></tr></thead><tbody><tr><td>主公</td><td>主播</td><td>1</td><td>公开身份</td></tr><tr><td>忠臣</td><td>幕后</td><td>5</td><td>隐藏身份</td></tr><tr><td>反贼</td><td>黑粉</td><td>11</td><td>隐藏身份</td></tr><tr><td>内奸</td><td>坤粉</td><td>3</td><td>隐藏身份</td></tr><tr><th>合计</th><th></th><th>20</th><th></th></tr></tbody></table></div><h3>岗位角色（角色牌与身份牌分开）</h3><ul><li>主持人</li><li>制作人</li><li>情报员</li><li>场务员</li></ul><p>岗位技能、HP、卡牌比例、每轮流程、胜利条件及六轮结束判定，均保留为后续细化项目，本版本不视为最终规则。</p><h3>目前讨论过的机制方向</h3><ul><li>以HP及手牌进行回合制卡牌对抗。</li><li>角色岗位拥有不同能力，身份阵营保持隐藏。</li><li>前置任务表现可能影响Mission 5的角色奖励，具体方式待定。</li><li>被淘汰者进入「静音频道」成为观察员，不再影响游戏，可记录过程供复盘。</li></ul><div class="meaning"><b>培训意义</b><br>团队合作之外，个人也必须具备独立判断与行动能力。理解自己的角色、评估风险、主动寻找方法，并为自己的选择负责。</div><p><b>复盘重点：</b>有没有只等待别人指示？有没有理解自己的责任与行动后果？</p></div></details>
-<details class="chapter"><summary><span class="num">06</span><span class="chapter-title">电台发烧友<span class="en">Radio Fever</span></span><span class="duration">150 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 6</span><span class="tag">岗位责任与成果整合</span><h3>任务故事</h3><p>电台进入最终制作阶段。每组必须轮流完成不同岗位的实际工作，最后把各岗位成果整合成一档完整节目。</p><h3>五个工作站</h3><div class="table-wrap"><table><thead><tr><th>站点</th><th>工作内容</th></tr></thead><tbody><tr><td>动态游戏</td><td>完善动态游戏设计，测试流程与规则。</td></tr><tr><td>静态游戏</td><td>完善静态游戏设计，测试题目与玩法。</td></tr><tr><td>备菜下厨</td><td>分工洗菜、切菜、下厨及餐具整理。</td></tr><tr><td>场地整理</td><td>辨认需整理区域、寻找道具、分工打扫与归位。</td></tr><tr><td>剪辑</td><td>使用Mission 4筛选片段，结合前一天记忆剪辑故事并撰写文案。</td></tr></tbody></table></div><h3>五组轮换表（每站30分钟）</h3><div class="table-wrap"><table><thead><tr><th>轮次</th><th>梵音</th><th>法音</th><th>慧声</th><th>慈声</th><th>觉音</th></tr></thead><tbody><tr><td>1</td><td>动态</td><td>静态</td><td>厨房</td><td>场地</td><td>剪辑</td></tr><tr><td>2</td><td>静态</td><td>厨房</td><td>场地</td><td>剪辑</td><td>动态</td></tr><tr><td>3</td><td>厨房</td><td>场地</td><td>剪辑</td><td>动态</td><td>静态</td></tr><tr><td>4</td><td>场地</td><td>剪辑</td><td>动态</td><td>静态</td><td>厨房</td></tr><tr><td>5</td><td>剪辑</td><td>动态</td><td>静态</td><td>厨房</td><td>场地</td></tr></tbody></table></div><p>建议每轮预留3分钟说明、22分钟执行、5分钟整理验收及换站。动态与静态游戏在设计完善后，安排互换试玩。游戏雏形、剪辑软件及素材文件夹须事先准备。</p><p>厨房工作由工作人员监督；刀具、炉火及热食操作须有明确安全管理。</p><div class="meaning"><b>培训意义</b><br>做完自己的部分不代表整体完成。理解不同岗位的工作、做好交接、主动补位，才能把个人成果变成团队成果。</div><p><b>复盘重点：</b>有没有理解其他岗位的困难？有没有主动交接？最终成果是否完整？</p></div></details>
+<details class="chapter" open><summary><span class="num">01</span><span class="chapter-title">嘈杂的声音<span class="en">The Number You Dialed Is Currently Unavailable</span></span><span class="duration">90 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 1</span><span class="tag">沟通与指令</span><h3>任务故事</h3><p>电台的讯号维修机器人发生故障，需要各组根据有限且不完整的图纸，分别制作不同模块，最后组合成完整装置。</p><h3>玩法与岗位</h3><ul><li>五组分别负责机器人不同模块，最后在中央组合。</li><li><b>Observer：</b>观察图纸并掌握资料。</li><li><b>Communicator：</b>把图纸资讯传递给Builder。</li><li><b>Builder：</b>负责搭建，过程中不能说话或回应。</li><li><b>Coordinator：</b>可查看图纸与模型、与其他组协调，并使用对讲机。</li><li>五组图纸分别设置不同缺漏：A组没有颜色标记；B组只有轮廓、没有尺寸；C组负责部分缺少若干方块；D组部分方块没有编号；E组缺少方向及连接提示。</li>
+<li>各组只掌握自己的模块资料；最终必须把五个模块放到中央区域组合，不能只顾完成本组部分。</li><li>Coordinator可与其他组Coordinator交换资讯；每次对讲机最多30秒，每组每轮最多联系两组，不可直接交换图纸。</li></ul><h3>检查重点</h3><ul><li>检查机器人结构是否稳固、模块是否接合。</li><li>核对颜色、方向、尺寸、方块数量及编号。</li><li>确认各组有没有交换关键资讯，而不是自行猜测。</li><li>可加入「系统错误：部分红色方块被误标为白色」等修正通知，观察团队能否重新核对。</li></ul><div class="meaning"><b>培训意义</b><br>训练清楚下达指令、完整接收讯息、主动确认及跨组沟通。听见不代表理解，传达也不代表对方正确接收。</div><p><b>复盘重点：</b>当资讯不完整时，有没有主动确认？有没有把重要细节遗漏？</p></div></details>
+<details class="chapter"><summary><span class="num">02</span><span class="chapter-title">档案101<span class="en">File 101</span></span><span class="duration">90 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 2</span><span class="tag">资讯整理与主动交流</span><h3>任务故事</h3><p>特别节目母带失踪，电台留下不同人员、地点、时间与事件的档案。各组必须透过分散的资料，重建事件经过。</p><h3>玩法与规则</h3><ul><li>档案分为时间卡、人物卡、地点卡、事件卡及证据卡。</li><li>各组成员持有不同卡片，卡片中混合真实、错误或不完整资讯。</li><li>不可直接交换卡片，只能透过口头描述与分享资料。</li><li>先完成初步拼接，再发放新的档案或时间记录。</li><li>发现错误时间后，重新排列时间线并核对证据。</li><li>最终将资料贴在大型时间线上，重建完整事件。</li></ul><h3>档案包配置（讨论方案）</h3><ul><li>每组可配置约50张档案卡，分为时间、人物、地点、事件、证据五类，每类约10张。</li><li>每位成员分到混合资料，包含真实、错误、重复或不完整资讯；卡片不能直接交给其他成员。</li><li>阶段一：先根据现有资料建立初步时间线。</li><li>阶段二：发放补充档案或新的时间记录，制造需要重新核对的关键点。</li><li>阶段三：揭露时间记录错误，团队必须修正排序，并说明采用哪些证据。</li></ul><p class="muted">卡片数量与具体内容属于讨论方案，制作前仍需编写完整答案及干扰资讯。</p><h3>资料整理方向</h3><ul><li>区分事实、推测与不确定资讯。</li><li>核对时间、人物、地点及证据来源。</li><li>主动分享自己掌握的内容，不等待别人询问。</li><li>发现矛盾时先核实，不急着下结论。</li></ul><div class="meaning"><b>培训意义</b><br>训练主动沟通、表达、资料分类、交叉核对与建立共同理解。完整答案通常不在某一个人手上。</div><p><b>复盘重点：</b>有没有主动分享？有没有把推测当事实？团队如何确认最终版本？</p></div></details>
+<details class="chapter"><summary><span class="num">03</span><span class="chapter-title">随叫随到<span class="en">One Call Away</span></span><span class="duration">150 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 3</span><span class="tag">分工、配合与优先顺序</span><h3>任务故事</h3><p>电台同时收到固定工作与突发通知。各组必须在有限人力资源下安排任务，并应对临时变化。</p><h3>资源规则（已确认）</h3><ul><li>每组拥有<b>8点人力资源</b>（已确认，取代旧版10点）。</li><li>每项任务至少安排2人，依任务成本锁定相应点数。</li><li>成员被安排执行任务期间，不能同时参加其他任务。</li><li>完成任务或正式撤回后，相关人力点才释放。</li><li>突发事件会要求团队重新判断优先级及调配人手。</li></ul><h3>固定任务站（当前设计）</h3><div class="table-wrap"><table><thead><tr><th>站点</th><th>任务内容</th><th>人力成本</th></tr></thead><tbody><tr><td>档案整理室</td><td>拼图</td><td>3点</td></tr><tr><td>讯号室</td><td>绳索雷射障碍</td><td>3点</td></tr><tr><td>节目制作室</td><td>数独＋象棋残局</td><td>4点</td></tr><tr><td>器材室</td><td>结构承重与轻微摇晃测试（使用安全材料）</td><td>4点</td></tr><tr><td>咨询柜台</td><td>找不同</td><td>3点</td></tr></tbody></table></div><h3>突发事件（当前设计）</h3><ul><li>场地问题：搬运物资至新位置（6点）。</li><li>重要资料失踪：派员到指定区域寻档（5点）。</li><li>工作人员缺席：接手站点工作（6点）。</li><li>错误通知已发：派员到各站更正（5点）。</li></ul><p>每组至少遇到两次突发事件。活动范围须预先划定；禁止在楼梯、湿滑地面及车辆通道奔跑。</p><h3>判断框架</h3><ul><li><b>Must do：</b>不处理会影响安全、基本运作或任务继续。</li><li><b>Should do：</b>对目标有帮助，但可以安排先后。</li><li><b>Want to do：</b>个人想做或偏好做，但当前并非必要。</li></ul><div class="meaning"><b>培训意义</b><br>训练分工、协调、资源管理与优先级判断。不是所有事情都能同时完成，懂得取舍才是真正的协调能力。</div><p><b>复盘重点：</b>团队如何决定先做什么？资源不足时如何协商、撤回或重新分配？</p></div></details>
+<details class="chapter"><summary><span class="num">04</span><span class="chapter-title">你说得对<span class="en">You = Correct</span></span><span class="duration">135 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 4</span><span class="tag">观察、聆听与辨别</span><h3>任务故事</h3><p>工作人员必须调查母带失踪事件，访谈五位相关人士，并从录音中筛选有用证词。</p><h3>五位NPC</h3><ul><li><b>热心前辈：</b>健谈、热心，提供大量但不全相关的内容。</li><li><b>冷淡主管：</b>严谨保守，只回答被问到的问题。</li><li><b>质疑者：</b>不轻易相信别人，会反驳其他证词。</li><li><b>紧张新人：</b>记得事情但容易说错细节。</li><li><b>神秘嘉宾：</b>谨慎沉默，知道重要资讯但不主动透露。</li></ul><h3>访谈规则</h3><ul><li>每组4人：Interviewer、Co-host、Note-taker、Producer。</li><li>五轮访谈；每轮12分钟（准备2分钟、调查7分钟、整理及换场3分钟）。</li><li>访谈需录音，之后筛选有效证词、闲聊、重复、不完整回答、矛盾及误解片段。</li><li>每组提交3段有效片段、1段争议片段、1段待确认片段，交给Mission 6使用。</li>
+<li>整理片段时标注人物、谈话主题及为何归类，避免只凭个人感觉删选。</li></ul><h3>提问与核实</h3><ul><li>使用开放式、确认式、追问式及比较式问题。</li><li>留意事实、遗漏、前后矛盾与未经证实的推测。</li><li>不要单凭紧张、停顿或眼神判断一个人说谎。</li><li>核对时间、人物、来源及其他证据。</li></ul><div class="meaning"><b>培训意义</b><br>训练提问、聆听、观察与辨别。听见不代表理解，看到不代表知道，判断前必须收集足够资讯。</div><p class="muted">五轮访谈合计约60分钟；135分钟任务时段还需容纳任务说明、访谈准备、录音整理、片段筛选及总结，具体分配留待执行版确认。</p><p><b>复盘重点：</b>有没有问到关键问题？有没有因为对方说得肯定就直接相信？</p></div></details>
+<details class="chapter"><summary><span class="num">05</span><span class="chapter-title">来人护驾<span class="en">Got Assassin</span></span><span class="duration">150 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 5</span><span class="tag">独立行动与承担选择</span><h3>任务故事</h3><p>电台内部出现不同立场。工作人员必须在隐藏身份、有限手牌及角色技能下，判断谁值得信任、何时行动，以及如何承担选择的后果。</p><h3>隐藏身份配置（暂定）</h3><div class="table-wrap"><table><thead><tr><th>阵营身份</th><th>游戏称呼</th><th>人数</th><th>身份状态</th></tr></thead><tbody><tr><td>主公</td><td>主播</td><td>1</td><td>公开身份</td></tr><tr><td>忠臣</td><td>幕后</td><td>5</td><td>隐藏身份</td></tr><tr><td>反贼</td><td>黑粉</td><td>11</td><td>隐藏身份</td></tr><tr><td>内奸</td><td>坤粉</td><td>3</td><td>隐藏身份</td></tr><tr><th>合计</th><th></th><th>20</th><th></th></tr></tbody></table></div><h3>岗位角色（角色牌与身份牌分开）</h3><ul><li>主持人</li><li>制作人</li><li>情报员</li><li>场务员</li></ul><p><b>身份人数为暂定配置：</b>1主播（主公）、5幕后（忠臣）、11黑粉（反贼）、3坤粉（内奸），合计20人。</p><p>岗位技能、HP、卡牌比例、每轮流程、胜利条件及六轮结束判定，均保留为后续细化项目。本版依照目前决定，暂不展开具体玩法规则。</p><h3>目前讨论过的机制方向</h3><ul><li>以HP及手牌进行回合制卡牌对抗。</li><li>角色岗位拥有不同能力，身份阵营保持隐藏。</li><li>前置任务表现可能影响Mission 5的角色奖励，具体方式待定。</li><li>被淘汰者进入「静音频道」成为观察员，不再影响游戏，可记录过程供复盘。</li></ul><div class="meaning"><b>培训意义</b><br>团队合作之外，个人也必须具备独立判断与行动能力。理解自己的角色、评估风险、主动寻找方法，并为自己的选择负责。</div><p><b>复盘重点：</b>有没有只等待别人指示？有没有理解自己的责任与行动后果？</p></div></details>
+<details class="chapter"><summary><span class="num">06</span><span class="chapter-title">电台发烧友<span class="en">Radio Fever</span></span><span class="duration">150 MIN</span></summary><div class="chapter-body"><span class="tag">Mission 6</span><span class="tag">岗位责任与成果整合</span><h3>任务故事</h3><p>电台进入最终制作阶段。每组必须轮流完成不同岗位的实际工作，最后把各岗位成果整合成一档完整节目。</p><h3>五个工作站</h3><div class="table-wrap"><table><thead><tr><th>站点</th><th>工作内容</th></tr></thead><tbody><tr><td>动态游戏</td><td>完善动态游戏设计，测试流程与规则。</td></tr><tr><td>静态游戏</td><td>完善静态游戏设计，测试题目与玩法。</td></tr><tr><td>备菜下厨</td><td>分工洗菜、切菜、下厨及餐具整理。</td></tr><tr><td>场地整理</td><td>辨认需整理区域、寻找道具、分工打扫与归位。</td></tr><tr><td>剪辑</td><td>使用Mission 4筛选片段，结合前一天记忆剪辑故事并撰写文案。</td></tr></tbody></table></div><h3>五组轮换表（每站30分钟）</h3>
+<div class="rotation-tools"><label for="groupSelect">查看组别：</label><select id="groupSelect"><option>梵音</option><option>法音</option><option>慧声</option><option>慈声</option><option>觉音</option></select><span class="muted" id="rotationSummary">选择组别查看五轮站点安排。</span></div>
+<div class="table-wrap"><table><thead><tr><th>轮次</th><th>梵音</th><th>法音</th><th>慧声</th><th>慈声</th><th>觉音</th></tr></thead><tbody><tr><td>1</td><td>动态</td><td>静态</td><td>厨房</td><td>场地</td><td>剪辑</td></tr><tr><td>2</td><td>静态</td><td>厨房</td><td>场地</td><td>剪辑</td><td>动态</td></tr><tr><td>3</td><td>厨房</td><td>场地</td><td>剪辑</td><td>动态</td><td>静态</td></tr><tr><td>4</td><td>场地</td><td>剪辑</td><td>动态</td><td>静态</td><td>厨房</td></tr><tr><td>5</td><td>剪辑</td><td>动态</td><td>静态</td><td>厨房</td><td>场地</td></tr></tbody></table></div><p>建议每轮预留3分钟说明、22分钟执行、5分钟整理验收及换站。动态与静态游戏先完善各自的玩法雏形，再安排互换试玩；试玩后记录规则不清楚、难度不均或执行上有问题的地方。</p><ul><li><b>动态／静态游戏：</b>准备规则说明、材料、计分方式及测试记录。</li><li><b>备菜下厨：</b>明确洗菜、切菜、烹煮、餐具及清洁分工。</li><li><b>场地整理：</b>先辨认区域与道具归属，再分工整理及验收。</li><li><b>影片剪辑：</b>预先建立素材文件夹及片头模板；结合Mission 4录音片段和前一天记忆，排列故事、写文案并完成剪辑。</li></ul><p>厨房工作由工作人员监督；刀具、炉火及热食操作须有明确安全管理。</p><div class="meaning"><b>培训意义</b><br>做完自己的部分不代表整体完成。理解不同岗位的工作、做好交接、主动补位，才能把个人成果变成团队成果。</div><p><b>复盘重点：</b>有没有理解其他岗位的困难？有没有主动交接？最终成果是否完整？</p></div></details>
 </section>
 <section id="broadcast"><h2>04｜广播剧情与最终揭晓</h2><p>每章配合一段约30–60秒的回忆广播，作为章节转场或任务总结。广播不直接讲出答案，而是留下线索，逐步拼出电台的问题。</p><div class="grid"><div class="box"><b>第一章｜嘈杂的声音</b><p>对讲机杂讯与通知遗漏，提醒工作人员重新检查传递内容。</p></div><div class="box"><b>第二章｜档案101</b><p>旧档案看似完整，但时间记录有误，后续工作沿用错误版本。</p></div><div class="box"><b>第三章｜随叫随到</b><p>所有人都在忙碌，却没有人确认真正重要的事情。</p></div><div class="box"><b>第四章｜你说得对</b><p>访谈出现不同说法，部分内容被略过，证词仍需核实。</p></div><div class="box"><b>第五章｜来人护驾</b><p>紧急广播引发立场分裂，每个人都试图保护自己相信的一方。</p></div><div class="box"><b>第六章｜电台发烧友</b><p>各岗位都完成了工作，但节目仍缺少整合，必须重新连接成果。</p></div></div><h3>最终广播核心文案</h3><div class="box soft"><p>「这里是锅铲电台。各位工作人员，最后一档节目已经完成。</p><p>这档节目从来都不是关于某一宗事故，也不是要找出某一个做错事情的人。</p><p>完成自己的部分，不代表整件事情已经完成。我们需要听见别人的声音、确认资讯、分清轻重，也理解别人的工作。</p><p>这档一直没有播出的节目，就是这两天你们所经历的每一项任务、每一次讨论、每一次选择，以及每一次愿意帮助别人的行动。</p><p>这就是《注意事项》。</p><p><b>锅铲电台，正式收播。</b>」</p></div><h3>十三号档案柜｜隐藏支线</h3><p>药石后开放十三号档案柜。营员若发现相关线索，主动通知台长（营长）；经台长确认后可获得额外分数。该彩蛋不影响主线任务。</p></section>
 <section id="teams"><h2>05｜分组与称呼</h2><div class="grid"><div class="box"><b>梵音</b><p class="muted">第一组</p></div><div class="box"><b>法音</b><p class="muted">第二组</p></div><div class="box"><b>慧声</b><p class="muted">第三组</p></div><div class="box"><b>慈声</b><p class="muted">第四组</p></div><div class="box"><b>觉音</b><p class="muted">第五组</p></div></div><p class="muted">每组4人，共20人。组长可轮换，避免固定由同一人负责所有决策。</p></section>
 <section id="rules"><h2>06｜目前已确认的规则</h2><div class="grid"><div class="box"><h3>Mission 3</h3><p><b>每组8点人力资源。</b></p><p class="muted">任务成本及突发事件成本沿用当前设计表，执行时须确保不会超额配置。</p></div><div class="box"><h3>Mission 5 身份配置</h3><p>1主播（主公）</p><p>5幕后（忠臣）</p><p>11黑粉（反贼）</p><p>3坤粉（内奸）</p><p class="muted">共20人，当前为暂定身份配置。</p></div></div><h3>其余共通原则</h3><ul><li>任务时长包含讲解、执行及总结。</li><li>跑站及搬运活动须设定安全范围与工作人员监督。</li><li>营员不使用手机；电子需求由工委安排设备。</li><li>游戏任务结束后安排复盘，将行为经验连接到实际工委工作。</li></ul></section>
 <section id="schedule"><h2>07｜两天一夜时间表</h2><div class="timeline-day"><div class="day"><h3>第一天</h3><div class="event"><span class="time">08:30</span><span>报到、领取身份卡</span></div><div class="event"><span class="time">09:00</span><span>开场、工委介绍、守则、剧情介绍</span></div><div class="event"><span class="time">10:00</span><span>Mission 1｜嘈杂的声音</span></div><div class="event"><span class="time">11:30</span><span>午斋</span></div><div class="event"><span class="time">12:30</span><span>大休息</span></div><div class="event"><span class="time">13:30</span><span>Mission 2｜档案101</span></div><div class="event"><span class="time">15:00</span><span>Mission 3｜随叫随到</span></div><div class="event"><span class="time">17:30</span><span>佛曲</span></div><div class="event"><span class="time">18:00</span><span>药石、洗漱</span></div><div class="event"><span class="time">19:15</span><span>Mission 4｜你说得对</span></div><div class="event"><span class="time">21:30</span><span>心得分享、规则更新</span></div><div class="event"><span class="time">22:00</span><span>夜间剧情、睡前广播</span></div><div class="event"><span class="time">22:15</span><span>夜宵、洗漱</span></div><div class="event"><span class="time">22:45</span><span>关灯</span></div></div><div class="day"><h3>第二天</h3><div class="event"><span class="time">07:00</span><span>起床</span></div><div class="event"><span class="time">07:30</span><span>早课</span></div><div class="event"><span class="time">08:15</span><span>早餐</span></div><div class="event"><span class="time">09:00</span><span>Mission 5｜来人护驾</span></div><div class="event"><span class="time">11:30</span><span>午斋</span></div><div class="event"><span class="time">12:15</span><span>Mission 6｜电台发烧友</span></div><div class="event"><span class="time">15:15</span><span>培训营总结</span></div><div class="event"><span class="time">15:30</span><span>佛曲</span></div><div class="event"><span class="time">16:00</span><span>回顾影片、回向</span></div><div class="event"><span class="time">16:30</span><span>离营</span></div></div></div><h3>任务时长核对</h3><div class="table-wrap"><table><thead><tr><th>任务</th><th>时长</th><th>备注</th></tr></thead><tbody><tr><td>Mission 1</td><td>90分钟</td><td>含讲解及总结</td></tr><tr><td>Mission 2</td><td>90分钟</td><td>含讲解及总结</td></tr><tr><td>Mission 3</td><td>150分钟</td><td>含讲解及总结</td></tr><tr><td>Mission 4</td><td>135分钟</td><td>含讲解及总结</td></tr><tr><td>Mission 5</td><td>150分钟</td><td>含讲解及总结</td></tr><tr><td>Mission 6</td><td>150分钟</td><td>五站各30分钟，含讲解及总结</td></tr></tbody></table></div></section>
-<section id="pending"><h2>08｜待确认／暂不细化项目</h2><div class="pending"><b>本版已根据最新回复更新以下确认事项：</b><ul><li>Mission 3：每组人力资源由10点调整为<b>8点</b>。</li><li>Mission 5：暂定1主播（主公）、5幕后（忠臣）、11黑粉（反贼）、3坤粉（内奸）。</li><li>Mission 5其余玩法与规则：<b>暂不进入细节</b>，保留为后续设计。</li><li>评分系统：<b>待定</b>。</li><li>工作人员及岗位分配：<b>待定</b>。</li></ul></div><h3>后续待处理清单</h3><ul class="check"><li>Mission 1各组图纸、模块结构与材料清单。</li><li>Mission 2档案卡完整内容、真假资讯比例及时间线答案。</li><li>Mission 3站点任务细节、8点资源分配及突发事件派发流程。</li><li>Mission 4五位NPC完整人物背景、访谈答案及录音筛选标准。</li><li>Mission 5身份技能、HP、卡牌规则、胜利条件与试玩平衡。</li><li>Mission 6各站任务执行表、厨房安全流程及影片剪辑交接。</li><li>评分机制与十三号档案柜奖励分数。</li><li>工委岗位、导师、NPC及台长职责分配。</li><li>六段广播完整录音稿与现场播放时机。</li></ul></section>
+
+<section id="workspace"><h2>08｜互动工作区</h2>
+<p class="muted">可勾选每项任务的筹备事项；进度会保存在当前浏览器。此区用于工委内部检查，不代表营员任务规则。</p>
+<div id="taskChecklists" class="grid"></div>
+<div class="notes"><h3>企划讨论记录</h3><p class="muted">可记录修改意见、会议决定或尚未解决的问题。内容仅保存在当前浏览器。</p><textarea id="planNotes" placeholder="例如：Mission 2档案卡内容由谁负责？Mission 4录音设备由谁准备？"></textarea><div class="row-actions"><button class="mini-btn" id="saveNotes">保存记录</button><button class="mini-btn" id="downloadNotes">导出记录 TXT</button><button class="mini-btn" id="clearNotes">清空记录</button><span class="tool-status" id="notesStatus"></span></div></div>
+</section>
+<section id="pending"><h2>09｜待确认／暂不细化项目</h2><div class="pending"><b>本版已根据最新回复更新以下确认事项：</b><ul><li>Mission 3：每组人力资源由10点调整为<b>8点</b>。</li><li>Mission 5：暂定1主播（主公）、5幕后（忠臣）、11黑粉（反贼）、3坤粉（内奸）。</li><li>Mission 5其余玩法与规则：<b>暂不进入细节</b>，保留为后续设计。</li><li>评分系统：<b>待定</b>。</li><li>工作人员及岗位分配：<b>待定</b>。</li></ul></div><h3>后续待处理清单</h3><ul class="check"><li>Mission 1各组图纸、模块结构与材料清单。</li><li>Mission 2档案卡完整内容、真假资讯比例及时间线答案。</li><li>Mission 3站点任务细节、8点资源分配及突发事件派发流程。</li><li>Mission 4五位NPC完整人物背景、访谈答案及录音筛选标准。</li><li>Mission 5身份技能、HP、卡牌规则、胜利条件与试玩平衡。</li><li>Mission 6各站任务执行表、厨房安全流程及影片剪辑交接。</li><li>评分机制与十三号档案柜奖励分数。</li><li>工委岗位、导师、NPC及台长职责分配。</li><li>六段广播完整录音稿与现场播放时机。</li></ul></section>
 <div class="footer">锅铲电台《注意事项》｜企划工作版本<br>已确认内容与待确认项目分开列示；未定规则不视为最终执行标准。</div>
-</main></body></html>
+</main>
+<script>
+(() => {
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const keys = ['m1','m2','m3','m4','m5','m6'];
+  const checklistData = [
+    ['图纸与模块','确认五组各自图纸缺漏','准备积木及模块材料','测试对讲机与30秒规则','准备中央组合区及检查表'],
+    ['档案与答案','编写时间／人物／地点／事件／证据卡','准备真假及不完整资讯','制作初始与补充档案包','核对最终时间线答案'],
+    ['站点与突发事件','准备五个固定任务站','确认8点人力成本规则','制作突发事件通知卡','划定安全范围及工作人员位置'],
+    ['NPC与录音','完成五位NPC人物背景','准备访谈提示与证词逻辑','测试录音设备及档案命名','制定片段筛选与交接方式'],
+    ['身份与卡牌','确认身份牌与角色牌版面','讨论岗位及技能草案','完成胜利条件与回合流程','进行20人试玩及平衡调整'],
+    ['五站与成片','准备动态／静态游戏雏形','准备厨房材料及安全安排','准备场地整理区域与道具','准备剪辑电脑、模板及素材文件夹']
+  ];
+  const checklistRoot = $('#taskChecklists');
+  const storageKey = 'guochan_radio_task_checks_v2';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch(e) {}
+  checklistData.forEach((items, i) => {
+    const card = document.createElement('div');
+    card.className = 'box';
+    const title = ['Mission 1｜嘈杂的声音','Mission 2｜档案101','Mission 3｜随叫随到','Mission 4｜你说得对','Mission 5｜来人护驾','Mission 6｜电台发烧友'][i];
+    card.innerHTML = `<h3>${title}</h3><div class="task-checks"><h4>筹备检查</h4></div>`;
+    const area = $('.task-checks', card);
+    items.forEach((label, j) => {
+      const id = keys[i] + '_' + j;
+      const row = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'checkbox'; input.checked = !!saved[id];
+      const span = document.createElement('span'); span.textContent = label;
+      if(input.checked) row.classList.add('done');
+      input.addEventListener('change', () => {
+        saved[id] = input.checked; row.classList.toggle('done', input.checked);
+        try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch(e) {}
+        updateProgress();
+      });
+      row.append(input, span); area.append(row);
+    });
+    checklistRoot.append(card);
+  });
+  function updateProgress(){
+    const total = checklistData.reduce((n,a)=>n+a.length,0);
+    const done = Object.values(saved).filter(Boolean).length;
+    $('#progressText').textContent = `筹备进度：${done} / ${total}`;
+    $('#progressBar').style.width = (done/total*100) + '%';
+  }
+  updateProgress();
+
+  $('#expandAll').addEventListener('click', () => $$('.chapter').forEach(x=>x.open=true));
+  $('#collapseAll').addEventListener('click', () => $$('.chapter').forEach(x=>x.open=false));
+  $('#clearSearch').addEventListener('click', () => { $('#planSearch').value=''; filter(''); });
+  function filter(q){
+    q=q.trim().toLowerCase();
+    $$('main section').forEach(section=>{
+      const matched = !q || section.innerText.toLowerCase().includes(q);
+      section.classList.toggle('hidden-by-search', !matched);
+    });
+    $$('.chapter').forEach(ch=>{
+      const matched = !q || ch.innerText.toLowerCase().includes(q);
+      ch.classList.toggle('hidden-by-search', !matched);
+      if(q && matched) ch.open=true;
+    });
+  }
+  $('#planSearch').addEventListener('input', e=>filter(e.target.value));
+
+  const notes = $('#planNotes');
+  const notesKey = 'guochan_radio_plan_notes_v2';
+  try { notes.value = localStorage.getItem(notesKey) || ''; } catch(e) {}
+  $('#saveNotes').addEventListener('click', ()=>{
+    try { localStorage.setItem(notesKey, notes.value); $('#notesStatus').textContent='已保存'; }
+    catch(e){ $('#notesStatus').textContent='浏览器未允许保存，请导出TXT'; }
+  });
+  $('#clearNotes').addEventListener('click', ()=>{
+    if(confirm('确定清空讨论记录？')){ notes.value=''; try{localStorage.removeItem(notesKey);}catch(e){} $('#notesStatus').textContent='已清空';}
+  });
+  $('#downloadNotes').addEventListener('click', ()=>{
+    const blob = new Blob([notes.value], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob); const a=document.createElement('a');
+    a.href=url; a.download='锅铲电台_讨论记录.txt'; a.click(); URL.revokeObjectURL(url);
+  });
+
+  const groupSelect = $('#groupSelect');
+  if(groupSelect){
+    const names=['梵音','法音','慧声','慈声','觉音'];
+    const stations=[
+      ['动态','静态','厨房','场地','剪辑'],
+      ['静态','厨房','场地','剪辑','动态'],
+      ['厨房','场地','剪辑','动态','静态'],
+      ['场地','剪辑','动态','静态','厨房'],
+      ['剪辑','动态','静态','厨房','场地']
+    ];
+    const table = groupSelect.closest('section').querySelectorAll('table');
+    const rotationTable = [...table].find(t=>t.innerText.includes('轮次') && t.innerText.includes('梵音'));
+    function showGroup(){
+      const idx=names.indexOf(groupSelect.value);
+      $$('.active-cell', rotationTable).forEach(c=>c.classList.remove('active-cell'));
+      for(let r=0;r<5;r++){
+        const cell=rotationTable.rows[r+1].cells[idx+1];
+        cell.classList.add('active-cell');
+      }
+      $('#rotationSummary').textContent = `${names[idx]}：` + stations[idx].map((s,i)=>`第${i+1}轮 ${s}`).join('　/　');
+    }
+    groupSelect.addEventListener('change', showGroup); showGroup();
+  }
+})();
+</script>
+
+</body></html>
