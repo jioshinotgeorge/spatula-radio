@@ -1,155 +1,901 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#edf2f3"><meta name="description" content="锅铲电台两天一夜培训营完整互动执行工作台">
-<title>锅铲电台｜注意事项 · 执行工作台</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="锅铲电台 ON AIR 云端控制台：分组、岗位、章节评分与动态规则。">
+<meta name="theme-color" content="#0d2d40">
+<title>锅铲电台｜ON AIR</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Share+Tech+Mono&family=VT323&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
 <style>
-:root{color-scheme:light;--bg:#edf2f3;--surface:#fff;--surface2:#f7f9f9;--ink:#203039;--muted:#718087;--line:#d9e1e3;--accent:#c95b48;--accent-soft:#f9eeeb;--teal:#438b91;--teal-soft:#e8f2f2;--gold:#a57a37;--gold-soft:#f7f1e6;--good:#357c61;--good-soft:#eaf4ef;--bad:#ad4b4b;--bad-soft:#faeded;--shadow:0 8px 24px rgba(31,53,61,.055);--radius:14px;--max:1120px}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#151c20;--surface:#1d282d;--surface2:#26343a;--ink:#e8eff0;--muted:#a9b7bc;--line:#3a4b52;--accent:#e17b68;--accent-soft:#432d2b;--teal:#83bec2;--teal-soft:#263c40;--gold:#d2ad6a;--gold-soft:#3d3427;--good:#82c5a4;--good-soft:#243b31;--bad:#e18c8c;--bad-soft:#422d30;--shadow:0 8px 24px rgba(0,0,0,.18)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.68}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
-.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.top-inner{max-width:var(--max);margin:auto;padding:10px 18px 0}.brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}.brand{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:.07em}.live-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}.onair{font:600 11px/1 system-ui;border:1px solid var(--accent);color:var(--accent);padding:5px 8px;border-radius:5px;letter-spacing:.12em}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:7px 11px;border-radius:8px;font-size:13px}.btn:hover{border-color:var(--teal);background:var(--teal-soft)}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn.small{padding:5px 8px;font-size:12px}.btn.danger{color:var(--bad)}.nav{display:flex;gap:3px;overflow-x:auto;scrollbar-width:thin;margin-top:9px;padding-bottom:0}.nav button{flex:0 0 auto;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);padding:9px 10px 8px;text-align:center;min-width:68px;font-size:12px;line-height:1.3}.nav button span{display:block;color:var(--ink);font-size:13px;margin-top:3px}.nav button.active{color:var(--accent);border-bottom-color:var(--accent)}.nav button.active span{font-weight:700}
-main{max-width:var(--max);margin:0 auto;padding:24px 18px 64px}.hero{padding:10px 0 20px}.eyebrow{color:var(--teal);letter-spacing:.16em;font-size:11px;font-weight:700}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;letter-spacing:.035em;margin:6px 0 12px}.hero p{color:var(--muted);max-width:760px;margin:0;font-size:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0 18px}.stat{background:var(--surface);padding:13px 15px}.stat strong{display:block;font-size:24px;font-weight:600;line-height:1.2}.stat small{color:var(--muted);font-size:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}.card h3,.card h4{margin:0 0 8px}.card p:last-child{margin-bottom:0}.accent-card{border-left:4px solid var(--accent)}.teal-card{border-left:4px solid var(--teal)}.gold-card{border-left:4px solid var(--gold)}.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:26px 0 12px}.section-title h2{font-size:22px;margin:0;line-height:1.3}.section-title p{margin:0;color:var(--muted);font-size:12px}.page{display:none}.page.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
-.pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:650;background:var(--surface2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}.pill.good{background:var(--good-soft);color:var(--good);border-color:transparent}.pill.warn{background:var(--gold-soft);color:var(--gold);border-color:transparent}.pill.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}.pill.accent{background:var(--accent-soft);color:var(--accent);border-color:transparent}.pill.teal{background:var(--teal-soft);color:var(--teal);border-color:transparent}
-.doc-block{margin:10px 0}.doc-block p{white-space:pre-wrap;margin:8px 0}.doc-block .doc-h1{font-size:24px;font-weight:750;margin:26px 0 12px;border-bottom:1px solid var(--line);padding-bottom:9px}.doc-block .doc-h2{font-size:19px;font-weight:720;margin:22px 0 8px}.doc-block .doc-h3{font-size:16px;font-weight:700;margin:17px 0 7px}.doc-block .mission-head{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);padding:18px 20px;border-radius:12px;margin:20px 0 12px;font-size:21px;font-weight:750;letter-spacing:.03em}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--surface)}table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px;line-height:1.55}th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}thead th{background:var(--surface2);font-weight:700;color:var(--ink);position:sticky;top:0}tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface2) 44%,var(--surface))}.doc-callout{padding:13px 15px;border-radius:10px;background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 25%,var(--line));margin:10px 0}.doc-callout strong{color:var(--teal)}.content-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.search{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 11px;min-width:220px;color:var(--ink)}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 10px;border-radius:8px;min-width:0}.field textarea{min-height:92px;resize:vertical}.table-input{width:80px;max-width:100%;border:1px solid var(--line);border-radius:6px;padding:6px;background:var(--surface);color:var(--ink)}.subtle{color:var(--muted)}.mono{font-variant-numeric:tabular-nums}.score-grid{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:9px}.score-team{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.score-team h4{margin:0 0 8px}.metric{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:6px 0}.metric span{font-size:12px;color:var(--muted)}.big-number{font-size:26px;font-weight:720}.bar{height:7px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}.branch{padding:12px 14px;border-radius:10px;background:var(--surface2);margin:8px 0;border:1px solid var(--line)}.task-list{display:grid;gap:9px}.task-row{display:grid;grid-template-columns:auto minmax(0,1fr) 150px 115px;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.task-row.done{opacity:.65}.task-row.done .task-title{text-decoration:line-through}.task-title{font-weight:650}.task-meta{font-size:11px;color:var(--muted)}.discussion{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;margin:10px 0}.discussion-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.discussion p{white-space:pre-wrap}.reply{border-left:2px solid var(--teal);padding-left:10px;margin:8px 0;color:var(--muted);font-size:13px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.member-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.member-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}.member-card h4{margin:0 0 8px}.checkline{display:flex;align-items:center;gap:8px;font-size:12px;margin:6px 0}.checkline input{accent-color:var(--teal)}.task-pick{display:flex;align-items:center;gap:7px;margin:7px 0;font-size:12px}.task-pick small{color:var(--muted)}.notice{padding:12px 14px;background:var(--gold-soft);color:var(--ink);border-radius:10px;border:1px solid color-mix(in srgb,var(--gold) 25%,var(--line));margin:10px 0}.success{background:var(--good-soft)}.danger-note{background:var(--bad-soft)}.profile-grid{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:10px}.profile-box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px}.profile-box h4{margin:0 0 8px}.profile-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:5px 0}.progress{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--teal)}.sync-status{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.sync-dot{height:8px;width:8px;border-radius:50%;background:var(--gold)}.sync-dot.connected{background:var(--good)}.hidden{display:none!important}.footer{border-top:1px solid var(--line);padding:18px;text-align:center;color:var(--muted);font-size:12px;margin-top:28px}.kbd{font:12px ui-monospace,monospace;background:var(--surface2);padding:2px 5px;border:1px solid var(--line);border-radius:4px}
-@media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.member-grid{grid-template-columns:repeat(2,1fr)}.profile-grid{grid-template-columns:repeat(2,1fr)}.score-grid{grid-template-columns:repeat(2,minmax(130px,1fr))}}
-@media(max-width:620px){main{padding:16px 12px 48px}.top-inner{padding:8px 10px 0}.brand-row{align-items:flex-start}.actions .btn{padding:6px 7px;font-size:11px}.nav button{min-width:62px;padding:8px 7px}.stats{grid-template-columns:repeat(2,1fr)}.grid2,.grid3,.grid4,.form-grid{grid-template-columns:1fr}.task-row{grid-template-columns:auto minmax(0,1fr);}.task-row select,.task-row input[type=date]{grid-column:2}.score-grid,.member-grid,.profile-grid{grid-template-columns:1fr}.hero h1{font-size:31px}.card{padding:14px}.section-title{align-items:flex-start;flex-direction:column}}
-@media print{.topbar,.content-tools,.btn,.toolbar,.no-print{display:none!important}body{background:#fff;color:#111}.page{display:block!important;break-after:page}.card,.table-wrap{box-shadow:none;break-inside:avoid}main{max-width:none;padding:0}.doc-block{break-inside:avoid}}
+:root{--bg:#EAF0F3;--surface:#FBFCFD;--surface2:#E4EBEF;--ink:#1B3342;--muted:#627680;--line:#C8D4DA;--accent:#B98A3E;--accentInk:#182D3A;--teal:#376F7A;--ok:#487B61;--warn:#98712F;--bad:#AD5F55;--disp:"Noto Serif SC","Songti SC",serif;--body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+:root[data-theme="dark"]{--bg:#111C24;--surface:#192832;--surface2:#223540;--ink:#E8EFF2;--muted:#A0B0B8;--line:#344954;--accent:#D6AE66;--accentInk:#172630;--teal:#79AEB5;--ok:#74B28D;--warn:#D6AE66;--bad:#D78378;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111C24;--surface:#192832;--surface2:#223540;--ink:#E8EFF2;--muted:#A0B0B8;--line:#344954;--accent:#D6AE66;--accentInk:#172630;--teal:#79AEB5;--ok:#74B28D;--warn:#D6AE66;--bad:#D78378;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:120px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--body);-webkit-text-size-adjust:100%}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled,input:disabled,select:disabled,textarea:disabled{cursor:not-allowed;opacity:.65}.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.bar{display:flex;align-items:center;gap:10px;padding-block:10px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:900 19px var(--disp)}.lamp{height:10px;width:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)}.onair{font:500 11px var(--mono);letter-spacing:.13em;color:var(--accent);border:1px solid var(--accent);padding:1px 7px;border-radius:3px}.spacer{flex:1}.top-status{font:500 11px var(--mono);color:var(--muted);white-space:nowrap}.top-status.ok{color:var(--ok)}.top-status.bad{color:var(--bad)}.top-actions{display:flex;gap:6px}.smallbtn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:7px;padding:7px 10px;font-size:12px}.smallbtn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}nav a{flex:none;text-decoration:none;color:var(--muted);padding:9px 13px;border-bottom:2px solid transparent;font-size:13px;white-space:nowrap}nav a small{display:block;font:10px var(--mono);opacity:.8;line-height:1.2}nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+main{padding-block:26px 64px}.eyebrow{font:500 11px var(--mono);letter-spacing:.15em;color:var(--teal);text-transform:uppercase}.hero h1{font:900 clamp(30px,5vw,48px)/1.22 var(--disp);margin:7px 0 10px}.hero p{max-width:72ch;color:var(--muted);margin:0}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0}.fact{background:var(--surface);padding:12px 14px}.fact b{display:block;font:500 24px var(--mono);font-variant-numeric:tabular-nums}.fact span{font-size:12px;color:var(--muted)}h2{font:700 23px/1.3 var(--disp);margin:30px 0 12px}h3{font:700 17px/1.35 var(--disp);margin:0 0 8px}p{margin:0 0 10px}.muted{color:var(--muted)}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.small{font-size:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:16px;min-width:0}.grid{display:grid;gap:13px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{font:500 25px var(--mono);font-variant-numeric:tabular-nums}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:2px 8px;font:500 11px var(--mono);white-space:nowrap}.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}.pill.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}.pill.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}.pill.neutral{color:var(--muted)}.btn{border:0;border-radius:7px;background:var(--ink);color:var(--bg);padding:9px 14px;font-weight:600;font-size:13px}.btn.alt{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}.btn.accent{background:var(--accent);color:var(--accentInk)}.btn.danger{background:var(--bad);color:#fff}.btn:disabled{opacity:.45}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.notice{border:1px solid var(--line);background:var(--surface2);border-radius:9px;padding:11px 13px;font-size:13px}.notice.warn{border-left:4px solid var(--warn)}.notice.bad{border-left:4px solid var(--bad)}.notice.ok{border-left:4px solid var(--ok)}.notice strong{display:block;margin-bottom:2px}.divider{height:1px;background:var(--line);margin:13px 0}.tw{overflow:auto;border:1px solid var(--line);border-radius:9px;background:var(--surface)}table{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}th,td{text-align:left;vertical-align:middle;padding:8px 10px;border-bottom:1px solid var(--line)}th{background:var(--surface2);font:500 11px var(--mono);color:var(--muted);white-space:nowrap}tr:last-child td{border-bottom:0}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.field{width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:7px 8px}.field:focus{outline:2px solid var(--teal);outline-offset:1px}.score-input{width:74px;text-align:right}.select{min-width:125px}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.group-tag{font:600 17px var(--mono);color:var(--accent)}.role-map{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.role-map>div{background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:9px}.role-map b{display:block}.barline{height:8px;border-radius:8px;background:var(--surface2);overflow:hidden}.barline i{display:block;height:100%;background:var(--teal)}.score-total{font:600 20px var(--mono);font-variant-numeric:tabular-nums}.branch-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface)}.branch-path{display:grid;grid-template-columns:1fr 36px 1fr;gap:8px;align-items:stretch;margin:12px 0}.branch-option{border:1px solid var(--line);border-radius:8px;padding:10px}.branch-option.pass{border-top:3px solid var(--ok)}.branch-option.fail{border-top:3px solid var(--bad)}.branch-option b{display:block;margin-bottom:4px}.arrow{text-align:center;color:var(--muted);align-self:center;font:20px var(--mono)}.footer-note{font-size:12px;color:var(--muted);margin-top:22px}.modal-backdrop{position:fixed;inset:0;background:#071014aa;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{max-width:440px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 18px 60px #0004}.modal h2{margin:0 0 8px}.label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}.banner{margin:14px 0}.hidden{display:none!important}.empty{color:var(--muted);padding:24px;text-align:center}.pending-text{color:var(--warn)}.success-text{color:var(--ok)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.role-map{grid-template-columns:repeat(2,1fr)}.top-status{display:none}.hero h1{font-size:32px}main{padding-top:20px}.card{padding:13px}}
+
+/* Refined shelter-console visual language: clean panels, muted brass and cool blue. */
+body{background-image:linear-gradient(rgba(55,111,122,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(55,111,122,.025) 1px,transparent 1px);background-size:28px 28px}
+header{border-top:3px solid var(--teal);box-shadow:0 3px 16px rgba(27,51,66,.055)}
+.card,.branch-card{box-shadow:0 2px 9px rgba(27,51,66,.035)}
+.onair{font-weight:600;letter-spacing:.16em;border-radius:4px}
+.btn.accent{box-shadow:inset 0 1px rgba(255,255,255,.28)}
+.group-tag{color:var(--teal)}
+.notice{box-shadow:inset 0 1px rgba(255,255,255,.35)}
+.score-console{margin-top:14px;padding:16px;border-color:color-mix(in srgb,var(--teal) 24%,var(--line));background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface2) 24%,var(--surface)))}
+.score-console-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:13px}
+.score-console-title h3{margin:3px 0 2px;font-size:18px}
+.score-console-title p{margin:0;color:var(--muted);font-size:12px}
+.score-active-summary{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);min-width:156px}
+.score-active-code{font:600 20px var(--mono);letter-spacing:.04em;color:var(--teal)}
+.score-active-copy{display:flex;flex-direction:column;line-height:1.35}
+.score-active-copy small{font-size:10px;color:var(--muted)}
+.score-active-copy strong{font:600 13px var(--mono);font-variant-numeric:tabular-nums}
+.score-chapter-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:6px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
+.score-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;min-height:88px;padding:10px 11px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);text-align:left;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.score-tab:hover{background:color-mix(in srgb,var(--surface) 75%,var(--surface2));border-color:var(--line)}
+.score-tab[aria-selected="true"]{background:#25465A;color:#F8FBFC;border-color:#25465A;box-shadow:0 2px 8px rgba(20,45,60,.16)}
+.score-tab[aria-selected="true"]:after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#D5AE68}
+.score-tab-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+.score-tab-code{font:600 11px var(--mono);letter-spacing:.09em;color:var(--teal)}
+.score-tab[aria-selected="true"] .score-tab-code{color:#E5C98E}
+.score-tab-name{font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.score-tab-meta{font-size:10px;line-height:1.35;color:var(--muted)}
+.score-tab[aria-selected="true"] .score-tab-meta{color:#D4E0E5}
+.score-tab-meter{display:block;width:100%;height:4px;margin-top:auto;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--muted) 18%,transparent)}
+.score-tab-meter i{display:block;height:100%;border-radius:9px;background:var(--accent)}
+.score-tab[aria-selected="true"] .score-tab-meter{background:rgba(255,255,255,.18)}
+.score-console-notes{margin-top:12px}
+.score-console .actions{margin-top:12px}
+.score-group{border-top:3px solid color-mix(in srgb,var(--teal) 55%,var(--line))}
+.score-group .section-head{align-items:center}
+@media(max-width:760px){
+ .score-console-head{align-items:flex-start;flex-direction:column}
+ .score-active-summary{width:100%}
+ .score-chapter-tabs{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+ .score-tab{flex:0 0 145px;scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){.score-tab{transition:none}}
+
+
+/* ===== RADIO CONSOLE SKIN v2: vintage LCD + clean industrial faceplate ===== */
+:root{
+  --bg:#cbd6d9;
+  --surface:#e7ece9;
+  --surface2:#cbd7d9;
+  --ink:#102e3e;
+  --muted:#526c77;
+  --line:#77939c;
+  --accent:#e0bd70;
+  --accentInk:#102d3d;
+  --teal:#2d8994;
+  --ok:#4e9a76;
+  --warn:#b08132;
+  --bad:#c95b5b;
+  --disp:"Noto Serif SC","Songti SC",serif;
+  --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"Share Tech Mono","VT323","IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#091b27;--surface:#17303e;--surface2:#203d4b;--ink:#e8efe5;--muted:#a5bac0;--line:#527581;
+  --accent:#e4c477;--accentInk:#102b38;--teal:#67c1c7;--ok:#78c99a;--warn:#e1b75c;--bad:#f07870;color-scheme:dark;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#091b27;--surface:#17303e;--surface2:#203d4b;--ink:#e8efe5;--muted:#a5bac0;--line:#527581;
+  --accent:#e4c477;--accentInk:#102b38;--teal:#67c1c7;--ok:#78c99a;--warn:#e1b75c;--bad:#f07870;color-scheme:dark;
+}}
+html{scroll-padding-top:132px}
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(21,67,83,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(21,67,83,.055) 1px,transparent 1px),
+    linear-gradient(135deg,rgba(255,255,255,.24),transparent 46%,rgba(22,62,77,.045));
+  background-size:24px 24px,24px 24px,100% 100%;
+}
+button,input,select,textarea{font-family:var(--body)}
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+header{
+  background:linear-gradient(180deg,#17455b 0%,#0d2d40 100%);
+  color:#eaf0e7;border-top:4px solid #4b9ba5;border-bottom:3px solid #d7b768;
+  box-shadow:0 5px 0 rgba(8,31,43,.18),0 9px 22px rgba(8,31,43,.12);
+}
+header .brand{color:#f1eedf;text-shadow:0 1px 0 #071b28}
+header .lamp{background:#e35b57;box-shadow:0 0 0 3px rgba(227,91,87,.17),0 0 9px rgba(227,91,87,.48)}
+header .onair{color:#f2d78f;border-color:#c8a85d;background:rgba(4,22,33,.25);border-radius:2px}
+header .top-status{color:#a8d8c9}
+header .top-status.ok{color:#a6e1ad}
+header .top-status.bad{color:#ffaaa0}
+header .smallbtn{color:#e7efe8;background:linear-gradient(180deg,#315b6b,#1b4052);border:1px solid #6f9aa2;border-radius:3px;box-shadow:inset 0 1px rgba(255,255,255,.2),0 2px 0 #071e2a}
+header .smallbtn.primary{background:linear-gradient(180deg,#efd58f,#c7a458);color:#142f3c;border-color:#f2dfa8;text-shadow:0 1px rgba(255,255,255,.3)}
+nav{gap:4px;padding-top:3px}
+nav a{position:relative;color:#bad0d0;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(0,0,0,.08));border:1px solid rgba(132,179,185,.24);border-bottom:2px solid transparent;border-radius:3px 3px 0 0;padding:8px 13px 7px;font-family:var(--body)}
+nav a small{font-family:"Share Tech Mono",var(--mono);letter-spacing:.13em;color:#91bdc2}
+nav a[aria-current="page"]{color:#fff3ca;background:linear-gradient(180deg,#1b5367,#0c3043);border-color:#78a6aa;border-bottom:3px solid #e1be71;box-shadow:inset 0 1px rgba(255,255,255,.14),0 -2px 8px rgba(0,0,0,.08)}
+main{padding-block:30px 68px}
+.eyebrow{font-family:"Share Tech Mono",var(--mono);letter-spacing:.19em;color:#277d88;text-shadow:0 1px rgba(255,255,255,.35)}
+.hero h1{letter-spacing:.025em;text-shadow:0 1px rgba(255,255,255,.52)}
+h2{border-bottom:1px solid color-mix(in srgb,var(--teal) 45%,var(--line));padding-bottom:8px;letter-spacing:.025em}
+.card,.branch-card{
+  position:relative;border:2px solid #829ca2;border-radius:6px;
+  background-color:var(--surface);
+  background-image:
+    radial-gradient(circle at 8px 8px,#82969a 0 1.4px,transparent 1.9px),
+    radial-gradient(circle at calc(100% - 8px) 8px,#82969a 0 1.4px,transparent 1.9px),
+    radial-gradient(circle at 8px calc(100% - 8px),#82969a 0 1.4px,transparent 1.9px),
+    radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#82969a 0 1.4px,transparent 1.9px),
+    linear-gradient(145deg,#eef2ed 0%,#d7e0df 100%);
+  box-shadow:0 3px 0 #91a4a5,inset 0 1px 0 rgba(255,255,255,.88),inset 0 -2px 0 rgba(68,95,103,.08);
+}
+.card h3,.branch-card h3{color:#17394a}
+.facts{border:2px solid #829ca2;border-radius:5px;box-shadow:0 3px 0 #91a4a5}
+.fact{background:linear-gradient(180deg,#eff3ef,#d8e1df);padding:13px 15px}
+.fact b{font:400 34px/1 "VT323","Share Tech Mono",var(--mono);color:#16465a;letter-spacing:.05em;text-shadow:0 1px #fff}
+.fact span{font-family:var(--body);color:#47636d}
+.stat,.score-total{font-family:"VT323","Share Tech Mono",var(--mono);font-weight:400;letter-spacing:.04em}
+.stat{font-size:34px;color:#17465a;text-shadow:0 1px rgba(255,255,255,.7)}
+.group-tag{font-family:"Share Tech Mono",var(--mono);letter-spacing:.08em;color:#a04e3e;text-transform:uppercase}
+.pill{border-radius:2px;padding:2px 7px;font-family:"Share Tech Mono",var(--mono);letter-spacing:.03em;background:rgba(255,255,255,.22)}
+.btn,.smallbtn{border-radius:3px;text-transform:none;letter-spacing:.025em}
+.btn{border:1px solid #577986;background:linear-gradient(180deg,#214f63,#103348);color:#f0f2e6;box-shadow:inset 0 1px rgba(255,255,255,.18),0 2px 0 #082330;font-family:"Share Tech Mono",var(--mono)}
+.btn.alt{background:linear-gradient(180deg,#e9efea,#c5d2d3);color:#163747;border-color:#829da2}
+.btn.accent{background:linear-gradient(180deg,#f0d894,#c9a65a);border-color:#f5dfaa;color:#173444;box-shadow:inset 0 1px rgba(255,255,255,.5),0 2px 0 #90743e}
+.btn.danger{background:linear-gradient(180deg,#d96f68,#a8403e);border-color:#edaaa0}
+.btn:active:not(:disabled),.smallbtn:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(0,0,0,.22)}
+.notice{position:relative;background:linear-gradient(180deg,#e3eaE7,#cbd8da);border:1px solid #9aafb0;border-radius:4px;color:#1b3a49;box-shadow:inset 0 1px rgba(255,255,255,.7)}
+.notice.warn{border-left:5px solid #bd9548}.notice.bad{border-left:5px solid #c45c58}.notice.ok{border-left:5px solid #4b9474}
+.field{border:1px solid #78939b;border-radius:3px;background:linear-gradient(180deg,#fbfcf8,#e5ece9);color:#143446;box-shadow:inset 0 1px 3px rgba(17,49,62,.09)}
+.field:focus{outline:2px solid #48a0a8;outline-offset:1px}
+.role-map>div{border:1px solid #78939b;border-radius:3px;background:linear-gradient(180deg,#d7e2e1,#bccdd0);box-shadow:inset 0 1px rgba(255,255,255,.75),0 1px 0 #fff}
+.role-map b{color:#173b4a}
+.tw{border:2px solid #78939b;border-radius:4px;box-shadow:inset 0 1px rgba(255,255,255,.6)}
+table{font-variant-numeric:tabular-nums}
+th{background:linear-gradient(180deg,#1d5367,#12394d);color:#f0d993;font-family:"Share Tech Mono",var(--mono);letter-spacing:.08em;border-bottom:1px solid #82adb1}
+td{border-bottom:1px solid #b6c6c6}
+.branch-card{border-top:4px solid #527e8a}
+.branch-option{border-radius:4px;background:linear-gradient(180deg,#f4f5ee,#e0e7e2)}
+.branch-option.pass{border-top-color:#4b9474}.branch-option.fail{border-top-color:#c45c58}
+/* LCD display bezel for the scoring console */
+.score-console{
+  position:relative;isolation:isolate;overflow:hidden;margin-top:14px;padding:18px;
+  border:7px solid #aab8b4;border-radius:8px;
+  outline:2px solid #627f89;outline-offset:1px;
+  background:linear-gradient(145deg,#0a2637 0%,#10384a 56%,#0a2a3b 100%);
+  color:#e4eee2;
+  box-shadow:0 0 0 4px #d5ddda,0 7px 0 #718a90,0 13px 22px rgba(12,38,52,.23),inset 0 0 0 2px #668e98,inset 0 1px 18px rgba(0,0,0,.28);
+}
+.score-console:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(200,238,220,.035) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(71,166,177,.07),transparent 22%,transparent 78%,rgba(71,166,177,.045))}
+.score-console:after{content:"POT SPATULA RADIO  //  SCORING TERMINAL  ·  05 CH";position:absolute;right:15px;bottom:5px;color:rgba(190,220,204,.48);font:10px "Share Tech Mono",var(--mono);letter-spacing:.13em;pointer-events:none}
+.score-console>.score-console-head,.score-console>.score-chapter-tabs,.score-console>.score-console-notes{position:relative;z-index:1}
+.score-console-title .eyebrow{color:#86c2c4;text-shadow:none}
+.score-console-title h3{color:#f1e4b8;font:400 25px/1.2 "VT323","Noto Sans SC",sans-serif;letter-spacing:.04em}
+.score-console-title p{color:#b5cdd0}
+.score-active-summary{min-width:190px;border:2px solid #5c8e99;border-radius:3px;background:linear-gradient(180deg,#071e2c,#103447);box-shadow:inset 0 1px 8px rgba(0,0,0,.4),0 1px rgba(255,255,255,.12);color:#e6eee3;padding:9px 12px}
+.score-active-code{font:400 32px/1 "VT323","Share Tech Mono",var(--mono);color:#e9cf88;text-shadow:0 0 5px rgba(233,207,136,.25)}
+.score-active-copy small{font:11px "Share Tech Mono",var(--mono);color:#9fc4c3;letter-spacing:.08em}
+.score-active-copy strong{font:400 25px/1 "VT323","Share Tech Mono",var(--mono);color:#e8f0dc;letter-spacing:.05em}
+.score-active-summary .pill{color:#efd78e;border-color:#8b865a;background:rgba(207,174,96,.08)}
+.score-chapter-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px;border:2px solid #5c8b96;border-radius:4px;background:linear-gradient(180deg,#061a28,#0c2c3d);box-shadow:inset 0 2px 8px rgba(0,0,0,.45),0 1px rgba(255,255,255,.1)}
+.score-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:104px;padding:10px 11px 9px;border:1px solid #416d7a;border-radius:3px;background:linear-gradient(180deg,#1a4558,#102f42);color:#dce9dd;text-align:left;box-shadow:inset 0 1px rgba(255,255,255,.13),0 2px 0 #061b27;transition:filter .15s ease,transform .15s ease}
+.score-tab:hover{filter:brightness(1.18);border-color:#86bbc0;background:linear-gradient(180deg,#22596b,#123d50)}
+.score-tab[aria-selected="true"]{background:linear-gradient(180deg,#257e88,#155365);color:#fff5d5;border-color:#a4d0c7;box-shadow:inset 0 1px rgba(255,255,255,.25),0 0 0 1px #4b9ca0,0 2px 0 #061b27}
+.score-tab[aria-selected="true"]:after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:1px;background:#f0cf7f;box-shadow:0 0 7px rgba(240,207,127,.4)}
+.score-tab-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+.score-tab-top .small{font:10px "Share Tech Mono",var(--mono);color:#9fc3c2}
+.score-tab[aria-selected="true"] .score-tab-top .small{color:#d3e7d9}
+.score-tab-code{font:400 23px/1 "VT323","Share Tech Mono",var(--mono);letter-spacing:.08em;color:#e3c77e}
+.score-tab[aria-selected="true"] .score-tab-code{color:#fff0b7}
+.score-tab-name{font-family:var(--body);font-size:13px;font-weight:700;line-height:1.35;color:#edf1e4;overflow-wrap:anywhere}
+.score-tab-meta{font:11px/1.35 "Share Tech Mono",var(--body);color:#a9c7c7}
+.score-tab[aria-selected="true"] .score-tab-meta{color:#e5e7d1}
+.score-tab-meter{display:block;width:100%;height:5px;margin-top:auto;border:1px solid #416d7a;border-radius:1px;overflow:hidden;background:#061e2a}
+.score-tab-meter i{display:block;height:100%;border-radius:0;background:linear-gradient(90deg,#54a9a1,#e7c66f);box-shadow:0 0 5px rgba(91,190,175,.3)}
+.score-tab[aria-selected="true"] .score-tab-meter{background:#082c37}
+.score-console-notes{margin-top:13px}
+.score-console .notice{background:linear-gradient(180deg,#173b4b,#102e40);border-color:#547d86;color:#e1e9dc;box-shadow:inset 0 1px rgba(255,255,255,.07)}
+.score-console .notice strong{color:#f0d38a}
+.score-console .pill{background:rgba(12,37,51,.24)}
+.score-console .actions{color:#d7e6de}
+.score-group{border-top:5px solid #337f89;background:linear-gradient(145deg,#e8efeb,#cbd8d9);box-shadow:0 3px 0 #80979a,inset 0 1px rgba(255,255,255,.9)}
+.score-group .section-head{align-items:center}
+.score-group .score-total{color:#123c50;font-size:31px}
+.score-group .tw{background:#082637;border-color:#527f89;border-radius:3px;overflow-x:auto}
+.score-group table{background:#092a3b;color:#e6eee1}
+.score-group td{border-bottom:1px solid #315969}
+.score-group th{background:linear-gradient(180deg,#1b4d61,#12384c);color:#edd58f}
+.score-group .field{background:linear-gradient(180deg,#061e2b,#0c3042);border:1px solid #5e8990;color:#f0f1dd;border-radius:2px;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+.score-group .field::placeholder{color:#91aaab}
+.score-group .field:focus{outline:2px solid #e0bd70;outline-offset:1px}
+.score-group .actions{color:#1a3a48}
+.score-group .actions .field{background:#f2f4ed;color:#183949;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.score-group .muted{color:#526a72}
+.score-group .pill{background:rgba(255,255,255,.26)}
+.score-console-notes .actions .pill{color:#d9e8dc;border-color:#658991}
+.score-console-notes .actions .pill.ok{color:#a9e1b8;border-color:#57927e}
+.score-console-notes .actions .pill.warn{color:#f0d58c;border-color:#987b47}
+.branch-card{background-color:var(--surface)}
+.modal{border:2px solid #77939c;border-radius:5px;box-shadow:0 0 0 4px rgba(15,48,64,.16),0 18px 60px #0005}
+.modal h2{color:var(--ink)}
+.footer-note{font-family:"Share Tech Mono",var(--body)}
+@media(max-width:760px){
+  .score-console{padding:12px;border-width:5px;outline-width:1px}
+  .score-console-head{align-items:flex-start;flex-direction:column}
+  .score-active-summary{width:100%}
+  .score-chapter-tabs{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .score-tab{flex:0 0 150px;min-height:100px;scroll-snap-align:start}
+  .score-group .tw{margin-inline:-2px}
+}
+@media(prefers-reduced-motion:reduce){.score-tab{transition:none}}
+
+
+/* Controlled reset control: visible only after normal editor login. */
+.reset-control{background:linear-gradient(180deg,#f4e3dc,#e7c9bd)!important;color:#702d24!important;border:1px solid #bd7b6d!important;box-shadow:inset 0 1px rgba(255,255,255,.65),0 2px 0 #b77c70!important;font-weight:700}
+.reset-control:hover{filter:brightness(1.04)}
+.reset-modal{border:2px solid #a94f43;box-shadow:0 0 0 4px rgba(169,79,67,.12),0 18px 60px #0005}
+.reset-warning{background:linear-gradient(180deg,#f7e9df,#ead2c6);border:1px solid #c58a79;border-left:5px solid #a94f43;border-radius:5px;padding:12px;color:#51291f;font-size:13px}
+.reset-warning strong{display:block;margin-bottom:4px;color:#8d352b}
+.reset-confirm-field{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.top-actions{gap:4px}.top-actions .smallbtn{padding:6px 7px;font-size:11px}.reset-control{white-space:nowrap}}
+
+
+/* ===== FINAL ACCESSIBILITY + THEME CONTRAST PATCH ===== */
+:root{
+  --disp:"Noto Serif SC","Songti SC","SimSun","Noto Serif CJK SC",serif;
+  --body:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",Arial,sans-serif;
+  --mono:"Share Tech Mono","IBM Plex Mono","Consolas","Courier New",monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);text-rendering:optimizeLegibility}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:100;background:#f4d58e;color:#142f3c;padding:9px 13px;border:2px solid #142f3c;border-radius:4px;font-weight:700}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid #e0bd70!important;outline-offset:3px!important}
+.score-console-title h3{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;font-weight:700;line-height:1.4}
+.score-tab-name{font-family:var(--body);font-size:14px;line-height:1.5}
+.score-tab-meta,.score-tab-top .small{font-size:11px;line-height:1.45}
+.pill{font-size:11px;line-height:1.45}
+input,select,textarea{font-family:var(--body)}
+input[type=number]{font-variant-numeric:tabular-nums}
+.score-tab:focus-visible{outline-color:#f0d18a!important}
+.score-console-notes{scroll-margin-top:140px}
+
+:root[data-theme="dark"],:root:not([data-theme="light"]){
+  --bg:#101c23;--surface:#1b2c35;--surface2:#263a44;--ink:#edf2ee;--muted:#c0cdd0;--line:#536d77;
+  --accent:#e3bf78;--accentInk:#172c35;--teal:#83c5c9;--ok:#8bd0a1;--warn:#f0c66d;--bad:#f08c82;
+  color-scheme:dark;
+}
+:root[data-theme="dark"] body,:root:not([data-theme="light"]) body{
+  background-color:var(--bg);
+  background-image:linear-gradient(rgba(123,181,185,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(123,181,185,.045) 1px,transparent 1px),linear-gradient(135deg,rgba(255,255,255,.025),transparent 48%,rgba(0,0,0,.16));
+}
+:root[data-theme="dark"] header,:root:not([data-theme="light"]) header{
+  background:linear-gradient(180deg,#12394b 0%,#091f2c 100%);
+  color:#f0f2e8;border-top-color:#65aab0;border-bottom-color:#d7b768;
+}
+:root[data-theme="dark"] header .brand,:root:not([data-theme="light"]) header .brand{color:#f2f0df}
+:root[data-theme="dark"] header nav a,:root:not([data-theme="light"]) header nav a{color:#c3d9d8}
+:root[data-theme="dark"] header nav a[aria-current="page"],:root:not([data-theme="light"]) header nav a[aria-current="page"]{color:#fff0c9}
+:root[data-theme="dark"] main h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3,:root:not([data-theme="light"]) main h1,:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3{color:#f0f3ec;text-shadow:none}
+:root[data-theme="dark"] .eyebrow,:root:not([data-theme="light"]) .eyebrow{color:#8dc9c8;text-shadow:none}
+:root[data-theme="dark"] .hero p,:root:not([data-theme="light"]) .hero p{color:#c2d0d2}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .branch-card,:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .branch-card{
+  color:#edf2ee;border:2px solid #526d77;
+  background:linear-gradient(145deg,#243943 0%,#1a2e38 100%);
+  box-shadow:0 3px 0 #0b1b23,inset 0 1px 0 rgba(255,255,255,.07);
+}
+:root[data-theme="dark"] .card h3,:root[data-theme="dark"] .branch-card h3,:root:not([data-theme="light"]) .card h3,:root:not([data-theme="light"]) .branch-card h3{color:#f2e6c6}
+:root[data-theme="dark"] .facts,:root:not([data-theme="light"]) .facts{background:#536d77;border-color:#536d77}
+:root[data-theme="dark"] .fact,:root:not([data-theme="light"]) .fact{background:linear-gradient(180deg,#263d47,#1c303a)}
+:root[data-theme="dark"] .fact b,:root[data-theme="dark"] .stat,:root:not([data-theme="light"]) .fact b,:root:not([data-theme="light"]) .stat{color:#f0d38e;text-shadow:none}
+:root[data-theme="dark"] .fact span,:root:not([data-theme="light"]) .fact span{color:#c4d0d0}
+:root[data-theme="dark"] .group-tag,:root:not([data-theme="light"]) .group-tag{color:#efc879}
+:root[data-theme="dark"] .notice,:root:not([data-theme="light"]) .notice{
+  color:#eaf0e9;background:linear-gradient(180deg,#28424c,#203640);border-color:#5b7880;box-shadow:inset 0 1px rgba(255,255,255,.07);
+}
+:root[data-theme="dark"] .notice strong,:root:not([data-theme="light"]) .notice strong{color:#f2d38d}
+:root[data-theme="dark"] .notice.warn,:root:not([data-theme="light"]) .notice.warn{border-left-color:#e0b65e}
+:root[data-theme="dark"] .notice.bad,:root:not([data-theme="light"]) .notice.bad{border-left-color:#e47c74}
+:root[data-theme="dark"] .notice.ok,:root:not([data-theme="light"]) .notice.ok{border-left-color:#7dc69a}
+:root[data-theme="dark"] .field,:root:not([data-theme="light"]) .field{
+  color:#f0f3eb;background:linear-gradient(180deg,#102631,#172f3a);border-color:#64828a;box-shadow:inset 0 2px 4px rgba(0,0,0,.32);
+}
+:root[data-theme="dark"] .field::placeholder,:root:not([data-theme="light"]) .field::placeholder{color:#b0c1c3;opacity:1}
+:root[data-theme="dark"] .field:focus,:root:not([data-theme="light"]) .field:focus{outline-color:#e3bf78}
+:root[data-theme="dark"] .role-map>div,:root:not([data-theme="light"]) .role-map>div{background:linear-gradient(180deg,#314b55,#263c46);border-color:#5c7881;box-shadow:inset 0 1px rgba(255,255,255,.08)}
+:root[data-theme="dark"] .role-map b,:root:not([data-theme="light"]) .role-map b{color:#f0e8d5}
+:root[data-theme="dark"] .tw,:root:not([data-theme="light"]) .tw{background:#102530;border-color:#5a7881;box-shadow:inset 0 1px rgba(255,255,255,.05)}
+:root[data-theme="dark"] table,:root:not([data-theme="light"]) table{color:#e9f0e9;background:#122a35}
+:root[data-theme="dark"] th,:root:not([data-theme="light"]) th{background:linear-gradient(180deg,#245366,#15394a);color:#f2d991;border-bottom-color:#628993}
+:root[data-theme="dark"] td,:root:not([data-theme="light"]) td{border-bottom-color:#395660}
+:root[data-theme="dark"] .branch-option,:root:not([data-theme="light"]) .branch-option{background:linear-gradient(180deg,#2a424b,#203640);border-color:#58717a;color:#eaf0e9}
+:root[data-theme="dark"] .branch-option .muted,:root:not([data-theme="light"]) .branch-option .muted{color:#c2d0d2}
+:root[data-theme="dark"] .branch-card .muted,:root:not([data-theme="light"]) .branch-card .muted{color:#c2d0d2}
+:root[data-theme="dark"] .score-group,:root:not([data-theme="light"]) .score-group{background:linear-gradient(145deg,#253d47,#1a3039);border-color:#5c7881;border-top-color:#66a9aa;box-shadow:0 3px 0 #0a1b23,inset 0 1px rgba(255,255,255,.07)}
+:root[data-theme="dark"] .score-group .score-total,:root:not([data-theme="light"]) .score-group .score-total{color:#f1d28b}
+:root[data-theme="dark"] .score-group .tw,:root:not([data-theme="light"]) .score-group .tw{background:#071e29;border-color:#557c86}
+:root[data-theme="dark"] .score-group table,:root:not([data-theme="light"]) .score-group table{background:#092633;color:#eef1e6}
+:root[data-theme="dark"] .score-group .actions,:root:not([data-theme="light"]) .score-group .actions{color:#e8efea}
+:root[data-theme="dark"] .score-group .actions .field,:root:not([data-theme="light"]) .score-group .actions .field{background:#132a34;color:#eef2eb;border-color:#607b83}
+:root[data-theme="dark"] .score-group .muted,:root:not([data-theme="light"]) .score-group .muted{color:#c2d0d0}
+:root[data-theme="dark"] .modal,:root:not([data-theme="light"]) .modal{background:#1b2f39;border-color:#627d85;color:#edf2ee}
+:root[data-theme="dark"] .modal h2,:root:not([data-theme="light"]) .modal h2{color:#f2e8d1}
+:root[data-theme="dark"] .label,:root:not([data-theme="light"]) .label{color:#c3d0d1}
+:root[data-theme="dark"] .footer-note,:root:not([data-theme="light"]) .footer-note{color:#c2d0d2}
+:root[data-theme="dark"] .empty,:root:not([data-theme="light"]) .empty{color:#c2d0d2}
+:root[data-theme="dark"] .reset-warning,:root:not([data-theme="light"]) .reset-warning{background:linear-gradient(180deg,#f7e9df,#ead2c6);color:#51291f;border-color:#c58a79}
+:root[data-theme="dark"] .reset-warning strong,:root:not([data-theme="light"]) .reset-warning strong{color:#8d352b}
+:root[data-theme="dark"] .reset-modal .notice,:root:not([data-theme="light"]) .reset-modal .notice{background:linear-gradient(180deg,#28424c,#203640);color:#eaf0e9}
+:root[data-theme="dark"] .reset-modal .notice strong,:root:not([data-theme="light"]) .reset-modal .notice strong{color:#f2d38d}
+:root[data-theme="dark"] .smallbtn,:root:not([data-theme="light"]) .smallbtn{color:#e8f0e9}
+:root[data-theme="dark"] .smallbtn.primary,:root:not([data-theme="light"]) .smallbtn.primary{color:#172f39}
+
+@media(max-width:760px){
+  .bar{gap:6px;flex-wrap:wrap}
+  .brand{font-size:17px}
+  .top-actions{margin-left:auto}
+  nav a{padding-inline:10px}
+  .score-console-title h3{font-size:18px}
+  .score-tab{flex-basis:158px}
+  .section-head{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
-<header class="topbar"><div class="top-inner">
- <div class="brand-row"><div class="brand"><span class="live-dot"></span><span>锅铲电台</span><span class="onair">ON AIR</span></div><div class="actions"><span class="sync-status"><i id="syncDot" class="sync-dot"></i><span id="syncLabel">本机保存</span></span><button class="btn" id="themeBtn">切换至暗色模式</button><button class="btn" onclick="window.print()">打印</button></div></div>
- <nav class="nav" id="nav"></nav>
-</div></header>
-<main>
-<section id="page-overview" class="page active">
- <div class="hero"><div class="eyebrow">REOPEN • RECONNECT • RESTART</div><h1>《锅铲电台：注意事项》</h1><p>倒闭许久的锅铲电台重新开张，特别招聘一批新员工。请协助电台修复设备、整理档案、修缮空间、访问前辈，并重新合作制作一档成功的节目。</p></div>
- <div class="stats"><div class="stat"><strong>20</strong><small>营员</small></div><div class="stat"><strong>5</strong><small>行动小组</small></div><div class="stat"><strong>6</strong><small>章节任务</small></div><div class="stat"><strong>2天1夜</strong><small>活动形式</small></div></div>
- <div class="grid2"><div class="card accent-card"><div class="eyebrow">RESTART THE RADIO</div><h3>「重启锅铲电台，让沉寂的声音再次 ON AIR。」</h3><p class="subtle">从修复讯号台开始，让旧讯息重新流动；六个任务之后，一档全新的节目即将诞生。</p></div><div class="card"><h3>核心培训目标</h3><ul><li>团队凝聚与沟通表达</li><li>主持、接待与聆听</li><li>判断、应变与资源分配</li><li>独立行动及责任承担</li><li>理解不同岗位与团队成果</li></ul></div></div>
- <div class="section-title"><h2>电台员工身份</h2><p>岗位身份与M5隐藏阵营身份分开</p></div>
- <div class="grid4"><div class="card"><h3>主持人</h3><p>代表电台发声、提问与协调沟通。</p></div><div class="card"><h3>制作人</h3><p>统筹节目流程、制作与成果整合。</p></div><div class="card"><h3>情报员</h3><p>观察、收集、核对及记录资讯。</p></div><div class="card"><h3>场务员</h3><p>处理现场执行、器材、空间与支援。</p></div></div>
- <div class="section-title"><h2>快速进入工作区</h2><p>常用页面</p></div>
- <div class="grid3"><button class="card" onclick="go('schedule')"><h3>两天一夜时间表</h3><p class="subtle">查看全流程与交接时间</p></button><button class="card" onclick="go('scores')"><h3>评分与团队画像</h3><p class="subtle">输入A—E成绩，自动判断规则分支</p></button><button class="card" onclick="go('todos')"><h3>待办事项</h3><p class="subtle">负责人、优先级、进度、期限</p></button></div>
- <div class="section-title"><h2>本版关键定案</h2><p>2026年12月20日综合定案版</p></div><div id="keyDecisions" class="grid2"></div><details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">打开完整活动总览、培训目标与岗位职责</summary><div class="doc-content" style="margin-top:12px">${renderRanges([[0,30]])}</div></details>
-</section>
-<div id="dynamicPages"></div>
-</main>
-<footer class="footer">锅铲电台｜REOPEN • RECONNECT • RESTART · 互动执行工作台 · 浏览器默认系统字体</footer>
+<a class="skip-link" href="#app">跳到主要内容</a>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#home"><span class="lamp" aria-hidden="true"></span>锅铲电台</a>
+      <span class="onair">ON AIR</span>
+      <span class="spacer"></span>
+      <span id="connection" class="top-status">正在连接…</span>
+      <div class="top-actions">
+        <button class="smallbtn" id="themeBtn" type="button" aria-label="切换界面风格" aria-pressed="false" title="切换界面风格">界面风格</button>
+        <button class="smallbtn reset-control hidden" id="resetBtn" type="button" title="重置全部活动资料">系统重置</button>
+        <button class="smallbtn primary" id="authBtn" type="button">编辑登录</button>
+      </div>
+    </div>
+    <nav id="nav" aria-label="系统页面">
+      <a href="#home"><small>OVERVIEW</small>总览</a>
+      <a href="#teams"><small>ROSTER</small>分组与岗位</a>
+      <a href="#scores"><small>SCORE</small>计分板</a>
+      <a href="#rules"><small>TRANSITIONS</small>动态规则</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><main id="app"><div class="empty">正在读取云端资料…</div></main></div>
+
+<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="modal">
+    <div class="section-head"><h2 id="loginTitle">工作人员编辑登录</h2><button class="smallbtn" id="closeLogin" type="button">关闭</button></div>
+    <p class="muted small">浏览无需密码。登录后可修改共享分组、岗位及评分。共享密码不能验证真实身份。</p>
+    <label class="label" for="actorLabel">编辑者标签（用于操作日志，自行填写）</label>
+    <input class="field" id="actorLabel" maxlength="40" placeholder="例如：总评分员／M1负责人" autocomplete="off">
+    <label class="label" for="password">共享编辑密码</label>
+    <input class="field" id="password" type="password" inputmode="numeric" placeholder="输入共享密码" autocomplete="current-password">
+    <div class="actions"><button class="btn accent" id="doLogin" type="button">验证并登录</button><span id="loginMessage" class="muted small" aria-live="polite"></span></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal reset-modal">
+    <div class="section-head"><h2 id="resetTitle">系统重置确认</h2><button class="smallbtn" id="closeReset" type="button">关闭</button></div>
+    <div class="reset-warning">
+      <strong>危险操作：重置全部活动资料</strong>
+      将清空当前营员显示标签与岗位分配、所有章节评分与复核、动态分支锁定、章节进度及模块记录，并恢复为 Schema V1 初始状态。
+      <br><br>
+      重置前，服务器会备份完整共享资料，并将旧 ActivityLog 归档。当前活动日志会清空后仅保留本次重置记录。所有编辑会话会失效。
+    </div>
+    <p class="muted small" style="margin-top:10px">需要先通过一般编辑登录，再输入独立重置密码。此操作无法从网页撤销。</p>
+    <label class="label" for="resetPassword">独立重置密码</label>
+    <input class="field" id="resetPassword" type="password" inputmode="numeric" maxlength="32" minlength="4" placeholder="输入重置密码" autocomplete="off">
+    <label class="label" for="resetConfirmText">输入 <b class="mono">RESET ALL</b> 以确认</label>
+    <input class="field reset-confirm-field" id="resetConfirmText" maxlength="16" placeholder="RESET ALL" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="notice warn" style="margin-top:12px">
+      <strong>版本号处理</strong>
+      Schema 仍保留为 V1；全局 Revision 不会归零，而是递增 1，以避免其他设备的旧页面覆盖重置后的资料。
+    </div>
+    <div class="actions"><button class="btn danger" id="confirmReset" type="button">确认清空并重置</button><span id="resetMessage" class="muted small" aria-live="polite"></span></div>
+  </div>
+</div>
+
 <script>
-const DOC_BLOCKS=[{"type":"p","text":"REOPEN  •  RECONNECT  •  RESTART","style":"Normal"},{"type":"p","text":"锅铲电台","style":"Normal"},{"type":"p","text":"《注意事项》","style":"Normal"},{"type":"p","text":"两天一夜中学生培训营｜完整执行企划书","style":"Normal"},{"type":"table","rows":[["核心标语 / 重启锅铲电台，让沉寂的声音再次 ON AIR。"]]},{"type":"p","text":"版本：综合定案版｜20名营员｜A—E五组，每组4人｜更新：2026年12月20日","style":"Normal"},{"type":"p","text":"本版整合M3突发调度与计分、M5三阵营隐藏身份游戏、M6两间密室与两批下厨清洁流程，并纳入《THE LAST FREQUENCY》完整谜题设计。","style":"Normal"},{"type":"p","text":"本次修订重点与执行结论","style":"Heading 1"},{"type":"p","text":"本文件取代旧时间表与旧版 M6 五站轮替表。已确认的活动设定以正式方案呈现；仍需营前试跑或由工委决定的内容会标记为「待确认」，不把推测写成既定规则。","style":"Normal"},{"type":"table","rows":[["项目","本次统一后的决定"],["人数与分组","20名营员，A—E五组，每组4人。"],["时间结构","第一天12:00报到；第二天19:30离营；M1 75分钟、M4 150分钟、M6 345分钟。"],["M6五项工作","密室逃脱、动态游戏、影片剪辑、下厨／备餐、场地整理与清洁。"],["M6轮替原则","两间相同密室并行；每组45分钟解谜＋15分钟复盘。动态与剪辑各可同时接待两组，三轮各60分钟。"],["备餐与清洁","A、B先做两道耐放菜色；C、D、E先清洁大殿、法堂及法堂楼上。随后C、D、E下厨，A、B清洁礼堂与禅堂，最后清洁斋堂。"],["动态规则","M1→M2、M2→M3、M3→M4、M4→M5；M5不计分、不触发分支；M6平均分只决定最终广播。"],["M5隐藏身份","主播＋幕后为电台阵营；黑粉为第二阵营；间谍为第三阵营。电台或黑粉任一阵营获胜，间谍即失败。"],["团队画像","共振者、推进者、校准者、编织者四种团队特质，按M1、M2、M3、M4、M6实际小项得分标准化计算。"]]},{"type":"table","rows":[["重要排程判断 / 本版已配置两间完全相同的密室，每个60分钟轮替时段可同时安排两组；每组45分钟解谜、15分钟复盘。三轮即可让五组各体验一次密室、动态游戏和剪辑，不需要增加第六站。"]]},{"type":"p","text":"执行前必须留意的三个风险","style":"Heading 2"},{"type":"p","text":"M6第一阶段为三个60分钟轮替时段；每个密室时段由一组进入45分钟，再进行15分钟复盘，两间相同密室可同时接待两组。","style":"List Bullet"},{"type":"p","text":"M6后半段采用两批厨房与场地工作：A、B先烹煮两道耐放菜色，C、D、E先清洁公共空间；随后交换工作类别，最后A、B清洁斋堂。厨房清洁只能在全体用餐后进行。","style":"List Bullet"},{"type":"p","text":"M5三阵营胜利条件已经确定；岗位HP与技能按入营岗位固定。卡牌数量、攻击距离及个别技能参数以本版试跑方案为基础，正式制作身份卡前仍须完成20人实测。","style":"List Bullet"},{"type":"p","text":"一、活动总览","style":"Heading 1"},{"type":"p","text":"活动主题：锅铲电台：《注意事项》","style":"Normal"},{"type":"p","text":"活动形式：沉浸式剧情广播、团队挑战、档案推理、设施调度、NPC访问、隐藏身份游戏、密室解谜、游戏测试、影像剪辑及共同备餐。","style":"Normal"},{"type":"p","text":"参与人数：20名营员，分A、B、C、D、E五组，每组4人。","style":"Normal"},{"type":"p","text":"活动主旨：通过两天一夜的模拟电台工作，让营员在任务中学习沟通、判断、优先级、独立行动、承担责任及跨岗位协作。","style":"Normal"},{"type":"p","text":"1.1 核心培训目标","style":"Heading 2"},{"type":"p","text":"团队凝聚：建立信任，练习分享资讯、互相支持和共同完成任务。","style":"List Bullet"},{"type":"p","text":"表达与聆听：训练清楚传达、主动提问、复述确认和主持接待。","style":"List Bullet"},{"type":"p","text":"观察与判断：分辨事实、推测与未知，核对来源并识别矛盾。","style":"List Bullet"},{"type":"p","text":"资源调度：在时间、人手、器材及任务点数有限的情况下判断轻重缓急。","style":"List Bullet"},{"type":"p","text":"独立与责任：理解规则、作出选择、承担行动后果，并在需要时求助。","style":"List Bullet"},{"type":"p","text":"团队整合：理解个人完成任务不等于整体完成；通过交接、验收和整合形成共同成果。","style":"List Bullet"},{"type":"p","text":"1.2 四种电台岗位身份","style":"Heading 2"},{"type":"table","rows":[["岗位","工作定位","营员实际职责"],["主持人","代表电台发声、提问及协调沟通","澄清指令、复述重点、主持访问、确认团队理解。"],["制作人","统筹节目流程与成果","安排制作顺序、时间、素材和交付质量。"],["情报员","观察、收集、核对与记录资讯","保管线索、辨认矛盾、记录证据和交接资料。"],["场务员","现场执行、器材、空间与支援","检查场地、分配执行工作、处理清理及安全回报。"]]},{"type":"p","text":"岗位身份与M5隐藏阵营身份完全分开。岗位是营员在电台中的工作职责；阵营是M5游戏的秘密身份，不可混为一谈。","style":"Normal"},{"type":"p","text":"二、剧情设定与逻辑审查","style":"Heading 1"},{"type":"p","text":"2.1 故事前提","style":"Heading 2"},{"type":"p","text":"锅铲电台曾经是一间运作活跃的社区电台，但因为长期出现资讯交接不完整、节目制作分工不均、内部沟通失衡等问题，最终停播并封存。多年后，电台决定重新开张，特别招聘20名新员工。新员工从修复讯号台开始，逐步整理旧档案、检查设施、访问前辈，并亲身经历一次内部冲突，最后必须重新合作完成一档属于锅铲电台的新节目。","style":"Normal"},{"type":"p","text":"最终回顾影片揭晓：营员两天一夜的每次任务、对话、错误、决定和互相帮助，就是这档新节目的真正内容。","style":"Normal"},{"type":"p","text":"2.2 剧情推进与因果链","style":"Heading 2"},{"type":"table","rows":[["章节","表面任务","隐藏问题","必须留下的剧情证据","下一章为什么发生"],["M1 嘈杂的声音","修复讯号台","讯息传递遗漏、指令不完整","旧广播出现「档案、错误时间、十三号」等残片","广播内容指向被封存的档案系统。"],["M2 档案101","口头交换资料并重建时间线","错误时间被当成事实，重复和缺漏未经核实","时间冲突、重复登记、未签收记录、房间编号","档案中的房间编号指向大楼设施异常。"],["M3 随叫随到","维修设施、分配人力、处理突发清理","分不清Must／Should／Want；资源没有被妥善分配","维修记录、仓库清理发现编号13的储藏柜","隐藏档案里有前辈通讯名单和旧节目交接记录。"],["M3.5 十三号档案柜","查看隐藏档案","过往的问题源于长期交接和分工失衡","前辈联络资料、停播前的分工争议摘要","营员决定访问前辈，核实旧电台真正停播原因。"],["M4 你说得对","访问前辈并筛选素材","选择性透露、记忆偏差、来源未核实","NPC证词差异、有效／争议／待确认素材","不同员工对节目制作方向产生冲突。"],["M5 来人护驾","隐藏身份与阵营冲突","每个人保护自己的立场，忽略共同目标","身份游戏中的选择、资源使用和阵营结果","个人阵营胜负无法制作节目，必须重新合作。"],["M6 电台发烧友","密室、游戏、剪辑、备餐和清洁","是否能把分散工作整合为可交付成果","节目片段、密室记录、游戏测试结果、共同药石","完成或未完成都进入回顾影片和总结。"]]},{"type":"p","text":"2.3 剧情合理性检讨与修正","style":"Heading 2"},{"type":"p","text":"重新开台的招聘理由应明确：旧员工已离职，电台需要一批新员工重新建立流程；20人分为五个制作小组，是为了模拟不同工作部门。","style":"List Bullet"},{"type":"p","text":"M1旧讯号只提供线索，不应直接给出完整答案；否则M2档案推理会失去必要性。","style":"List Bullet"},{"type":"p","text":"M2的房间编号需在M3任务卡出现，且必须与实际任务站地点一一对应；不要突然加入没有铺垫的新房间。","style":"List Bullet"},{"type":"p","text":"M3.5必须由清理行为自然发现：先移开安全范围内的杂物，工作人员确认柜体安全及开放权限，再让营员查看；不安排撬锁或搬动沉重柜体。","style":"List Bullet"},{"type":"p","text":"M4的NPC证词可以互相矛盾，但矛盾必须有可核对的事实基础。不能让NPC随机编造，造成营员无法判断的无解题。","style":"List Bullet"},{"type":"p","text":"M4结束后，员工冲突应由不同证词和不同工作价值观引发，而非单纯突然宣布大家不和。可设置为「节目应该先保证准确，还是先追求收听率」「谁有权决定最终剪辑」等具体分歧。","style":"List Bullet"},{"type":"p","text":"M5结束时由台长指出：隐藏身份游戏中的立场只是模拟，现实员工必须重新回到同一个节目目标。M6因此成为实际合作的验证。","style":"List Bullet"},{"type":"p","text":"M6的最终影片不应要求五组从零剪出一支完整长片。建议每组交付一个短片段／素材包，再由工委媒体负责人统一合并成最终回顾影片。","style":"List Bullet"},{"type":"p","text":"2.4 怪谈气氛与安全边界","style":"Heading 2"},{"type":"p","text":"怪谈仅用于提升电台旧址的沉浸感，不设计真实危险。可使用旧广播自动播放、CCTV画面偶尔出现无人值守的房间、档案时间矛盾、封存区域提示等元素。","style":"Normal"},{"type":"p","text":"营员不得擅自进入未开放区域。","style":"List Bullet"},{"type":"p","text":"夜间听到异常声音，不得独自追查；必须通知工作人员。","style":"List Bullet"},{"type":"p","text":"不得要求营员攀爬、撬锁、移动柜体或触碰危险电器。","style":"List Bullet"},{"type":"p","text":"所有密室、暗室、遮光和音效安排必须保留清楚出口、工作人员观察及紧急停止方式。","style":"List Bullet"},{"type":"p","text":"三、员工守则与动态New Rule","style":"Heading 1"},{"type":"p","text":"3.1 报到时公布的基础守则","style":"Heading 2"},{"type":"p","text":"听见广播后，先确认内容再行动。","style":"List Number"},{"type":"p","text":"不得擅自进入未开放的房间或区域。","style":"List Number"},{"type":"p","text":"发现设备、档案或场地异常，必须向台长报告。","style":"List Number"},{"type":"p","text":"不得擅自带走、交换或销毁电台档案。","style":"List Number"},{"type":"p","text":"夜间听到不明声响，不得独自追查；先通知工作人员。","style":"List Number"},{"type":"p","text":"3.2 动态规则触发原则","style":"Heading 2"},{"type":"p","text":"M1至M4各章结算后，统计A—E五组总分并计算五组平均分。平均分≥70分（含70）为达标；平均分低于70分为未达标。广播规则对所有组别同时生效，只影响下一章。","style":"Normal"},{"type":"table","rows":[["结算章节","达标阈值","规则生效位置","不触发规则的章节"],["M1","五组平均分≥70","M2档案交换","—"],["M2","五组平均分≥70","M3任务调度","—"],["M3","五组平均分≥70","M4 NPC访问","—"],["M4","五组平均分≥70","M5隐藏身份","—"],["M5","不计分","不触发分支","M5本身"],["M6","五组平均分≥70","只选择最终广播","不产生下一章规则"]]},{"type":"p","text":"3.3 四组正式广播分支（按最新确认稿）","style":"Heading 2"},{"type":"p","text":"M1结算｜作用于M2","style":"Heading 3"},{"type":"table","rows":[["达标｜回声确认频道 / 讯号修复表现达标。系统开放「回声确认频道」：M2口头交换档案资讯时，可申请进行一次复述核对，即刻确认该条资料准确性。"]]},{"type":"table","rows":[["未达标｜单线传讯 / 讯号传递仍有遗漏。即刻启动「单线传讯」：M2档案交换期间，每次只能由一名成员发言；接收者须复述，发送者确认后才可继续。"]]},{"type":"p","text":"执行解释：回声确认每组限用一次，必须指明要核对的资料项目；接收者用自己的话复述，持有原始文件的成员确认或纠正。单线传讯时，严禁多人同时发言；一项资料完成「发送—复述—确认」后，才轮到下一位发送者。","style":"Normal"},{"type":"p","text":"M2结算｜作用于M3","style":"Heading 3"},{"type":"table","rows":[["达标｜交叉索引 / 档案整理表现达标。系统开放「交叉索引」：M3开始前，各组可查阅一份补充索引，帮助确认2个站点的优先级。"]]},{"type":"table","rows":[["未达标｜原档封存 / 档案仍存在未经核实的记录。即刻启动「原档封存」：M3任务的人力资源点在前半小时内上限-1。"]]},{"type":"p","text":"执行解释：交叉索引必须在营前统一写明两项站点的标准优先级，不可由评分员临场更改。原档封存时，每组原有8点资源，在M3开始后的前30分钟最多使用7点；第30分钟起可使用剩余第8点，不自动返还已消耗资源。","style":"Normal"},{"type":"p","text":"M3结算｜作用于M4","style":"Heading 3"},{"type":"table","rows":[["达标｜备用资源额度 / 设施调度表现达标。系统发放「备用资源额度」：M4访问期间，每组可申请对一位NPC使用吐真剂，效果持续1分钟。"]]},{"type":"table","rows":[["未达标｜调度审批制 / 人力调度仍未达到标准。即刻启动「调度审批制」：M4每轮访问的时间减少1分钟。"]]},{"type":"p","text":"执行解释：吐真剂仅为剧情道具，不得使用或饮用真实药物。使用后，NPC在1分钟内必须如实回答一条直接问题，但仅限其角色设定知道的范围；不得因此泄露角色不可能知道的机密。调度审批制将每轮访问由15分钟调整为14分钟，节省的5分钟统一加到最后的证词交叉核对环节。","style":"Normal"},{"type":"p","text":"M4结算｜作用于M5","style":"Heading 3"},{"type":"table","rows":[["达标｜认证系统开放 / 证词核对表现达标。正式开放「认证系统」：M5的幕后+1，黑粉-1。"]]},{"type":"table","rows":[["未达标｜认证系统开放失败 / 素材来源仍有无法确认之处。「认证系统」开放失败：M5的内奸+1，黑粉-1。"]]},{"type":"table","rows":[["M5隐藏身份","基础人数","M4达标后","M4未达标后"],["主播（公开主公身份）","1","1","1"],["幕后（电台阵营）","5","6","5"],["黑粉","11","10","10"],["间谍（独立阵营）","3","3","4"],["总计","20","20","20"]]},{"type":"p","text":"M5不计分、不触发分支。阵营人数只依据M4结算结果改变；不要把旧版「跨组支援许可／双组验收制」再加入M5。","style":"Normal"},{"type":"p","text":"四、两天一夜最新时间表","style":"Heading 1"},{"type":"p","text":"时间以用户最新确认版本为准。任务时段应包括现场说明、执行、交接、评分及简短收尾，不可把换场时间遗漏在表外。","style":"Normal"},{"type":"p","text":"第一天","style":"Heading 2"},{"type":"table","rows":[["时间","时长","流程","执行备注"],["12:00–12:30","30分钟","报到、领取身份卡","签到、分发岗位卡、分组资料；检查营员人数。"],["12:30–12:45","15分钟","开场与规则介绍","说明剧情、基础守则、紧急停止信号和四种电台岗位。"],["12:45–14:00","75分钟","M1 嘈杂的声音","讯号模块修复；结束结算后公布M1→M2规则。"],["14:00–15:30","90分钟","M2 档案101","私人文件、口头交换、档案卡时间线；公布M2→M3规则。"],["15:30–18:00","150分钟","M3 随叫随到＋M3.5","固定任务、突发清理调度、结算；法堂展示实体13号档案柜；公布M3→M4规则。"],["18:00–19:15","75分钟","药石、洗漱","第一天药石由工委或场地预先安排；营员不在此时段自行烹煮。"],["19:15–21:45","150分钟","M4 你说得对","五轮NPC访问、核对证词、筛选素材；公布M4→M5身份分支。"],["21:45–22:00","15分钟","心得分享","聚焦沟通、判断、资源管理及访问过程中的观察。"],["22:00–22:15","15分钟","剧情更新","广播宣布认证系统状态与M5阵营人数变化；说明隐藏身份游戏与现实关系无关。"],["22:15–22:45","30分钟","夜宵、洗漱","夜间不安排自行探索任务。"],["22:45","—","关灯","工委按宿舍规则点名及巡查。"]]},{"type":"p","text":"第二天","style":"Heading 2"},{"type":"table","rows":[["时间","时长","流程","执行备注"],["07:00–07:30","30分钟","起床、整理","起床、盥洗、整理个人物品。"],["07:30–08:00","30分钟","早课","按佛学班既定流程进行。"],["08:00–08:15","15分钟","转换／集合","早课结束后整理队伍，前往早餐地点。"],["08:15–09:00","45分钟","早餐","用餐、收拾、回到活动区。"],["09:00–11:30","150分钟","M5 来人护驾","隐藏身份游戏；不记录组别分数、不触发规则分支。"],["11:30–12:15","45分钟","午斋","用餐及清理。"],["12:15–12:45","30分钟","大休息","补水、如厕、准备M6。"],["12:45–18:30","345分钟","M6 电台发烧友","三轮60分钟密室／动态／剪辑体验＋120分钟下厨清洁＋30分钟用餐＋15分钟餐后清理。"],["18:30–19:15","45分钟","佛曲","M6结算完成后进行；不再新增任务。"],["19:15–19:30","15分钟","回顾、总结与回向","播放或衔接最终回顾影片，完成总结及回向。"],["19:30","—","离营","确认交通与营员交接。"]]},{"type":"table","rows":[["关于药石时间的说明 / 第一天18:00药石与洗漱由工委或场地供餐安排，因M3刚结束，不安排营员现煮。第二天M6的15:45–17:45为营员共同备餐及场地清洁；17:45–18:15用餐，18:15–18:30餐后清洁。"]]},{"type":"p","text":"MISSION 01  /  LOST IN TRANSMISSION","style":"Normal"},{"type":"p","text":"嘈杂的声音｜75分钟","style":"Heading 2"},{"type":"p","text":"剧情背景：讯号台主系统中断，五个模块分别由五组负责。每组拿到的维修图纸不完整；讯号重启后，旧广播会自动播放。","style":"Normal"},{"type":"p","text":"主要培训：指令清晰、聆听复述、限时表达、跨组协调、发现错误并修正。","style":"Normal"},{"type":"p","text":"5.1 角色与岗位对应","style":"Heading 2"},{"type":"table","rows":[["电台岗位","M1任务角色","权限／限制"],["情报员","观察员 Observer","只看本组图纸和资料，不能直接搭建；需准确描述关键资讯。"],["主持人","传讯员 Communicator","将观察员资讯传给搭建员；手势阶段不得口头或书写传达。"],["制作人","搭建员 Builder","只根据接收的指令搭建；不得看其他组图纸，也不得发言。"],["场务员","协调员 Coordinator","集中在CCTV观察区观察本组进度，与其他协调员讨论后向本组传递补充资讯；不可亲自搭建。"]]},{"type":"p","text":"5.2 五组图纸差异","style":"Heading 2"},{"type":"table","rows":[["组别","图纸缺失设计","想测试的沟通问题"],["A","没有颜色标记","是否主动确认颜色及模块对应关系。"],["B","只有轮廓，没有尺寸","是否会询问比例、长度及相对位置。"],["C","负责模块缺少若干方块","是否发现资料缺口并向其他组核对。"],["D","部分方块没有编号","是否能建立共同命名或位置描述。"],["E","缺少方向与连接提示","是否会先确认方向、正反面及连接方式。"]]},{"type":"p","text":"5.3 75分钟执行流程","style":"Heading 2"},{"type":"table","rows":[["时间","执行内容","工作人员控制点"],["0–8分钟","开场广播、任务目标、安全说明","说明不可交换图纸；Builder不得讲话；Coordinator前往CCTV区。"],["8–13分钟","岗位就位、阅读本组图纸","确认每组四人各自知道职责；不得提前互看图纸。"],["13–35分钟","第一阶段：正常沟通和初步搭建","每次对讲机最多30秒；每组每轮最多联系两组。"],["35–38分钟","第二阶段：3分钟手势传讯","Communicator只能使用手势，不得说话、写字或展示文字。Builder仍不得发言。"],["38–58分钟","第三阶段：公布颜色标记错误并修正","广播示例：部分红色方块被错误标成白色；要求重新核对结构及颜色。"],["58–68分钟","模块连接与统一测试","检查五个模块连接方向、尺寸及颜色；记录修改原因。"],["68–75分钟","验收、评分、复盘和结尾广播","评分员先锁定分数，再按平均分公布M1→M2规则。"]]},{"type":"p","text":"5.4 对讲机与CCTV规则","style":"Heading 2"},{"type":"p","text":"每次对讲机传讯不超过30秒，发言前先说组别及接收对象。","style":"List Bullet"},{"type":"p","text":"每组每轮最多联系两组，避免通讯频道被单一小组占满。","style":"List Bullet"},{"type":"p","text":"Coordinator在同一CCTV观察区观察不同组，但只能向自己组别发出正式指示。","style":"List Bullet"},{"type":"p","text":"若CCTV画面无法清楚显示结构，应允许工作人员暂停该画面计时，不能因设备故障扣分。","style":"List Bullet"},{"type":"p","text":"手势阶段只限制Communicator的表达方式；其他成员不得用纸条、手机或文字绕过规则。","style":"List Bullet"},{"type":"p","text":"5.5 评分表（100分）","style":"Heading 2"},{"type":"table","rows":[["评分项目","分值","评分锚点"],["模块完成度","35","模块按时完成、可正常连接；未完成部分须记录卡点。"],["结构与颜色准确","30","尺寸、方向、编号、连接及颜色修正正确。"],["沟通与确认","20","表达具体、复述清楚、及时提问、传讯未超时。"],["团队协作","15","成员遵守岗位、主动支援、没有由单一成员包办。"]]},{"type":"p","text":"M1平均分≥70，公布「回声确认频道」；低于70，公布「单线传讯」。该规则只作用于M2。建议M1最高分组的情报员获得M5奖励HP+1，但须与其他章节奖励一并进行上限测试后才定案。","style":"Normal"},{"type":"p","text":"MISSION 02  /  THE MISSING FILE","style":"Normal"},{"type":"p","text":"档案101｜90分钟","style":"Heading 2"},{"type":"p","text":"剧情背景：讯号台重启后，服务器回传积压文件。特别节目母带失踪，档案散落在四名成员手中，内容混有真实、错误、重复和不完整记录。","style":"Normal"},{"type":"p","text":"主要培训：主动分享、提问核对、区分事实／推测／未知、比较来源、时间线推理。","style":"Normal"},{"type":"p","text":"6.1 道具与资料结构","style":"Heading 2"},{"type":"p","text":"四份私人文件：每名成员一份，所有文件各自有独特资讯；不得把原件交给别人看。","style":"List Bullet"},{"type":"p","text":"约50张档案卡：建议分为时间、人物、地点、事件、证据五类，每类约10张。","style":"List Bullet"},{"type":"p","text":"时间线底板：建议预留8–10个关键事件位置，避免要求营员把所有50张卡都机械地排成50个步骤。","style":"List Bullet"},{"type":"p","text":"补充记录：在第一轮提交初稿后，由系统统一发放，制造需要核对的时间冲突、重复登记及缺少签收问题。","style":"List Bullet"},{"type":"p","text":"标准答案：工委需建立唯一时间线、事实来源表和干扰卡解释，确保每条正确答案都能回溯到证据。","style":"List Bullet"},{"type":"p","text":"6.2 90分钟执行流程","style":"Heading 2"},{"type":"table","rows":[["时间","阶段","执行要求"],["0–5分钟","规则说明","解释资料保密、口头交换和档案保护规则；公布M1分支是否生效。"],["5–13分钟","独立阅读","四人各自阅读私人文件，只可记录关键词，不可展示原件。"],["13–33分钟","口头交换","轮流说明自己持有的资料；其他成员可以追问、复述并记录。"],["33–58分钟","档案卡重建","筛选50张卡中的关键资料，建立事件顺序和证据关系。"],["58–73分钟","补充资料与纠错","系统发放补充记录，团队必须找出冲突、重复及未知事项。"],["73–83分钟","最终时间线及说明","提交最终版本，并指出至少两项曾经修正的判断及依据。"],["83–90分钟","评分与结尾广播","评分员锁分，计算平均分并公布M2→M3规则。"]]},{"type":"p","text":"6.3 M1规则如何影响M2","style":"Heading 2"},{"type":"table","rows":[["M1分支","M2执行方式","现场判定"],["回声确认频道","每组可申请一次复述核对。","标记被核对的资料；来源成员必须明确确认或纠正。"],["单线传讯","每次只允许一名成员发言；接收者复述，发送者确认后才继续。","若多人抢话，主持人暂停该轮并重新开始该条资料传递。"]]},{"type":"p","text":"6.4 评分表（100分）","style":"Heading 2"},{"type":"table","rows":[["评分项目","分值","评分锚点"],["时间线正确度","35","关键事件顺序、时间和关系正确；错误项目有修正记录。"],["证据使用与核对","25","能指出资讯来源，辨认重复和冲突，不将推测当成事实。"],["资讯分享","20","四名成员都主动提供文件内容并回应问题。"],["推理说明","20","能解释为何采用某条记录、为何排除干扰卡。"]]},{"type":"p","text":"M2平均分≥70，公布「交叉索引」；低于70，公布「原档封存」。该规则只作用于M3。建议M2最高分组的制作人在M5获得奖励HP+1，需纳入奖励上限测试。","style":"Normal"},{"type":"p","text":"MISSION 03  /  THE UNEXPECTED REQUEST","style":"Normal"},{"type":"p","text":"随叫随到｜150分钟","style":"Heading 2"},{"type":"p","text":"剧情背景：档案中提到的房间出现设施异常。各组必须使用有限人力资源安排维修站，并处理临时清理任务。","style":"Normal"},{"type":"p","text":"主要培训：优先级判断、分工、资源配置、应变、现场安全、任务验收和汇报。","style":"Normal"},{"type":"p","text":"7.1 人力点数与人员限制","style":"Heading 2"},{"type":"p","text":"每组基础资源为8点；本章按每名成员折算2点资源，因此一对成员对应4点。任务卡标明消耗3点或4点；3点任务仍至少由两名成员执行，未占用的1点不能单独转借给其他组。","style":"List Bullet"},{"type":"p","text":"每一项固定站任务至少由两名成员执行；四人小组最多同时安排两项双人任务。","style":"List Bullet"},{"type":"p","text":"同一成员不得同时被分配到两个未完成任务。","style":"List Bullet"},{"type":"p","text":"任务完成并通过验收，或经台长批准正式撤回后，才释放对应资源点。","style":"List Bullet"},{"type":"p","text":"资源点是任务分配单位，不等同于人数。每张任务卡须写清所需人数、占用点数、器材、时限和验收标准；任务完成并通过验收，或经台长批准正式撤回后，才释放对应资源点。","style":"List Bullet"},{"type":"p","text":"7.2 固定任务站","style":"Heading 2"},{"type":"table","rows":[["任务站／优先级","任务内容","资源点","建议验收标准","安全重点"],["节目制作室／Must do","数独＋象棋残局","4","完成指定数独及一题残局，并说明关键推理。","题目难度事前试跑；不得临时换题。"],["器材室／Must do","火柴棒或安全替代材料承重结构","4","完成结构并通过由工作人员执行的轻微稳定性测试。","不使用明火；尖锐材料改用安全替代品；营员不自行摇晃重物。"],["档案整理室／Should do","限时拼图","3","在限时内完成指定图像并说明关键图案。","桌面稳固、拼图片无尖角。"],["讯号室／Should do","绳索雷射障碍","3","全员按规定路线通过，不触碰指定绳线。","绳线高度适中；不奔跑、不蒙眼；提供旁侧安全通道。"],["资讯柜台／Want to do","实拍照片找不同","3","对照同角度照片找出指定数量差异，并指出位置。","拍摄地点获准；不涉及私人空间或个人资料。"]]},{"type":"p","text":"7.3 突发清理任务","style":"Heading 2"},{"type":"p","text":"五组执行配置：本章共有五组、四类突发清理任务，因此营前必须将四类任务拆分成五个独立、可验收的4点工作包；本版默认将仓库整理划分为A、B两个区域。A—E每组各派一对成员领取一个工作包。紧急广播固定安排在M3第80分钟，避开「原档封存」前30分钟的7点资源限制；不得临时提前广播，除非总控重新核算资源及人员配置。","style":"Normal"},{"type":"table","rows":[["突发任务（全部4点 Must do）","任务前确认","不可接受的做法"],["整理Container／储物空间","明确允许整理的物品、分类方式和搬运重量。","擅自丢弃物品、搬动重物或打开不明容器。"],["清理蜘蛛网","由工作人员标示可触及范围及工具。","攀爬椅子、桌子或不稳固梯具。"],["搬动桌椅","确认路线、搬运人数及摆放位置。","单人搬动过重物件、堵塞逃生通道。"],["整理仓库（分区A）","先划定区域并确认物品归位图；只处理分区A。","触碰电器、化学品、玻璃碎片或未标示设备。"],["整理仓库（分区B）","先划定另一独立区域并确认物品归位图；只处理分区B。","触碰电器、化学品、玻璃碎片或未标示设备。"]]},{"type":"p","text":"7.4 优先级定义","style":"Heading 2"},{"type":"table","rows":[["优先级","本章固定任务配置","判断原则"],["Must do｜必须完成","节目制作室（4点）、器材室（4点）；所有突发清理任务（4点）。","不处理会影响基本运作、任务继续或安全；应优先安排。"],["Should do｜应该完成","档案整理室（3点）、讯号室（3点）。","对电台运作有帮助，但可在资源调度后安排先后。"],["Want to do｜想要完成","资讯柜台（3点）。","属于额外改善项目；不能因个人偏好而挤占Must do资源。"]]},{"type":"p","text":"7.5 150分钟执行流程","style":"Heading 2"},{"type":"table","rows":[["时间","阶段","执行要求"],["0–10分钟","任务广播与安全说明","公布5个固定站点、8点资源预算、各站点数与固定优先级；说明M2分支。"],["10分钟（固定）","各组规划","四人分成可调度组合，记录成员、任务、资源点和预定验收；每名成员不可同时登记在两个未完成任务。"],["20–80分钟","固定任务执行第一阶段","各站开放预约；3点任务与4点任务按任务卡时限进行，完成并验收后释放资源。"],["80–90分钟","紧急广播与全组暂停","所有固定任务立即停止；每组派出一对成员并释放4点资源，到紧急任务集合点报到。五组全部报到后，未派出的另一对成员才可恢复原固定任务。"],["90–120分钟","紧急任务执行","五组各领取一个预先划定的4点紧急工作包；四类任务中的仓库整理默认拆为A、B两个独立区域，共形成五个工作包。派出的成员须留在紧急任务直至本组工作包完成并验收，之后才释放4点资源。"],["120–130分钟","恢复调度与最终验收","紧急任务通过验收后，成员及4点资源释放；各组完成剩余固定任务、归还工具。"],["130–145分钟","M3.5法堂档案柜展示","台长带领各组查看放置于法堂的实体档案柜；每组确认主编号13并记录线索。"],["145–150分钟","结算与M3规则广播","评分员锁定A—E成绩，计算平均分并公布M3→M4分支。"]]},{"type":"p","text":"7.6 M2规则如何影响M3","style":"Heading 2"},{"type":"table","rows":[["M2分支","M3执行方式","需预先准备"],["交叉索引","每组在M3开始前获得一份补充索引，帮助确认两个站点的优先级。","工委事前在标准答案中指定两个站点及其标准优先级；所有组收到相同版本。"],["原档封存","M3开始后前30分钟，每组可用资源上限由8点降为7点。","30分钟后可使用剩余第8点；不重置已用资源，也不补回已分配任务。"]]},{"type":"p","text":"7.7 评分表（100分）","style":"Heading 2"},{"type":"p","text":"本章采用五项评分模块，所有得分均能回溯到任务完成记录、成员调度记录及验收表。固定任务必须完成；覆盖奖励鼓励组别兼顾Should与Want；紧急任务响应独立计分，避免以完成固定站为由规避突发责任。只完成两项固定Must任务的最高分为67分，无法单靠Must任务达到70分达标线。","style":"Normal"},{"type":"table","rows":[["评分项目","分值","计算及判定方式"],["A. 固定任务完成度","34","节目制作室Must 8分；器材室Must 8分；档案整理室Should 6分；讯号室Should 6分；资讯柜台Want 6分。完成并通过预先写明的验收标准才得分。"],["B. 优先级覆盖奖励","23","两项Must均完成+8；只完成一项+4。两项Should均完成+12；只完成一项+6。Want完成+3。此项专门防止只做Must便取得高分。"],["C. 紧急任务响应与完成","15","按要求派出一对成员并准时报到5分；完成分配的紧急工作包5分；安全交接并通过验收5分。"],["D. 资源调度与团队协作","18","资源点不超额5分；成员不重复分配5分；暂停／恢复时正确调度4分；任务分工、沟通和交接清楚4分。"],["E. 安全及最终验收","10","安全规范5分；工具归位、工作区域复原及最终验收5分。严重安全问题须立即停工，不以扣分替代安全处置。"],["合计","100","最高分100。评分员按任务卡与记录表核对，不凭整体印象临场加分。"]]},{"type":"table","rows":[["计分公式与防钻空子检查 / 固定任务完成度34分＋优先级覆盖奖励23分＋紧急任务响应与完成15分＋资源调度与团队协作18分＋安全及最终验收10分＝100分。若一组只完成两项固定Must任务，即使其紧急任务、调度协作及安全项目全部满分，最高为16＋8＋15＋18＋10＝67分，仍低于70分达标线。任务部分完成只有在任务卡事前列有阶段验收点时才可按阶段给分，不允许评分员临时折算。"]]},{"type":"p","text":"M3平均分≥70，公布「备用资源额度」；低于70，公布「调度审批制」。M5岗位初始HP固定按入营岗位决定；本版不再把旧版候选的章节奖励HP+1叠加到基础HP。","style":"Normal"},{"type":"p","text":"7.8 M3.5隐藏支线｜十三号档案柜","style":"Heading 2"},{"type":"p","text":"M3.5实体档案柜主柜放置于法堂，作为全体营员可观察的剧情道具；柜门主编号清楚标示为「13」。不再写成要求营员在仓库搬动或自行发现重柜。","style":"List Bullet"},{"type":"p","text":"M3总结时，台长宣布旧档案区有一只需登记的柜体，并带领五组到法堂观察。工作人员确保每组都能看见主编号13；营员不可撬锁、移动柜体或带走原件。","style":"List Bullet"},{"type":"p","text":"五组依序近距离观察，每组约1–2分钟；若场地允许，可让全体从同一方向观察后再由代表查看文件。","style":"List Bullet"},{"type":"p","text":"档案可包含旧节目交接清单、岗位争议摘要、母带资料及离职前辈联络资料。法堂柜门编号13必须在密室最终母带环节再次出现。","style":"List Bullet"},{"type":"p","text":"M3.5不另计分，不改变M3平均分；作用是把M3的设施调度自然接到M4访问，并为M6密室正确母带提供回忆线索。","style":"List Bullet"},{"type":"p","text":"MISSION 04  /  YOU = CORRECT","style":"Normal"},{"type":"p","text":"你说得对｜150分钟","style":"Heading 2"},{"type":"p","text":"剧情背景：十三号档案柜留下前辈通讯名单。五位前辈对停播前的工作情况各有记忆，部分内容可能遗漏或互相矛盾。营员必须访问、追问、核对，并筛选可用素材。","style":"Normal"},{"type":"p","text":"主要培训：开放提问、确认提问、追问、倾听、证词交叉核对、素材来源识别。","style":"Normal"},{"type":"p","text":"8.1 NPC设定","style":"Heading 2"},{"type":"table","rows":[["NPC","角色特征","证词设计方向","演员执行重点"],["热心前辈","健谈、愿意帮忙，但资讯不完整","知道节目日常与人员互动，不一定掌握停播核心原因。","不要一次讲出所有线索；只在问题触及时补充。"],["冷淡主管","严谨、简短，只回应问题","知道流程、签收记录和责任分工。","不主动解释；问题含糊时要求营员说清楚。"],["质疑者","不信任他人，容易反驳","知道内部争议和不同岗位的立场。","反驳必须有依据，不可无理由刁难。"],["紧张新人","记得事情但容易说错细节","知道关键时间和某次交接，但记忆有误差。","预设一项可被其他NPC／文件纠正的时间错误。"],["神秘嘉宾","谨慎、沉默，不主动透露","掌握一条关键线索，但只会在准确提问后提供。","不透露其角色不可能知道的资料。"]]},{"type":"p","text":"降低熟悉感可使用帽子、外套、眼镜等安全道具。口罩、变声器使用前须确认不会影响呼吸、听力、视线或行动；不强制遮脸。每位NPC须有演员姓名栏、证词卡、知道／不知道清单和标准回答。","style":"Normal"},{"type":"p","text":"8.2 岗位对应","style":"Heading 2"},{"type":"table","rows":[["岗位","访问角色","职责"],["主持人","主访员 Interviewer","主导提问、澄清、追问和最后复述。"],["场务员","协同主持 Co-host","维持对话、补充问题、观察受访者反应和时间。"],["情报员","记录员 Note-taker","记录人物、时间、地点、原话、矛盾及待确认项目。"],["制作人","制作统筹 Producer","管理录音、素材编号、时间、文件命名及交接。"]]},{"type":"p","text":"8.3 150分钟执行流程","style":"Heading 2"},{"type":"table","rows":[["时间","阶段","执行内容"],["0–10分钟","广播、规则与安全说明","说明访问目标、录音规范、NPC角色边界和M3规则分支。"],["10–25分钟","问题设计与分工","每组准备开放问题、确认问题和至少两条追问；确认录音及笔记负责人。"],["25–100分钟","五轮NPC访问","每轮15分钟，每组轮流访问不同NPC；五轮共75分钟。"],["100–120分钟","证词交叉核对","比较五位NPC说法，建立「一致／冲突／未知」矩阵。"],["120–140分钟","素材筛选","每组筛选3段有效片段、1段争议片段、1段待确认片段。"],["140–150分钟","交接、评分与M4规则广播","提交素材编号和来源，锁定评分，公布M4→M5阵营分支。"]]},{"type":"p","text":"8.4 NPC访问轮替表","style":"Heading 2"},{"type":"table","rows":[["轮次","A组","B组","C组","D组","E组"],["1","NPC 1","NPC 2","NPC 3","NPC 4","NPC 5"],["2","NPC 2","NPC 3","NPC 4","NPC 5","NPC 1"],["3","NPC 3","NPC 4","NPC 5","NPC 1","NPC 2"],["4","NPC 4","NPC 5","NPC 1","NPC 2","NPC 3"],["5","NPC 5","NPC 1","NPC 2","NPC 3","NPC 4"]]},{"type":"p","text":"每轮标准15分钟：9分钟访问、3分钟记录整理、3分钟换场。若M3未达标，调度审批制令每轮缩短为14分钟：8分钟访问、3分钟记录、3分钟换场；五轮共节省5分钟，全部加入证词交叉核对，不提前结束M4。","style":"Normal"},{"type":"p","text":"8.5 M3规则如何影响M4","style":"Heading 2"},{"type":"table","rows":[["M3分支","M4执行方式","边界"],["备用资源额度","每组可选择一位NPC，使用一次剧情「吐真剂」；效果持续1分钟。","只能问一条直接问题；NPC只对角色确实知道的事实如实作答；不得要求演员透露未知内容。道具不可饮用。"],["调度审批制","每轮访问比标准时间少1分钟。","五轮共缩短5分钟；将5分钟加入证词交叉核对，不提前结束M4。"]]},{"type":"p","text":"8.6 评分表（100分）","style":"Heading 2"},{"type":"table","rows":[["评分项目","分值","评分锚点"],["提问质量","25","问题清楚、开放、没有诱导；能按答案作追问。"],["关键资讯取得","25","取得关键人物、时间、事件和交接细节。"],["证词核对","20","能指出冲突并寻找第二来源，不将单一证词当作定论。"],["素材筛选","20","按内容、清晰度、相关性及来源筛选素材。"],["岗位协作","10","四种岗位分工清楚，交接完整。"]]},{"type":"p","text":"M4平均分≥70，M5使用「幕后+1、黑粉-1」配置；低于70，M5使用「内奸+1、黑粉-1」配置。M4分支只改变隐藏身份人数，不改变四种电台岗位及其基础HP／技能。","style":"Normal"},{"type":"p","text":"MISSION 05  /  THE LAST BROADCAST","style":"Normal"},{"type":"p","text":"来人护驾｜150分钟（正式游戏目标100分钟，最多110分钟；其余时间用于规则讲解、身份分发、演示、终局判定及复盘）","style":"Heading 2"},{"type":"p","text":"剧情背景：新节目进入筹备期后，员工对岗位分工、贡献和决定权产生不满。冲突在模拟电台内部演变成三个秘密阵营：希望节目继续的电台阵营、企图击败主播的黑粉阵营，以及等待双方都无法完成目标的间谍阵营。","style":"Normal"},{"type":"p","text":"主要培训：独立判断、理解规则、管理资源、承担选择后果、辨认合作关系与立场冲突；游戏中的攻击和淘汰仅为桌面机制，不对应现实关系。","style":"Normal"},{"type":"p","text":"9.1 身份配置与胜利条件","style":"Heading 2"},{"type":"table","rows":[["隐藏身份","基础","M4达标","M4未达标","阵营定位"],["主播（主公）","1","1","1","电台阵营；身份公开。"],["幕后","5","6","5","与主播同属电台阵营；身份保密。"],["黑粉","11","10","10","第二阵营；目标击败主播。"],["间谍","3","3","4","独立第三阵营；彼此知道身份，共享胜利目标。"],["总计","20","20","20","M4分支仅调整隐藏身份人数，不改变岗位。"]]},{"type":"p","text":"9.2 岗位HP与技能（岗位固定，不随隐藏阵营变化）","style":"Heading 2"},{"type":"table","rows":[["时间","环节","执行要求"],["0–15分钟","剧情与规则讲解","说明三阵营胜利条件、身份保密、行动时限、攻击距离、HP与安全边界。"],["15–25分钟","身份卡发放","秘密阅读；仅主播身份公开。主持人核对三阵营人数及四种岗位。"],["25–30分钟","行动示范","演示抽牌、手牌上限、卡牌／技能二选一、HP变动、冷却和淘汰。"],["30–130分钟","正式游戏（100分钟）","四个完整回合；每回合最多20分钟个人行动＋5分钟回合结算。胜利条件达成时立即结束。"],["130–140分钟","缓冲与最终判定","最多10分钟处理最后一轮未结算效果或争议；不得无限延长。若到时限仍无大阵营获胜，间谍胜出。"],["140–150分钟","身份揭晓与复盘","揭示身份，复盘判断、选择、沟通及行动后果；M5不计组别分。"]]},{"type":"p","text":"9.3 回合、行动、卡牌与攻击范围（建议试跑参数）","style":"Heading 2"},{"type":"table","rows":[["M5阵营判定与时间上限 / 电台阵营：主播存活且至少5名黑粉被淘汰；黑粉阵营：主播HP归零；间谍阵营：时限结束时另外两阵营均未达标。任何一方先达成胜利条件即即时结束；电台或黑粉胜利都会令间谍失败。正式游戏目标100分钟，额外缓冲最多10分钟，不增加完整新回合。"]]},{"type":"p","text":"电台阵营＝主播＋幕后。共同胜利条件：主播仍存活，并且累计淘汰至少5名黑粉。任一条件未满足时，不得宣布电台阵营获胜。","style":"List Bullet"},{"type":"p","text":"黑粉阵营的胜利条件：主播HP归零，即时获胜。若主播被淘汰，电台阵营不可能获胜。","style":"List Bullet"},{"type":"p","text":"间谍为独立第三阵营；三名或四名间谍彼此知道身份，拥有共同目标。游戏时限结束时，若电台阵营与黑粉阵营均未达成胜利条件，间谍阵营获胜。电台或黑粉任何一方先获胜，间谍立即失败。","style":"List Bullet"},{"type":"p","text":"除主播（主公）身份会公开外，幕后、黑粉、间谍身份均保密；玩家被淘汰后也不公开其隐藏身份。主持人持有完整身份核对表。","style":"List Bullet"},{"type":"p","text":"每名玩家每回合最多1分钟行动时间。每回合按圆桌座位顺序进行；玩家可打出一张卡牌、发动一个岗位主动技能，或放弃行动。不得在同一次行动中同时打出卡牌与主动技能。","style":"List Bullet"},{"type":"p","text":"建议以主播为座位顺序起点，顺时针行动。攻击距离暂定为左右各三名仍存活玩家（最多六个目标）；淘汰座位不计入有效目标距离。此参数须两种M4人数配置分别试跑。","style":"List Bullet"},{"type":"p","text":"每回合开始时，仍存活玩家抽1张卡，手牌上限3张；手牌已满者不抽。使用后的卡牌进入弃牌堆。卡牌种类与建议数量见本章执行附表。","style":"List Bullet"},{"type":"p","text":"岗位技能统一采用两回合冷却：在第N回合发动后，第N+1及N+2回合不能再次发动，最早在第N+3回合恢复。情报员两个技能共用同一冷却；选择其中一个发动后，另一个也进入冷却。","style":"Heading 2"},{"type":"p","text":"HP由入营时的电台岗位固定决定：主持人4、制作人4、情报员3、场务员5。治疗后不得超过该岗位基础HP上限；本版不叠加旧方案中未确认的章节奖励HP+1。","style":"Normal"},{"type":"table","rows":[["M5成绩原则 / M5不设A—E组别评分、不计算五组平均分、不产生New Rule分支，也不纳入四种团队特质画像。M5仅记录个人HP变化、阵营胜负及复盘观察；阵营胜负不等于真实人格或现实关系。"]]},{"type":"p","text":"MISSION 06  /  THE FINAL EDIT","style":"Normal"},{"type":"p","text":"电台发烧友｜345分钟（12:45–18:30）","style":"Heading 2"},{"type":"p","text":"剧情背景：内部冲突结束，电台重新开放制作权限。员工必须通过密室、动态游戏、影像剪辑、共同备餐与场地交接，找回正确母带并完成重新开台前的最后准备。","style":"Normal"},{"type":"p","text":"主要培训：跨岗位体验、观察推理、规则测试、影像叙事、食物卫生、空间整理、时间协调与共同成果整合。","style":"Normal"},{"type":"p","text":"10.1 M6总体结构","style":"Heading 2"},{"type":"table","rows":[["阶段","时间","时长","目标"],["第一阶段：密室／动态／剪辑轮替","12:45–15:45","180分钟","五组各完成一次45分钟密室＋15分钟复盘、一次动态游戏、一次剪辑。"],["第二阶段第一批：A、B下厨","15:45–16:35","50分钟","A、B备料并烹煮第一、第二道耐放菜色；C、D、E清洁大殿、法堂、法堂楼上厕所。"],["第二阶段第二批：C、D、E下厨","16:35–17:30","55分钟","C、D分别烹煮第三、第四道菜；E亲自参与其中一道热菜的备料、调味／加热或收汁，并主责甜品与茶水；A、B清洁礼堂及禅堂（包括厕所）。"],["最后摆盘／斋堂清洁","17:30–17:45","15分钟","C、D、E摆盘并摆放餐具；A、B清洁斋堂。"],["共同用餐","17:45–18:15","30分钟","全体一起用餐。"],["餐后清理与M6结束","18:15–18:30","15分钟","各自洗盘、收拾桌面，厨房与场地负责人复核；18:30结束M6。"]]},{"type":"p","text":"10.2 第一阶段：三项体验轮替（3轮×60分钟）","style":"Heading 2"},{"type":"p","text":"M6前180分钟采用三项体验轮替：两间完全相同的密室、动态游戏、剪辑。每组在一个60分钟时段内完成45分钟密室解谜＋15分钟复盘；动态游戏和剪辑各可同时接待两组。后120分钟为两批下厨／场地清洁，随后共同用餐及15分钟餐后清理。","style":"Normal"},{"type":"table","rows":[["轮次／时间","密室安排（两间并行）","动态游戏（最多两组）","剪辑（最多两组）"],["第1轮 12:45–13:45","密室1：A组；密室2：B组","C组、D组","E组"],["第2轮 13:45–14:45","密室1：C组；密室2：D组","E组","A组、B组"],["第3轮 14:45–15:45","密室1：E组；密室2：备用／复位","A组、B组","C组、D组"]]},{"type":"p","text":"密室逐组入场时段（工作人员执行表）","style":"Heading 3"},{"type":"table","rows":[["轮次","密室1执行","密室2执行","15分钟复盘／重置","交接要求"],["第1轮","A组 12:45–13:30","B组 12:45–13:30","13:30–13:45","A、B在各自房外复盘；工作人员重置两间房。"],["第2轮","C组 13:45–14:30","D组 13:45–14:30","14:30–14:45","C、D复盘；工作人员核对密码、录音和薄膜。"],["第3轮","E组 14:45–15:30","备用／故障替换","15:30–15:45","E组复盘；第二间房作为备用，不安排额外组别。"]]},{"type":"p","text":"每个密室轮替时段共60分钟：前45分钟为解谜，后15分钟在房间外复盘和讲解；工作人员同时完成房间重置。两间房间必须使用相同谜题、录音、密码、薄膜黑印及母带编号。","style":"Normal"},{"type":"p","text":"密室逃脱｜单组进入流程","style":"Heading 3"},{"type":"p","text":"每个密室仅允许一组四人进入；两间密室可同时各接待一组，共两组并行。","style":"List Bullet"},{"type":"p","text":"每组45分钟完成四道谜题，15分钟在房外复盘；复盘期间工作人员重置房间，为下一时段准备。","style":"List Bullet"},{"type":"p","text":"四道谜题依次为：频率方程式（1738）、五段遗留录音排序（51243）、透明薄膜键盘黑印观察（3817）、母带保存区密码及13号母带辨认（4127后选13）。","style":"List Bullet"},{"type":"p","text":"M3.5主柜编号13放置于法堂，M3总结时确保所有组别都能观察。密室正确母带编号为13；4127只用于打开母带保存区。","style":"List Bullet"},{"type":"p","text":"每组一次免费提示；第二次及第三次提示是否扣分、扣分幅度须试跑后统一。密码尝试规则在营前公布，不由主持员临场加设。","style":"List Bullet"},{"type":"p","text":"两间密室的出口均不得真实上锁；不得使用真实断电、电路、尖锐道具或阻碍逃生的机关。","style":"List Bullet"},{"type":"p","text":"动态游戏｜两个并行位置","style":"Heading 3"},{"type":"p","text":"同时接待两组，建议采用两套相同规则、不同局面或不同地图，避免排队。","style":"List Bullet"},{"type":"p","text":"每组必须完成一次完整试玩，并留下一项规则问题和一项修正建议。","style":"List Bullet"},{"type":"p","text":"若需要组间对战，可在第二轮结束前安排短局；不得让同一组长时间等待对手。","style":"List Bullet"},{"type":"p","text":"动态游戏内可加入简短静态推理／卡牌选择元素，保留策略深度，但不另设第六站。","style":"List Bullet"},{"type":"p","text":"剪辑｜两个并行工作站","style":"Heading 3"},{"type":"p","text":"至少准备两台电脑、耳机、剪辑软件、统一素材文件夹和项目模板。","style":"List Bullet"},{"type":"p","text":"每组使用M4已筛选素材：3段有效、1段争议、1段待确认；争议及待确认素材需标示，不可当成已核实事实。","style":"List Bullet"},{"type":"p","text":"每组交付一个短片段／素材包，建议30–60秒；统一画幅、片头、字幕样式和文件命名。","style":"List Bullet"},{"type":"p","text":"工委媒体负责人负责最终合并，不要求五组在60分钟内独立制作完整长片。","style":"List Bullet"},{"type":"p","text":"剪辑站需设素材版权／肖像使用边界；仅使用营会拍摄并获准使用的内容。","style":"List Bullet"},{"type":"p","text":"10.3 为什么密室不是每组60分钟","style":"Heading 2"},{"type":"table","rows":[["容量计算 / 单一密室每次只接待一组，五组若每组实际挑战60分钟，需要5×60＝300分钟。M6总时长也只有300分钟，动态游戏、剪辑、下厨、用餐和清洁将完全没有时间。"]]},{"type":"p","text":"由于有两间完全相同的密室，两个组别可在同一60分钟时段并行体验；每组实际在室内解谜45分钟，随后15分钟复盘，工作人员同步重置。三轮后五组均完成一次密室、一次动态游戏和一次剪辑。","style":"Normal"},{"type":"p","text":"10.3A 每组在第一阶段的实际体验","style":"Heading 3"},{"type":"table","rows":[["组别","密室体验","动态游戏","剪辑"],["A","第1轮（密室1）","第3轮","第2轮"],["B","第1轮（密室2）","第2轮","第3轮"],["C","第2轮（密室1）","第1轮","第3轮"],["D","第2轮（密室2）","第1轮","第3轮"],["E","第3轮（密室1）","第2轮","第1轮"]]},{"type":"p","text":"轮替表采用A/B首轮密室、C/D第二轮密室、E第三轮密室；动态游戏与剪辑各按每时段最多两组配置。第三轮第二间密室留作备用、故障替换或额外复位，不另安排第六组。","style":"Normal"},{"type":"p","text":"10.4 第二阶段：共同下厨与药石准备","style":"Heading 2"},{"type":"p","text":"M6后120分钟由两批组别交换厨房与场地工作。第一批A、B负责前两道较耐放的热菜；C、D、E清洁大殿、法堂、法堂楼上（包括厕所）。第二批C、D、E负责另外两道菜、甜品与茶水；A、B清洁礼堂与禅堂（包括厕所）。C、D、E三组均须实际参与热食线，其中E组负责一道热菜的备料、调味／加热或收汁，并兼顾甜品与茶水；最后由C、D、E摆盘，A、B清洁斋堂。","style":"Normal"},{"type":"table","rows":[["工作批次／组别","主要任务","具体分工","交接要求"],["第一批下厨：A组","第一道耐放菜色","食材检查、备料、烹煮及安全保温。","完成后关闭并交接炉具，转入第二批清洁区域。"],["第一批下厨：B组","第二道耐放菜色","食材检查、备料、烹煮及安全保温。","完成后关闭并交接炉具，转入第二批清洁区域。"],["第一批清洁：C、D、E组","大殿、法堂、法堂楼上（包括厕所）","按区域分工，清洁、垃圾分类、物品归位。","拍照／清单验收；不得攀高或搬动重物。"],["第二批下厨：C、D、E组","第三、第四道菜、热食线支援、甜品与茶水","C负责第三道菜、D负责第四道菜；E亲自负责其中一道热菜的备料、调味／加热／收汁及出餐工序，同时主责甜品与茶水；C、D可协助甜品／茶水。三组互相支援。","17:30前完成烹调，进入摆盘与出餐准备。"],["第二批清洁：A、B组","礼堂、禅堂（包括厕所）","按区域分工，清洁、垃圾分类、物品归位。","完成后转入斋堂，17:30–17:45清洁和布置。"]]},{"type":"p","text":"五组均须实际参与热食线或热食出餐，不把任何一组长期固定为纯支援组。A、B分别完成第一批一道热菜；C、D分别完成第二批一道热菜；E必须亲自参与其中一道热菜的备料、调味、加热／收汁或热食出餐，不得只负责甜品和茶水。甜品与茶水可由E主责、C／D协助。成人工作人员负责炉火、刀具、热油和卫生监督。","style":"Normal"},{"type":"p","text":"厨房设备不足时的替代安排","style":"Heading 3"},{"type":"p","text":"若可用炉具少于两套，先减少菜式的炉灶依赖或预先由工委完成主食，不允许为赶时间让营员同时操作拥挤热源。","style":"List Bullet"},{"type":"p","text":"第一批两道菜应选择适合保温、等待期间口感不易明显下降的炖煮／卤煮或耐放菜色；第二批两道菜、甜品与茶水应尽量接近用餐时间完成。","style":"List Bullet"},{"type":"p","text":"C、D、E的职责须预先拆分：C负责第三道菜，D负责第四道菜；E负责其中一道热菜的实际热食线工序（例如备料、调味、加热／收汁及热菜出餐），同时统筹甜品与茶水，必要时由C、D成员分担甜品／茶水的简单步骤。三组须在17:30前完成烹调并进入摆盘及出餐准备。","style":"List Bullet"},{"type":"p","text":"所有菜式须由厨房负责人事前审核烹调时长、设备容量、食材数量与保温方式；不要把复杂菜式留给现场临时发挥。","style":"List Bullet"},{"type":"p","text":"营前核对食物过敏、素食／不食用食材及交叉污染风险；刀具、炉火、热油、滚水和大型电器须有成人监督。","style":"List Bullet"},{"type":"p","text":"10.5 120分钟后半段的精确时间","style":"Heading 2"},{"type":"table","rows":[["时间","工作","安排"],["15:45–16:35","第一批：A、B下厨；C、D、E清洁","A、B分别烹煮第一、第二道耐放菜色；C、D、E负责大殿、法堂、法堂楼上（包括厕所）。"],["16:35–17:30","第二批：C、D、E下厨；A、B清洁","C、D分别烹煮第三、第四道菜；E实际参与其中一道热菜的备料、调味／加热／收汁或热菜出餐，并主责甜品与茶水；A、B清洁礼堂与禅堂（包括厕所）。"],["17:30–17:45","摆盘／斋堂清洁","C、D、E摆盘、摆放餐具；A、B清洁斋堂并完成餐区布置。"],["17:45–18:15","共同用餐","全体同时用餐；不得让组别继续烹调而其他人先吃。"],["18:15–18:30","餐后清理与验收","各组洗自己的餐盘、整理桌面；厨房组负责厨具／厨房收尾；工作人员检查炉火、电源、垃圾和器具。"]]},{"type":"p","text":"10.6 为什么不采用「三组煮、两组先打扫，再轮换」","style":"Heading 2"},{"type":"p","text":"厨房清洁只能在全体用餐后进行；用餐前的两批轮换是「下厨」与「清洁非厨房区域」，不是提前清洁厨房。","style":"List Bullet"},{"type":"p","text":"第一批烹煮的两道菜须可安全保温；第二批完成两道热菜、甜品及茶水后尽快统一出餐，减少食物等待。","style":"List Bullet"},{"type":"p","text":"斋堂清洁安排在第二批下厨结束、摆盘和餐具准备期间；不得与正在使用厨房的组别争用空间。","style":"List Bullet"},{"type":"p","text":"不同组别工作量略有差异，允许第一批45–50分钟、第二批55–60分钟、最后摆盘／斋堂清洁15–20分钟，三阶段合计固定120分钟；以实际菜单及场地验收确定分钟数。","style":"List Bullet"},{"type":"p","text":"10.7 厨房与清洁为何不采用传统轮站","style":"Heading 2"},{"type":"p","text":"前180分钟为体验轮替，目标是让每组都完成三项独立任务；后120分钟则是共同生产流程，需要依照食材准备、烹调、出餐、用餐、餐后清洁的顺序执行，不能硬拆为五个独立轮站。","style":"Normal"},{"type":"table","rows":[["时间段","厨房工作","场地工作"],["15:45–16:35","A、B烹煮两道耐放菜色。","C、D、E清洁大殿、法堂、法堂楼上（包括厕所）。"],["16:35–17:30","C、D烹煮两道热菜；E参与其中一道热菜的备料、调味／加热／收汁或出餐，并主责甜品与茶水。","A、B清洁礼堂及禅堂（包括厕所）。"],["17:30–17:45","C、D、E摆盘及摆放餐具。","A、B清洁斋堂并完成餐区布置。"],["17:45–18:15","全体用餐。","全体用餐。"],["18:15–18:30","清洁厨房及器具，确认火源／电源关闭。","各组洗盘、整理桌面、垃圾分类及最终验收。"]]},{"type":"p","text":"10.8 是否需要第六站静态游戏？","style":"Heading 2"},{"type":"table","rows":[["建议：不增加第六站静态游戏 / 现有五项工作已覆盖密室解谜、动态体验、影像整合、餐食制作及场地交接。静态推理元素直接融入THE LAST FREQUENCY四道谜题；如动态游戏需要策略判断，也可加入简短卡牌或逻辑元素。"]]},{"type":"p","text":"10.9 M6评分表（100分）","style":"Heading 2"},{"type":"p","text":"M6五项工作各20分，总分100分；每项设置四个5分小项。五组平均分≥70为达标，低于70为未达标；M6只决定最终广播，不产生下一章New Rule。","style":"Normal"},{"type":"table","rows":[["项目","小项（每项5分）","合计"],["密室逃脱","解谜过程与线索使用／团队沟通／答案证据记录／安全及离场复位","20"],["动态游戏","规则完整易懂／参与和公平性／试玩与问题修正／安全与交接","20"],["影片剪辑","素材来源核实／故事结构与文案／画面和声音／主题整合与按时交付","20"],["下厨与备餐","卫生与分工／食材或设备管理／烹调或支援任务完成／出餐协作与交接","20"],["场地整理与清洁","工作区检查与规划／分工及清洁工具使用／清洁质量／最终验收与物品归位","20"]]},{"type":"table","rows":[["组别","密室／20","动态／20","剪辑／20","下厨／20","清洁／20","总分／100"],["A","____","____","____","____","____","____"],["B","____","____","____","____","____","____"],["C","____","____","____","____","____","____"],["D","____","____","____","____","____","____"],["E","____","____","____","____","____","____"]]},{"type":"p","text":"M6五组平均分≥70，使用达标版结尾广播；低于70，使用带着希望但略有遗憾的结尾广播。M6不再产生New Rule。","style":"Normal"},{"type":"p","text":"十一、各章广播稿与结局","style":"Heading 1"},{"type":"p","text":"11.1 M1 嘈杂的声音","style":"Heading 2"},{"type":"p","text":"开头广播：滋——这里是锅铲电台旧讯号台。检测到主讯号中断，备用系统无法自动接管。新员工请立即前往讯号台，按照分配的岗位协助修复。请记住：每个人收到的维修资料可能并不完整，任何指令都必须确认后再执行。","style":"Normal"},{"type":"p","text":"结尾广播：讯号台已恢复。等等……系统正在自动播放一段旧录音。录音内容断断续续，只听见「档案……周三……十三号……」。请不要自行推断，所有接收到的旧讯息都先交由档案组整理与核对。","style":"Normal"},{"type":"p","text":"11.2 M2 档案101","style":"Heading 2"},{"type":"p","text":"开头广播：讯号恢复后，旧服务器开始回传积压多年的文件。档案室内有节目企划、值班表、访客记录及部分机密资料。请四人分工阅读、口头交换资讯，再把档案整理成可供系统核对的时间线。请勿擅自带走或交换原始文件。","style":"Normal"},{"type":"p","text":"结尾广播：第一轮档案已提交系统。系统发现部分记录存在时间冲突、重复登记及缺少签收的情况。请保留原始判断与修订理由。维修部门已收到档案中提及的房间编号，将安排员工前往大楼各处检查。","style":"Normal"},{"type":"p","text":"11.3 M3 随叫随到","style":"Heading 2"},{"type":"p","text":"开头广播：档案核对期间，系统同时收到多项设施异常报告。讯号室、器材室、档案整理室及公共空间均有待处理事项。请各组依据手上的人力资源安排两人任务站，并在突发清理工作出现时重新判断轻重。请勿为了赶进度忽略安全。","style":"Normal"},{"type":"p","text":"M3.5发现广播：各组请暂停最后的整理工作。旧档案柜已移至法堂供员工查验，柜门主编号为「13」。请各组按顺序前往观察并记录，不得移动柜体、撬锁或带走档案。","style":"Normal"},{"type":"p","text":"结尾广播：设施整理与紧急任务已经完成，法堂的十三号档案柜也已登记。柜内资料显示，几位离职前辈仍保留联络方式；部分文件提及当年节目制作曾出现沟通落差、工作分配争议及资料未交接的问题。电台决定联系前辈，了解当年发生的事。","style":"Normal"},{"type":"p","text":"11.4 M4 你说得对","style":"Heading 2"},{"type":"p","text":"开头广播：档案室整理出的通讯名单已经核实。请各组访问曾经在电台工作的前辈，了解停播前的工作情况。每位受访者掌握的资讯不同，部分记忆可能不完整。请认真提问、追问及记录，并在结束前从素材库筛选真正可用的片段。","style":"Normal"},{"type":"p","text":"结尾广播：访问素材已收录。系统提醒：素材库中混有旧采访、失焦画面、错误角度及内容不相关的录音。请不要因为某段素材听起来熟悉就直接采用。接下来，制作组将进入新节目筹备阶段，各岗位请重新确认自己的职责。","style":"Normal"},{"type":"p","text":"11.5 M5 来人护驾","style":"Heading 2"},{"type":"p","text":"开头广播：新节目进入筹备期，但内部出现不同意见。有人认为工作分配不公平，有人认为贡献没有被看见，也有人开始私下组成阵营。请各位依照隐藏身份、岗位技能与有限HP的规则作出选择。游戏中的阵营目标只属于本次模拟，不代表现实关系。","style":"Normal"},{"type":"p","text":"结尾广播：冲突暂告一段落。系统记录显示，电台阵营、黑粉阵营与间谍阵营各自追求不同目标；但无论哪一方在游戏中获胜，都无法单独完成整档节目。电台将重新开放制作权限，请所有员工放下游戏立场，回到共同目标：完成一档属于锅铲电台的新节目。","style":"Normal"},{"type":"p","text":"11.6 M6 电台发烧友","style":"Heading 2"},{"type":"p","text":"开头广播：最后制作阶段正式开始。各组将轮流体验两间旧控制室、动态游戏和剪辑工作，并共同完成备餐、用餐与场地清洁。密室保存着一档未播出的特别节目；请注意，柜门编号、母带编号与控制台密码各有不同用途。","style":"Normal"},{"type":"p","text":"结尾广播｜达标：系统检测：最终制作成果已达到预定标准。虽然过程并不完美，但各组已成功把不同岗位的成果整合成一档完整节目。感谢各位员工，让锅铲电台再次ON AIR。","style":"Normal"},{"type":"p","text":"结尾广播｜未达标：系统检测：最终节目尚未完全达到原定标准。部分环节仍有遗憾，也有一些声音来不及被好好整理。不过，电台已经重新听见大家的声音。今天未完成的部分，不代表努力没有意义；只要愿意继续沟通、修正与合作，下一次，我们仍有机会把节目做得更好。","style":"Normal"},{"type":"p","text":"影片播放前广播：各位新员工，最后一档节目已经完成。现在请收听锅铲电台重新开张后的第一档正式节目。","style":"Normal"},{"type":"p","text":"影片结束后广播：各位，这档节目从来都不是要寻找某一个做错事情的人。它记录的是一群原本互不熟悉的新员工，如何学会听见彼此、核对资讯、分清轻重、承担责任，并把各自的工作整合成共同成果。你们这两天所经历的每一项任务、每一次讨论、每一次选择，以及每一次愿意帮助别人的行动，就是这档节目真正的内容。这就是《注意事项》。锅铲电台，正式收播。","style":"Normal"},{"type":"p","text":"十二、成绩记录与团队特质画像","style":"Heading 1"},{"type":"p","text":"12.1 哪些章节记录成绩","style":"Heading 2"},{"type":"table","rows":[["章节","是否记录分数","是否进入平均分阈值","是否进入团队画像"],["M1","是","是，决定M2规则","是"],["M2","是","是，决定M3规则","是"],["M3","是","是，决定M4规则","是"],["M4","是","是，决定M5身份分支","是"],["M5","否","否","否"],["M6","是","是，只决定最终广播","是"]]},{"type":"p","text":"12.2 平均分计算与评分员程序","style":"Heading 2"},{"type":"p","text":"1. 每章按相同100分总分制记录A—E五组成绩。","style":"Normal"},{"type":"p","text":"2. 五组平均分＝（A组总分＋B组总分＋C组总分＋D组总分＋E组总分）÷5。","style":"Normal"},{"type":"p","text":"3. 平均分≥70（含70）为达标；平均分＜70为未达标。","style":"Normal"},{"type":"p","text":"4. 因器材损坏、场地不可用或工委失误导致的未完成，应记录原因并提供等值替代任务，不直接扣营员分数。","style":"Normal"},{"type":"p","text":"5. M5不录入评分总表；不得将阵营胜负、淘汰数或个人HP当成团队特质指标。","style":"Normal"},{"type":"p","text":"6. 每次广播前由评分员与章节负责人复核成绩，台长只读取已经锁定的分支结果。","style":"Normal"},{"type":"p","text":"12.3 四种团队特质画像","style":"Heading 2"},{"type":"p","text":"画像参考MBTI的类型化呈现方式，但并非人格诊断，也不是固定标签。每组保留四项指数，最高者为主型、第二高者为副型；并列可以并列呈现。","style":"Normal"},{"type":"table","rows":[["团队原型","核心关键词","表现分析","常见盲点与发展方向"],["共振者｜合作沟通型","分享、聆听、确认、协作","擅长交换资讯、复述确认、协调角色、照顾团队节奏；能减少信息断层。","可能过度讨论、追求共识而延误决策。练习在讨论结束时明确负责人、决定和下一步。"],["推进者｜行动执行型","行动、落实、速度、责任","能把计划转为行动，主动承担工作并推动任务完成。","可能先做后确认，忽略资料核实、交接或安全。练习行动前确认目标，完成后留下记录。"],["校准者｜观察判断型","观察、核实、逻辑、优先级","重视细节、证据与准确性，能发现矛盾、区分事实与推测并判断轻重。","可能检查过久、降低尝试速度。练习设定核对时限，先处理关键风险。"],["编织者｜创意整合型","构思、连接、设计、整合","能把零散线索、不同意见及素材组织成完整方案或成果。","可能不断增加新想法导致范围扩大。练习先确定交付标准，再选择投入的创意。"]]},{"type":"p","text":"12.4 四类型评分来源","style":"Heading 2"},{"type":"table","rows":[["类型","M1来源","M2来源","M3来源","M4来源","M6来源"],["共振者","沟通与确认、团队协作","资讯分享","团队协作与安全","提问质量、岗位协作","密室沟通、下厨分工、清洁交接"],["推进者","模块完成度","—","任务完成与验收","关键资讯取得","动态游戏执行、备餐与场地工作完成度"],["校准者","结构与颜色准确","时间线正确、证据核对","优先级判断","证词核对","密室证据、游戏测试、安全与清洁验收"],["编织者","—","推理说明","—","素材筛选","动态游戏设计、影片故事结构与整合"]]},{"type":"p","text":"12.5 标准化指数计算","style":"Heading 2"},{"type":"p","text":"每个类型包含不同数量和不同满分的小项，因此不能直接把原始分数相加。建议将该类型对应小项的实际得分总和，除以这些小项的总满分，再乘以100，得到标准化指数。","style":"Normal"},{"type":"table","rows":[["计算公式 / 团队特质指数＝该类型对应小项实际得分总和 ÷ 该类型对应小项总满分 × 100。未完成的章节标记为「未记录」，不可自动当成0分；M1、M2、M3、M4、M6全部完成后才生成最终画像。"]]},{"type":"p","text":"画像报告应同时显示四个指数、主型、副型、观察到的具体行为证据和一条发展建议。不要只向营员展示一个类型名称，以免把暂时的团队表现误解为固定性格。","style":"Normal"},{"type":"p","text":"十三、工作人员、物资与安全管理","style":"Heading 1"},{"type":"p","text":"13.1 最低工作人员分工","style":"Heading 2"},{"type":"table","rows":[["岗位","职责","关键检查"],["台长／总控","广播、剧情、暂停／恢复决定、跨站协调","每章规则分支、时间点、紧急停止和最终广播。"],["总评分员","收集A—E成绩、复核分数、计算平均","评分表版本一致；广播前锁分。"],["M1负责人","图纸、CCTV、对讲机、模块验收","五组模块图纸不同但难度相近。"],["M2档案负责人","私人文件、50张档案卡、标准答案","资料互相印证，干扰卡可被证据排除。"],["M3任务调度员","任务点数、人力分派、清理任务","工具安全、资源锁定／释放、突发任务范围。"],["M4 NPC协调员","NPC演员、轮替计时、录音及素材库","NPC回答符合证词卡，五轮按时换场。"],["M5游戏主持／裁判","身份分发、回合、HP、技能和胜负判定","身份保密、规则一致、禁止现实冲突。"],["M6站点负责人","密室、动态、剪辑、厨房、场地","站点容量、器材、交接、食品和场地安全。"],["医疗／后勤","急救、补水、饮食限制、器材备援","紧急联络、过敏记录、药物与刀具管理。"]]},{"type":"p","text":"13.2 厨房与食品安全","style":"Heading 2"},{"type":"p","text":"营前收集饮食禁忌、食物过敏、素食及宗教饮食需求；菜单先由负责人核对。","style":"List Bullet"},{"type":"p","text":"刀具、炉火、热油、滚水及大型电器由成人监督；未受指导者不得独立操作。","style":"List Bullet"},{"type":"p","text":"生熟食材分开处理，工作台与器具按用途区分；所有参与者先洗手。","style":"List Bullet"},{"type":"p","text":"将最终加热和上菜安排在接近共同用餐时间，避免成品长时间放置。","style":"List Bullet"},{"type":"p","text":"饭后才清洁厨房；确认炉火／电源关闭、垃圾清除、器材归位和食材妥善收存。","style":"List Bullet"},{"type":"p","text":"13.3 密室、游戏与场地安全","style":"Heading 2"},{"type":"p","text":"密室不得锁住真实出口；工作人员必须有即时开门方式。","style":"List Bullet"},{"type":"p","text":"动态游戏事前完成地面、障碍物、器材和参与者行动能力检查。","style":"List Bullet"},{"type":"p","text":"清理任务不涉及攀高、搬重物、化学品、破损电器或未知容器。","style":"List Bullet"},{"type":"p","text":"所有任务设定「停止口令」；任何营员或工作人员提出安全疑虑，立即暂停。","style":"List Bullet"},{"type":"p","text":"拍摄与剪辑素材只使用已取得许可的营会影像；不公开个人敏感资讯。","style":"List Bullet"},{"type":"p","text":"十四、待确认事项与营前制作清单","style":"Heading 1"},{"type":"p","text":"14.1 必须先确认，未完成不可正式开营","style":"Heading 2"},{"type":"table","rows":[["优先级","项目","必须交付的成果"],["P0","M5正式玩法","20人正式规则、身份目标、HP、技能、卡牌、回合和胜利条件；完成两种M4分支的模拟。"],["P0","M6密室时长与谜题","确认25分钟限时挑战能否完成；完成全组试玩和房间复位流程。"],["P0","M6厨房场地与菜单","确认灶台数量、成人监督人数、菜单、食材采购、过敏与饮食限制。"],["P0","工作人员及紧急机制","确认台长、各站负责人、NPC演员、医疗／后勤和紧急联络。"],["P1","M1完整模块图纸","五组图纸、方块数量、标准答案、CCTV画面及对讲机测试。"],["P1","M2案件材料","四份私人文件、约50张卡、唯一时间线、错误卡答案与证据来源。"],["P1","M3任务卡","五个固定站、标准优先级、各站点数、时限、验收和安全范围。"],["P1","M4证词与素材","五位NPC完整证词、可知／不可知清单、素材编号及筛选答案。"],["P1","M6剪辑资源","两台可用电脑、软件、素材包、模板、统一文件名与导出规格。"],["P1","M6动态游戏","两套并行桌面／场地、规则、胜负条件和试玩反馈单。"],["P2","广播与音效","六章开头结尾广播、旧讯号片段、New Rule分支录音和影片播放文件。"],["P2","分组及评分表","营员名单、A—E组表、各章评分表和总平均记录表。"]]},{"type":"p","text":"14.2 工委测试日流程","style":"Heading 2"},{"type":"p","text":"按新时间表完整走一次，复核换场、用餐、洗漱、广播、总时长、紧急停止机制、评分归档、物资回收及离营交接。","style":"List Bullet"},{"type":"p","text":"M1实测75分钟内能否完成搭建和颜色修正；M2让未看过档案的人试做，确认答案可由文件证据推出。","style":"List Bullet"},{"type":"p","text":"M3实测资源点分派与站点容量，并模拟M2达标和未达标两种开局。","style":"List Bullet"},{"type":"p","text":"M4实际演练五轮NPC访问，测试M3规则带来的15／14分钟差异。","style":"List Bullet"},{"type":"p","text":"M5用20人分别模拟两种阵营人数，特别检查三名内奸的关系与胜利条件。","style":"List Bullet"},{"type":"p","text":"M6让五组按轮替表走位，实测密室25分钟、动态／剪辑两组并行、备餐、共同用餐及饭后清洁。","style":"List Bullet"},{"type":"p","text":"版本管理：以后每次《锅铲电台》更新须同步维护Word与HTML，并复核剧情、时间、规则、分数、人数与站点容量、物资、安全及广播；未确认的建议不得覆盖正式规则。字体统一沿用Word主题和浏览器／操作系统默认字体，不再指定楷体、Garamond或其他自定义字体；Word及HTML均不锁定中英文字体。","style":"Normal"},{"type":"p","text":"附录A｜M5 来人护驾：详细执行规则","style":"Heading 1"},{"type":"p","text":"本附录将已确认的阵营、胜利条件和岗位HP整理为统一执行稿。卡牌数量、攻击距离及部分技能作用范围属于建议试跑参数；须以两种M4人数配置各进行一次20人测试，再锁定最终印刷版。","style":"Normal"},{"type":"p","text":"A1. 三阵营与身份保密","style":"Heading 2"},{"type":"table","rows":[["阵营","成员","胜利条件"],["电台阵营","主播＋幕后","主播仍存活，并且累计淘汰至少5名黑粉。"],["黑粉阵营","黑粉","主播HP归零，即刻获胜。"],["间谍阵营","间谍3或4人，彼此知道身份","游戏到达110分钟上限时，电台阵营和黑粉阵营均未达成胜利条件。"]]},{"type":"p","text":"电台阵营与黑粉阵营任一方先达成胜利条件，间谍立即失败。","style":"List Bullet"},{"type":"p","text":"只公开主播（主公）身份；幕后、黑粉、间谍身份全部保密。被淘汰时也不公开隐藏身份。","style":"List Bullet"},{"type":"p","text":"间谍彼此知道同阵营成员，但不公开其余阵营身份。主持人掌握完整身份表，负责私下核验技能与查验结果。","style":"List Bullet"},{"type":"p","text":"M4达标：主播1、幕后6、黑粉10、间谍3；M4未达标：主播1、幕后5、黑粉10、间谍4。两种配置均为20人。","style":"List Bullet"},{"type":"p","text":"A2. 四种入营岗位HP","style":"Heading 2"},{"type":"table","rows":[["电台岗位","基础HP／HP上限","岗位定位"],["主持人","4","光环支援，协助邻近玩家减轻伤害。"],["制作人","4","攻击强化，制造较高伤害。"],["情报员","3","情报查验或座位调换；两个技能共享冷却。"],["场务员","5","守护队友，将伤害转移至自身。每场最多成功保护两次。"]]},{"type":"p","text":"岗位与隐藏阵营完全分开。每组入营岗位配置以分组表为准；不论该玩家抽到哪个隐藏阵营，HP和技能都按原岗位固定。基础HP同时是治疗上限。本版不叠加之前讨论但未正式确认的章节奖励HP+1。","style":"Normal"},{"type":"p","text":"A3. 岗位技能建议稿","style":"Heading 2"},{"type":"table","rows":[["岗位","技能","建议效果","次数／限制"],["主持人","电台光环","在自己的行动回合发动；本回合自身及左右相邻各一名仍存活玩家受到的第一次伤害各减少1点，最低为0。","两回合冷却；不与卡牌同回合叠加行动。"],["制作人","强袭指令","对攻击范围内一名玩家造成2点伤害。作为独立技能，不需先打出攻击卡。","两回合冷却。"],["情报员","身份查验","选择攻击范围内一名玩家，由裁判私下告知其所属阵营（电台／黑粉／间谍），不公开给全场。","与位置调换共享两回合冷却；一次只能选一个技能。"],["情报员","位置调换","选择攻击范围内一名仍存活玩家，与其交换座位；不改变双方HP、岗位、阵营或回合顺序。","与身份查验共享两回合冷却；一次只能选一个技能。"],["场务员","代为承受","选择攻击范围内一名队友；该目标本回合第一次受到的伤害全部转移至场务员本人。","两回合冷却；每场最多成功保护两次。若没有实际伤害被转移，不计成功次数。"]]},{"type":"p","text":"冷却定义：若技能在第N回合发动，则第N+1及第N+2回合不能再次发动，最早第N+3回合恢复。被淘汰的玩家不能再发动岗位技能。技能是否能保护急救／其他非攻击效果，由主持人按卡牌定义处理；建议「代为承受」只转移伤害，不转移治疗。","style":"Normal"},{"type":"p","text":"A4. 座位、行动与攻击范围","style":"Heading 2"},{"type":"p","text":"20名玩家围成圆圈就座，以主播为座位顺序起点，顺时针依序行动。座位顺序在整场游戏中固定；位置调换技能除外。","style":"List Bullet"},{"type":"p","text":"攻击范围建议为左右各三名仍存活玩家，最多六个目标。淘汰座位不计入距离，向该方向继续数下一位仍存活玩家。","style":"List Bullet"},{"type":"p","text":"每位仍存活玩家每回合最多1分钟行动时间。可选择打出一张卡牌、发动一个岗位主动技能，或放弃行动；不能在同一次行动中同时打卡和发动技能。","style":"List Bullet"},{"type":"p","text":"裁判在每位玩家行动结束后即时登记HP、状态效果、技能冷却、卡牌弃置和淘汰。胜利条件每次伤害结算后检查。","style":"List Bullet"},{"type":"p","text":"A5. 卡牌与建议牌堆","style":"Heading 2"},{"type":"table","rows":[["卡牌","建议数量（80张）","效果","限制"],["普通攻击","32","对攻击范围内一名玩家造成1点伤害。","用后弃置。"],["强力攻击","12","对攻击范围内一名玩家造成2点伤害。","用后弃置；不能与主动技能同一行动发动。"],["防御","20","抵消下一次受到的1点伤害；若单次伤害为2，则结算后剩1点。","每张只生效一次；回合结束未触发则弃置。"],["急救","16","自己或攻击范围内一名仍存活玩家恢复1点HP，不得超过其岗位基础HP上限。","不能复活已淘汰玩家；用后弃置。"]]},{"type":"p","text":"抽牌建议：每回合开始时，仍存活玩家各抽1张，手牌上限3张；手牌已满者不抽。被淘汰玩家不再抽牌。80张牌对应20人、4个完整回合的理论抽牌上限；若试跑发现治疗与防御过强，应先调整牌堆比例，不建议先增加卡牌种类。","style":"Normal"},{"type":"p","text":"A6. 淘汰者的最后支援：Final Signal","style":"Heading 2"},{"type":"p","text":"玩家被淘汰后，可在之后任意一回合发动一次「最后的讯号」，选择一名仍存活玩家恢复1点HP。","style":"List Bullet"},{"type":"p","text":"每名淘汰者整场游戏最多发动一次；每回合最多允许一名淘汰者发动。","style":"List Bullet"},{"type":"p","text":"治疗后不得超过目标岗位的基础HP上限；不能复活淘汰者或其他已淘汰玩家。","style":"List Bullet"},{"type":"p","text":"发动时不公开淘汰者原本的隐藏阵营；裁判只宣布「收到一段最后的讯号」。","style":"List Bullet"},{"type":"p","text":"A7. 回合与时间配置","style":"Heading 2"},{"type":"table","rows":[["阶段","时间","执行方式"],["开场与规则讲解","15分钟","说明阵营目标、岗位HP／技能、卡牌、攻击范围、胜利判定与安全界线。"],["身份分发","10分钟","秘密阅读身份卡；公开主播身份；裁判核对人数。"],["行动示范","5分钟","示范抽牌、行动1分钟、伤害结算、治疗、冷却和淘汰。"],["正式游戏","100分钟","四个完整回合；每回合最多20分钟个人行动＋5分钟回合结算。"],["终局缓冲","最多10分钟","只用于完成正在结算的效果、处理规则争议或最后判定；不得另开完整第五回合。"],["结算与复盘","10分钟（固定）","揭示身份、公布阵营结果并复盘。若正式游戏或缓冲提前结束，节省的时间可提前用于复盘，但本章总时长仍以150分钟为上限。"]]},{"type":"p","text":"建议的控制原则：正式游戏目标100分钟、绝对上限110分钟。若提前达成胜利条件，立即结束，不需用满时间；若100分钟结束但有正在结算的行动，可使用最多10分钟缓冲。110分钟到点时仍未达成电台或黑粉胜利条件，则间谍阵营获胜。","style":"Normal"},{"type":"p","text":"A8. 必须试跑的平衡项目","style":"Heading 2"},{"type":"p","text":"分别模拟M4达标（1／6／10／3）及M4未达标（1／5／10／4）两种配置。","style":"List Bullet"},{"type":"p","text":"测试4 HP主持人、4 HP制作人、3 HP情报员、5 HP场务员的生存差距；特别观察场务员两次成功代为承受是否过强。","style":"List Bullet"},{"type":"p","text":"观察左右各三人的攻击范围是否令圆桌位置过于重要；如明显不平衡，再缩小范围为左右各两人。","style":"List Bullet"},{"type":"p","text":"测试每人每回合1分钟是否足够；裁判需要准备倒数计时和统一口令。","style":"List Bullet"},{"type":"p","text":"测试四种卡牌比例、手牌上限3、急救对主播阵营的影响。","style":"List Bullet"},{"type":"p","text":"确认淘汰者的最后支援能力不会令游戏时长被无止境延长；同一回合最多一人发动。","style":"List Bullet"},{"type":"p","text":"附录B｜M6密室：THE LAST FREQUENCY 最后的频率","style":"Heading 1"},{"type":"p","text":"本附录整合用户提供的《锅铲电台_THE_LAST_FREQUENCY_密室方案》及后续修订。密室为M6第一阶段三项轮替之一；两间密室完全相同，每个60分钟时段两组同时进入各自房间，45分钟解谜、15分钟复盘。","style":"Normal"},{"type":"p","text":"B1. 密室剧情定位","style":"Heading 2"},{"type":"p","text":"旧控制室封存多年。过去电台曾制作一档名为「第13频段」的特别节目，但节目未正式播出。节目音单、五任主持人的录音、控制台记录和母带被分散保存。营员需要依序恢复资料、重新启动控制台，并在母带保存区找到正确的未播出母带。","style":"Normal"},{"type":"p","text":"M3.5在法堂展示的实体档案柜主编号为13；该编号是最终选出正确母带的记忆线索。所有必要解题条件仍须在M6房间内有足够提示，不可因某组没留意M3.5就无法完成。","style":"Normal"},{"type":"p","text":"B2. 空间与道具配置","style":"Heading 2"},{"type":"table","rows":[["区域","功能","道具／检查点"],["A｜档案桌","第一关：频率校准","方程式题卡、可上锁抽屉／密码箱、四位数锁、节目音单。"],["B｜录音台","第二关：五段遗留录音","五段离线录音、耳机／播放器、五位数锁、隐藏录音。"],["C｜旧控制台","第三关：黑印按键观察","数字键盘模型、可更换透明薄膜、黑色墨印、模拟锁／密码箱。"],["D｜母带保存区","第四关：母带辨认","四位数密码锁、多盘编号母带、物件计数提示、13号母带。"],["最终档案区","完成后取档","旧录音机道具、制作档案、未播出录音稿／音档。"]]},{"type":"p","text":"B3. 第一关｜THE FREQUENCY：频率校准","style":"Heading 2"},{"type":"p","text":"玩家题卡明确提供以下关系式：","style":"Normal"},{"type":"p","text":"X + Y = 20\nX + Z = 25\nY + Z = 11\n请先求出X、Y、Z，再依X、Y、Z顺序连写成四位数密码。","style":"Normal"},{"type":"p","text":"标准答案：X=17、Y=3、Z=8；四位数密码为1738。解开档案桌抽屉后取得《第13频段·节目音单》。音单只列出曾使用的四个按键：1、7、3、8，不提供输入顺序。","style":"Normal"},{"type":"p","text":"M3.5可以提前呈现相同关系式作为熟悉感线索，但所有必要关系式仍应在M6题卡出现。","style":"Normal"},{"type":"p","text":"B4. 第二关｜THE FIVE VOICES：五段遗留录音","style":"Heading 2"},{"type":"p","text":"本关采用零散口述和谜语式语气，不使用家族／血缘设定，也不提供完整主持人年表。玩家需将五段只言片语拼凑成预设主持人顺序。录音编号是档案编号，不代表先后次序。","style":"Normal"},{"type":"table","rows":[["录音编号","录音者","录音内容（正式稿）"],["1","家豪","阿玲是个很有才华的后起之秀，可惜她最后还是选择离开了电台。"],["2","康康","作为在电台黄金年代末期入职的新人，有幸与节目创始人见过面。"],["3","俊豪","很抱歉我辜负了前辈的期望。"],["4","阿玲","感谢你们收听我最后的播客，相信下一任主持人一定能够撑起这个节目。"],["5","宇乾（第一任主持人）","没想到节目只经历了两代主持人，这个行业就开始放缓发展了。"]]},{"type":"p","text":"工作人员预设答案：5 → 1 → 2 → 4 → 3；输入五位数密码51243。该版本刻意保留只言片语和语气空白，避免录音直接说明交接关系。","style":"Normal"},{"type":"p","text":"逻辑审核备注：目前五段原话足以建立创始人、后起之秀、黄金年代末期、最后播客与前辈等线索，但家豪与康康的相对先后并未由文本严格唯一推出。因此本关定位为「氛围推理＋预设答案」，不能在企划中宣称其为纯逻辑唯一解。试跑时记录玩家推导；若多数组别无法合理得出预设顺序，可加一条轻量非口述环境线索（例如录音资料的年代标签），但不要增加直接说明接替关系的台词。","style":"Normal"},{"type":"p","text":"隐藏录音：如果你们已经听见这段录音，代表五段主持人的记录终于回到了正确的位置。最后的控制台仍然可以使用。音单上记录的四个数字，就是它曾经使用过的按键。不过，正确的输入顺序，并没有记录在任何文件里。有时候，机器会记住人们曾经做过的事情。仔细看看那些按键吧。","style":"Normal"},{"type":"p","text":"B5. 第三关｜THE WORN KEYS：透明薄膜黑印","style":"Heading 2"},{"type":"p","text":"玩家已从音单得知目标按键为1、7、3、8，但不知道输入顺序。旧控制台不使用真实磨损，而以可更换透明薄膜上的黑色墨印模拟长期使用痕迹。玩家按黑印由少到多排列四个目标键。","style":"Normal"},{"type":"table","rows":[["按键","透明薄膜上的黑印标准","排序"],["3","零星浅印，覆盖面积最小。","第1位"],["8","少量边缘黑印，覆盖面积较小。","第2位"],["1","中央出现明显黑印，覆盖面积中等。","第3位"],["7","大面积、密集黑印，覆盖面积最大。","第4位"]]},{"type":"p","text":"标准顺序：3 → 8 → 1 → 7；密码3817。两间密室使用同一张母版打印／制作透明薄膜；墨印必须在薄膜上，不得直接涂抹真实键盘。制作后在两种光线下测试，确保覆盖面积差异清楚。","style":"Normal"},{"type":"p","text":"B6. 第四关｜THE MASTER TAPES：母带辨认","style":"Heading 2"},{"type":"p","text":"前三关完成后，玩家抵达母带保存区外层密码锁。房间内有文件夹、麦克风、茶杯及铅笔，旧便条给出排列顺序：","style":"Normal"},{"type":"p","text":"「档案归位，声音收录，茶水准备，记录留下。」","style":"Normal"},{"type":"table","rows":[["顺序提示","物件","数量"],["档案归位","文件夹","4"],["声音收录","麦克风","1"],["茶水准备","茶杯","2"],["记录留下","铅笔","7"]]},{"type":"p","text":"玩家按提示顺序计数，得到4127，打开母带保存区。注意：4127只用于打开保存区，不是正确母带编号。保存区内摆放多个带编号的母带，玩家必须回忆M3.5法堂档案柜的主编号13，选出13号母带。","style":"Normal"},{"type":"p","text":"渐进提示：提示1「这个编号不是今天才出现的」；提示2「回想M3总结时法堂展示的柜子」；提示3「请观察那张旧便条的四项排列」；最终确认由玩家自己选择13号母带。若玩家直接记得13号，也仍须完成4127外层开启步骤。","style":"Normal"},{"type":"p","text":"B7. 最终母带与未播出录音","style":"Heading 2"},{"type":"p","text":"选中13号母带后，播放：","style":"Normal"},{"type":"p","text":"「如果你们能够来到这里，说明你们已经找回了这档节目的频率。过去，我们曾经以为，只要每个人做好自己的工作，节目就能顺利播出。但后来我们才发现，主持人需要有人提供资讯，制作人需要有人执行，情报员需要有人确认，场务员也需要有人配合。一个人无法完成整档节目。这档节目最后会交给谁，我们不知道。但希望下一批接手的人，能够把它继续做下去。」","style":"Normal"},{"type":"p","text":"录音只收束四种岗位彼此依赖的主题，不提前揭晓「两天培训营本身就是节目」的最终反转。最终反转保留至回顾影片及结营广播。","style":"Normal"},{"type":"p","text":"B8. 45分钟解谜／15分钟复盘时间分配","style":"Heading 2"},{"type":"table","rows":[["环节","时间","执行内容"],["开场简报","3分钟","说明故事背景、安全规则、提示申请方式及不可破坏道具。"],["第一关：频率校准","8分钟","解方程，输入1738，取得节目音单。"],["第二关：五段录音","12分钟","听取五段录音，排列5→1→2→4→3，输入51243。"],["第三关：黑印按键","8分钟","观察透明薄膜，按黑印由少到多排列3817。"],["第四关：母带辨认","14分钟","观察物件数量，输入4127打开保存区，回想法堂13号档案柜，选择13号母带。"],["复盘与讲解","15分钟","在密室外复盘线索核对、交接、推理分工及主题；工作人员同时重置房间。"]]},{"type":"p","text":"B9. 评分、提示与安全","style":"Heading 2"},{"type":"table","rows":[["评分项目","分值","评分说明"],["四道解谜完成","8","按正确顺序完成四关并选出13号母带。"],["观察与逻辑","4","使用题卡、录音和场景证据推理，而非盲目试密码。"],["团队沟通与分工","5","成员有参与、交换推理、倾听及确认答案。"],["时间管理","3","合理分配45分钟，并完成最终档案交接。"],["合计","20","计入M6密室站20分。"]]},{"type":"p","text":"每组一次免费提示；额外提示是否扣分须统一测试后写入主持员卡，不能现场临时加扣。","style":"List Bullet"},{"type":"p","text":"所有录音准备离线备份；播放器、耳机和备用喇叭在活动前测试。","style":"List Bullet"},{"type":"p","text":"门不得真实上锁，营员从内部可直接离开；房内必须有工作人员观察和紧急停止口令。","style":"List Bullet"},{"type":"p","text":"两间房的方程式卡、录音、键盘薄膜黑印、物件数量和母带编号必须完全一致。","style":"List Bullet"},{"type":"p","text":"最终母带区文件夹4个、麦克风1支、茶杯2个、铅笔7支；物件摆放位置拍照存档，避免被前一组移动。","style":"List Bullet"},{"type":"p","text":"B10. 工作人员重置清单","style":"Heading 2"},{"type":"p","text":"确认第一关题卡、抽屉／密码箱及1738锁具复位。","style":"List Bullet"},{"type":"p","text":"确认第二关五段录音可离线播放，录音编号与51243锁具一致。","style":"List Bullet"},{"type":"p","text":"确认第三关透明薄膜无破损、黑印等级清楚，标准顺序为3817。","style":"List Bullet"},{"type":"p","text":"确认第四关物件数量及顺序提示稳定，4127外层锁复位。","style":"List Bullet"},{"type":"p","text":"母带保存区放回所有干扰编号母带及13号正确母带；检查编号清晰。","style":"List Bullet"},{"type":"p","text":"确认最终录音播放设备正常，备用文件可即时接替。","style":"List Bullet"},{"type":"p","text":"记录每组进出时间、提示次数、密码尝试、正确母带选择及异常情况。","style":"List Bullet"},{"type":"p","text":"若设备或道具故障、营员不适或有人要求退出，立即停止计时并协助离场。","style":"List Bullet"},{"type":"p","text":"附录C｜版本冲突清理与营前待确认事项","style":"Heading 1"},{"type":"p","text":"本版已优先采用用户最近明确确认的内容。以下事项仍属建议试跑或需要现场资料支持，不视为已经锁定：","style":"Normal"},{"type":"table","rows":[["项目","当前处理","营前必须完成"],["M3人力点分配细节","8点预算；固定站3／4点；突发任务4点Must；紧急队伍固定由一对成员组成。","用实际四人小组跑一次任务调度，确认固定站时限与人手安排。"],["M3「原档封存」分支","前30分钟资源上限7点；第30分钟起恢复8点可用。正式突发广播固定在M3第80分钟，发生时封存限制已经结束。","营前按两种M2分支走查资源登记，确认前30分钟不超过7点；并实演第80分钟全组暂停、五组派队及任务恢复流程。若总控临时提前广播，必须先重新核算7点上限与紧急工作包资源。"],["M5技能与卡牌参数","本版提供可运行的试跑稿；技能效果、80张牌比例、左右三名攻击范围需实测。","两种阵营人数各完成一次20人模拟，修正过强或无效技能。"],["密室第二关录音","保留用户指定五段只言片语及答案5→1→2→4→3；不把它描述为严格唯一逻辑解。","至少找一组未参与策划的测试者试做，记录是否能合理还原顺序。"],["M6厨房","A、B先煮两道耐放菜；C、D、E先清洁；第二批交换工作，最后A、B清洁斋堂。","按实际厨房设备、菜单、厕所区域和清洁任务试走120分钟流程。"],["M6最终回顾","M6平均分≥70达标；低于70播放带希望但略有遗憾的结尾广播。","确认影像素材、播放设备、肖像使用许可及两种广播文件。"]]},{"type":"p","text":"时间总核对：第一天12:00报到、12:30开场、12:45 M1、14:00 M2、15:30 M3、18:00药石洗漱、19:15 M4、21:45心得、22:00剧情更新、22:15夜宵洗漱、22:45关灯。第二天07:00起床、07:30早课、08:15早餐、09:00 M5、11:30午斋、12:15大休息、12:45 M6、18:30 M6结束、18:30–19:15佛曲、19:15–19:30回顾总结回向、19:30离营。","style":"Normal"},{"type":"p","text":"字体规则：本版移除Garamond、KaiTi等固定字体指定，沿用Word主题和系统默认字体。后续HTML亦使用浏览器／操作系统默认字体，不另行指定中英文字体。","style":"Normal"}];
-const SECTIONS=[
-{id:'story',en:'STORY',zh:'剧情',title:'剧情设定与逻辑审查',ranges:[[30,51]]},
-{id:'rules',en:'RULES',zh:'员工守则',title:'员工守则与动态 New Rule',ranges:[[51,79]]},
-{id:'schedule',en:'SCHEDULE',zh:'时间表',title:'两天一夜最新时间表',ranges:[[79,86]]},
-{id:'m1',en:'MISSION 01',zh:'第1章',title:'M1｜嘈杂的声音',ranges:[[86,105]]},
-{id:'m2',en:'MISSION 02',zh:'第2章',title:'M2｜档案101',ranges:[[105,122]]},
-{id:'m3',en:'MISSION 03',zh:'第3章',title:'M3｜随叫随到',ranges:[[122,154]]},
-{id:'m4',en:'MISSION 04',zh:'第4章',title:'M4｜你说得对',ranges:[[154,173]]},
-{id:'m5',en:'MISSION 05',zh:'第5章',title:'M5｜来人护驾',ranges:[[173,193],[324,361]]},
-{id:'m6',en:'MISSION 06',zh:'第6章',title:'M6｜电台发烧友',ranges:[[193,256],[361,411]]},
-{id:'broadcasts',en:'BROADCAST',zh:'广播稿',title:'各章广播稿与结局',ranges:[[256,279]]},
-{id:'profiles',en:'TEAM PROFILE',zh:'团队画像',title:'成绩记录与团队特质画像',ranges:[[279,298]]},
-{id:'operations',en:'OPERATIONS',zh:'工委执行',title:'工作人员、物资与安全管理',ranges:[[298,313]]},
-{id:'todos',en:'TO-DO',zh:'待办事项',title:'待确认事项与营前制作清单',ranges:[[313,324],[411,416]]}
+'use strict';
+const API_BASE = 'https://spatula-radio-api.liowg33.workers.dev';
+const POLL_MS = 5000;
+const GROUP_IDS = ['A','B','C','D'];
+const ROLE_DEFS = [
+  {code:'HOST',label:'主持人',m1:'Communicator',m4:'Interviewer',skill:'干扰',hp:4},
+  {code:'PRODUCER',label:'制作人',m1:'Builder',m4:'Producer',skill:'追打',hp:4},
+  {code:'INFO',label:'情报员',m1:'Observer',m4:'Note-taker',skill:'再动',hp:3},
+  {code:'FLOOR',label:'场务员',m1:'Coordinator',m4:'Co-host',skill:'守护',hp:5}
 ];
-const NAV=[{id:'overview',en:'OVERVIEW',zh:'总览'},...SECTIONS.slice(0,10).map(s=>({id:s.id,en:s.en,zh:s.zh})),{id:'profiles',en:'TEAM PROFILE',zh:'团队画像'},{id:'operations',en:'OPERATIONS',zh:'工委执行'},{id:'scores',en:'SCORE',zh:'成绩'}, {id:'m3tools',en:'M3 DESK',zh:'资源台'}, {id:'todos',en:'TO-DO',zh:'待办'}, {id:'discussion',en:'DISCUSSION',zh:'讨论'}, {id:'cloud',en:'CLOUD SYNC',zh:'云端同步'}];
-const TODO_SEED=[
-['P0','M5正式玩法','完成20人正式规则、身份目标、HP、技能、卡牌、回合和胜利条件；两种M4分支模拟。'],
-['P0','M6密室试跑','确认45分钟解谜、15分钟复盘及双房重置流程；完成全组测试。'],
-['P0','M6厨房场地与菜单','确认灶台数量、成人监督、菜单、采购、过敏与饮食限制。'],
-['P0','工作人员及紧急机制','确认台长、站点负责人、NPC演员、医疗／后勤及紧急联络。'],
-['P1','M1完整模块图纸','制作五组图纸、方块数量、标准答案、CCTV画面及对讲机测试。'],
-['P1','M2案件材料','完成四份私人文件、约50张档案卡、唯一时间线、错误卡及证据来源。'],
-['P1','M3任务卡','完成五个固定站、优先级、人力点、时限、验收标准及安全范围。'],
-['P1','M4证词与素材','完成五位NPC完整证词、可知／不可知清单、素材编号及筛选答案。'],
-['P1','M6剪辑资源','准备两台电脑、软件、素材包、模板、文件命名与导出规格。'],
-['P1','M6动态游戏','准备两套并行场地／桌面、规则、胜负条件和试玩反馈单。'],
-['P2','广播与音效','完成六章开头结尾广播、旧讯号、New Rule分支录音及影片。'],
-['P2','分组及评分表','确认营员名单、A—E组、岗位与各章评分／平均记录表。'],
-['P0','密室第二关唯一解测试','保留五段只言片语，找未参与设计的测试者验证是否能合理还原顺序。'],
-['P1','透明薄膜黑印母版','制作两张一致薄膜，测试黑印面积与光线辨识度。'],
-['P1','法堂13号档案柜展示','确认主柜编号清晰，五组都能观察并记住。']
-];
-const TASK_NAMES=[
-{name:'节目制作室',cost:4,priority:'Must do',desc:'数独＋象棋残局'},
-{name:'器材室',cost:4,priority:'Must do',desc:'火柴棒／安全替代材料承重结构'},
-{name:'档案整理室',cost:3,priority:'Should do',desc:'拼图'},
-{name:'讯号室',cost:3,priority:'Should do',desc:'绳索雷射障碍'},
-{name:'资讯柜台',cost:3,priority:'Want to do',desc:'现场照片找不同'}
-];
-const PROFILES=[
-{name:'共振者',en:'RESONATOR',key:'合作沟通型',color:'teal',desc:'擅长交换资讯、复述确认、协调角色、照顾团队节奏，能减少信息断层。',blind:'可能过度讨论、追求共识而延误决策。练习在讨论结束时明确负责人、决定和下一步。'},
-{name:'推进者',en:'DRIVER',key:'行动执行型',color:'accent',desc:'能把计划转为行动，主动承担工作并推动任务完成。',blind:'可能先做后确认，忽略资料核实、交接或安全。练习行动前确认目标，完成后留下记录。'},
-{name:'校准者',en:'CALIBRATOR',key:'观察判断型',color:'gold',desc:'重视细节、证据与准确性，能发现矛盾、区分事实与推测并判断轻重。',blind:'可能检查过久、降低尝试速度。练习设定核对时限，先处理关键风险。'},
-{name:'编织者',en:'INTEGRATOR',key:'创意整合型',color:'good',desc:'能把零散线索、不同意见及素材组织成完整方案或成果。',blind:'可能不断增加新想法导致范围扩大。练习先确定交付标准，再选择投入的创意。'}
-];
-const STORAGE='kitchen-radio-workbench-v1';
-let state=loadState(); let currentPage='overview'; let googleTokenClient=null; let googleAccessToken=null; let googleTokenExpiresAt=0; let googleBusy=false;
-function defaultState(){return {tasks:TODO_SEED.map((t,i)=>({id:'TASK-'+String(i+1).padStart(3,'0'),priority:t[0],title:t[1],detail:t[2],status:'未开始',owner:'待分配',due:'',notes:''})),discussions:[],scores:{},profiles:{},m3:{},pendingEvents:[],cloud:{clientId:'',spreadsheetId:'',sheetName:'CollabLog',actor:''},lastSync:null};}
-function loadState(){try{const raw=localStorage.getItem(STORAGE);if(raw){const v=JSON.parse(raw);return {...defaultState(),...v,tasks:v.tasks?.length?v.tasks:defaultState().tasks}}}catch(e){}return defaultState()}
-function saveState(){localStorage.setItem(STORAGE,JSON.stringify(state));renderSmallStatus()}
-function uid(){return (crypto?.randomUUID?.()||('id-'+Date.now()+'-'+Math.random().toString(36).slice(2)))}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function fmtDate(){return new Date().toLocaleString('zh-CN',{hour12:false})}
-function recordEvent(type,entity,action,payload){const ev={eventId:uid(),entityType:type,entityId:entity,action,payload,actor:state.cloud?.actor||localStorage.getItem('radioActor')||'工委成员',createdAt:new Date().toISOString()};state.pendingEvents.push(ev);saveState()}
-function setActor(v){localStorage.setItem('radioActor',v)}
-function go(id){currentPage=id;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='todos')renderTodos();if(id==='discussion')renderDiscussions();if(id==='scores')renderScores();if(id==='m3tools')renderM3Tools();if(id==='cloud')renderCloud();}
-function buildNav(){const el=document.getElementById('nav');el.innerHTML=NAV.map(n=>`<button data-page="${n.id}" onclick="go('${n.id}')">${n.en}<span>${n.zh}</span></button>`).join('');el.querySelector('[data-page="overview"]').classList.add('active')}
-function blockHtml(b){if(b.type==='table'){if(!b.rows?.length)return '';const rows=b.rows;return `<div class="table-wrap"><table><thead><tr>${rows[0].map(c=>`<th>${escapeHtml(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${escapeHtml(c).replace(/\n/g,'<br>')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}const t=b.text||'';let cls='doc-p';if((b.style||'').startsWith('Heading 1'))cls='doc-h1';else if((b.style||'').startsWith('Heading 2'))cls='doc-h2';else if((b.style||'').startsWith('Heading 3'))cls='doc-h3';else if(/^MISSION\s+\d+/i.test(t))cls='mission-head';else if(t.startsWith('重要排程判断')||t.startsWith('计分公式与防钻空子检查')||t.startsWith('M5成绩原则'))cls='doc-callout';return `<div class="doc-block"><p class="${cls}">${escapeHtml(t)}</p></div>`}
-function renderRanges(ranges){return ranges.map(([a,b])=>DOC_BLOCKS.slice(a,b).map(blockHtml).join('')).join('')}
-function buildPages(){const host=document.getElementById('dynamicPages');let out='';for(const s of SECTIONS){out+=`<section id="page-${s.id}" class="page"><div class="hero"><div class="eyebrow">${s.en}</div><h1>${s.title}</h1><p>综合定案版内容 · 可打印 · 保留原企划书所有段落与表格</p></div><div class="content-tools"><input class="search" placeholder="搜索本页内容…" oninput="filterPage(this,'${s.id}')"><button class="btn small" onclick="window.print()">打印本页／另存PDF</button></div><div class="doc-content">${renderRanges(s.ranges)}</div></section>`}
-out+=buildScoresPage()+buildM3Page()+buildDiscussionPage()+buildCloudPage();host.innerHTML=out;}
-function filterPage(input,id){const q=input.value.trim().toLowerCase();const page=document.getElementById('page-'+id);page.querySelectorAll('.doc-block,.table-wrap').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none'})}
-function buildScoresPage(){return `<section id="page-scores" class="page"><div class="hero"><div class="eyebrow">SCORE & TEAM PROFILE</div><h1>成绩记录与团队画像</h1><p>输入各章A—E组总分；平均分自动判断New Rule及M6结尾。M5不计分、不进入团队画像。</p></div><div class="card accent-card"><div class="toolbar"><span class="pill good">达标阈值：平均分 ≥ 70</span><span class="pill">评分范围：0–100</span><span class="pill">组别：A—E</span></div><p class="subtle">每章填入该组100分制总分。若因器材或工委原因未完成，先使用等值替代任务，不要直接记0分。</p></div><div id="scoreInputs"></div><div class="section-title"><h2>团队特质指数</h2><p>输入各类型相关评分小项的实际得分与总满分</p></div><div class="notice">计算方式：实际得分总和 ÷ 对应小项总满分 × 100。各类型的来源项目不同，建议评分员先从原始评分表汇总，再在这里录入实际分及总满分。未完成章节不可自动当作0分。</div><div id="profileInputs"></div><div id="scoreSummary"></div><div class="toolbar"><button class="btn" onclick="exportData()">导出备份JSON</button><button class="btn" onclick="window.print()">打印成绩表</button></div></section>`}
-function buildM3Page(){return `<section id="page-m3tools" class="page"><div class="hero"><div class="eyebrow">M3 RESOURCE DESK</div><h1>M3 人力调度台</h1><p>模拟每组8点资源、固定任务分配及突发广播。此处为工委排练工具，不取代现场任务卡与负责人裁定。</p></div><div class="grid2"><div class="card"><h3>固定任务优先级</h3>${TASK_NAMES.map(t=>`<div class="metric"><span>${t.name} · ${t.cost}点 · ${t.desc}</span><span class="pill ${t.priority==='Must do'?'bad':t.priority==='Should do'?'warn':'teal'}">${t.priority}</span></div>`).join('')}</div><div class="card"><h3>突发调度规则</h3><ol><li>广播后，所有组别立即暂停固定任务。</li><li>每组派一对成员（4点）到紧急任务报到。</li><li>五组全部报到后，未被派出的成员恢复可继续的固定任务。</li><li>紧急小组必须留到任务完成并验收后，才释放资源。</li></ol><p class="subtle">四类突发任务拆为五个工作包；仓库整理分成A、B两个区域。紧急广播固定在M3第80分钟。</p></div></div><div class="section-title"><h2>分组资源模拟</h2><p>每人按2点计算；每项固定站至少两人</p></div><div id="m3GroupTools" class="member-grid"></div><div class="card"><div class="toolbar"><button class="btn primary" onclick="toggleEmergency()" id="emergencyBtn">模拟突发广播：启动</button><button class="btn" onclick="resetM3()">重置模拟</button></div><div id="emergencyStatus" class="notice">尚未启动突发任务。先在A—E组分配固定站任务。</div></div><div class="section-title"><h2>突发任务工作包</h2></div><div class="grid3"><div class="card"><h4>工作包A</h4><p>清理Container／储物空间</p></div><div class="card"><h4>工作包B</h4><p>清理蜘蛛网（限安全可达范围）</p></div><div class="card"><h4>工作包C</h4><p>搬运轻型桌椅（不得搬运重物）</p></div><div class="card"><h4>工作包D</h4><p>仓库整理区域一</p></div><div class="card"><h4>工作包E</h4><p>仓库整理区域二</p></div></div><div class="notice danger-note">安全边界：不得攀高、移动重柜、触碰危险电器、化学品或未知容器。紧急工作包需营前确认工具、范围及验收标准。</div></section>`}
-function buildDiscussionPage(){return `<section id="page-discussion" class="page"><div class="hero"><div class="eyebrow">DISCUSSION BOARD</div><h1>讨论与决定记录</h1><p>将尚未决定的问题、不同意见、测试结果与最终决定留在同一处。讨论结论可转成待办事项。</p></div><div class="card"><div class="form-grid"><div class="field"><label>讨论主题</label><input id="discussionTitle" placeholder="例如：M5卡牌数量是否需要调整"></div><div class="field"><label>记录者</label><input id="discussionAuthor" placeholder="姓名／工委岗位"></div></div><div class="field" style="margin-top:10px"><label>问题、建议或测试观察</label><textarea id="discussionBody" placeholder="说明现况、考虑点、建议方案与仍需确认的地方…"></textarea></div><div class="toolbar" style="margin-top:10px"><select id="discussionType" class="search"><option>待讨论</option><option>测试结果</option><option>已决定</option><option>风险／问题</option></select><button class="btn primary" onclick="addDiscussion()">发布记录</button></div></div><div class="section-title"><h2>讨论记录</h2><p id="discussionCount">0条</p></div><div id="discussionList"></div></section>`}
-function buildCloudPage(){return `<section id="page-cloud" class="page"><div class="hero"><div class="eyebrow">GOOGLE SHEETS COLLABORATION</div><h1>Google Sheets 云端协作</h1><p>网站由 GitHub Pages 托管；协作记录写入工委共用的 Google Sheets。每位工委使用自己的 Google 账号授权，同步待办、讨论、成绩及团队画像。</p></div><div class="notice"><strong>连接说明：</strong>本网站使用 Google Identity Services 获取短期访问令牌，并直接通过 Google Sheets API 读写指定工作簿。OAuth Client ID 与 Spreadsheet ID 可放在网页配置中；不要把 Client Secret、个人密码或访问令牌写入 GitHub。网站不会把访问令牌保存在 localStorage。</div><div class="card"><div class="section-title" style="margin-top:0"><h2>连接设置</h2><span class="pill">每位协作者设置一次</span></div><div class="form-grid"><div class="field"><label>Google OAuth Client ID</label><input id="cloudClient" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off"></div><div class="field"><label>Google Spreadsheet ID</label><input id="cloudSpreadsheet" placeholder="Google Sheets URL中 /d/ 与 /edit 之间的ID" autocomplete="off"></div><div class="field"><label>工作表名称</label><input id="cloudSheetName" placeholder="CollabLog" value="CollabLog"></div><div class="field"><label>操作者显示名称</label><input id="cloudActor" placeholder="例如：总控／M3负责人" autocomplete="off"></div></div><div class="toolbar" style="margin-top:12px"><button class="btn" onclick="saveCloudConfig()">保存连接设置</button><button class="btn primary" onclick="connectGoogleSheets()">Google账号授权</button><button class="btn" onclick="verifyGoogleSheet()">检查／初始化工作表</button><button class="btn" onclick="syncCloud()">立即同步</button><button class="btn danger" onclick="disconnectGoogleSheets()">清除登录状态</button></div><p id="cloudMessage" class="subtle">尚未连接。请先建立共享 Google Sheets、启用 Google Sheets API，并完成 OAuth Web Client 设置。</p></div><div class="grid2"><div class="card"><h3>同步内容</h3><ul><li>待办事项：负责人、优先级、状态、期限与备注</li><li>讨论记录：主题、内容、作者、状态与回应</li><li>成绩：M1、M2、M3、M4、M6各组分数</li><li>团队画像：共振者、推进者、校准者、编织者指数</li><li>更新事件：保留操作者及时间戳</li></ul></div><div class="card"><h3>同步方式</h3><ul><li>采用追加式事件记录，不整张覆盖工作簿；页面处于前景且已授权时，每60秒尝试同步一次，也可随时手动同步。</li><li>同步时读取云端事件，与本机待上传事件按时间合并。</li><li>以事项ID及时间戳确定当前显示版本。</li><li>每位工委都必须被分享同一份 Google Sheets 的编辑权限；不要公开设为任何人可编辑。</li><li>首次连接先点击「检查／初始化工作表」，再点击「立即同步」。</li></ul></div></div><div class="card"><h3>当前同步状态</h3><div class="metric"><span>登录状态</span><strong id="cloudAccount">未授权</strong></div><div class="metric"><span>本机待上传事件</span><strong id="pendingCount">0</strong></div><div class="metric"><span>上次同步</span><strong id="lastSync">尚未同步</strong></div><div class="metric"><span>云端工作表</span><strong id="workbookInfo">未设定</strong></div></div><div class="card"><h3>权限与使用限制</h3><p>当前前端授权方案请求 <code>spreadsheets</code> scope；这是 Google 标记的敏感权限，代表授权用户允许应用读写其 Google Sheets 文件。正式开放给公众使用时可能需要 OAuth 应用验证。测试阶段可将工委账号加入 OAuth Test users。</p><p class="subtle">访问令牌仅保留在当前页面内存，通常约一小时后过期；过期后点击「立即同步」并重新授权即可。不要把含有营员私人资料的 Sheet 设为公开链接。若未来需要细分到单一文件权限，可升级为 Google Picker + drive.file，当前版本优先采用较简单的直接连接流程。</p></div><div class="card"><h3>本机备份</h3><p>每台设备仍会先在浏览器保存临时状态。重要更新同步完成后，建议定期导出JSON备份；新设备首次使用时先同步云端，再开始编辑。</p><div class="toolbar"><button class="btn" onclick="exportData()">导出JSON备份</button><button class="btn" onclick="importData()">导入JSON备份</button></div></div></section>`}
-function buildKeyDecisions(){const el=document.getElementById('keyDecisions');const items=[['M3动态调度','五组各派一对4点成员，紧急任务完成前不得离队。'],['M5三阵营','电台阵营或黑粉阵营任一获胜，间谍立即失败。'],['M6双密室','每组45分钟解谜＋15分钟复盘；两间相同密室并行。'],['M6共同备餐','A、B先下厨；C、D、E先清洁，第二批交换。']];el.innerHTML=items.map(x=>`<div class="card"><h3>${x[0]}</h3><p class="subtle">${x[1]}</p></div>`).join('')}
-function renderScores(){const chapters=['M1','M2','M3','M4','M6'];const teams=['A','B','C','D','E'];let html='';for(const ch of chapters){let vals=teams.map(t=>Number(state.scores?.[ch]?.[t]??''));let avg=vals.every(v=>Number.isFinite(v)&&v>=0&&v<=100)&&teams.every(t=>state.scores?.[ch]?.[t]!==undefined&&state.scores[ch][t]!=='' )?vals.reduce((a,b)=>a+b,0)/5:null;let line=ch==='M6'?'决定最终广播':ch==='M4'?'决定M5阵营人数':`决定${({M1:'M2',M2:'M3',M3:'M4'})[ch]}规则`;html+=`<div class="card" style="margin:12px 0"><div class="section-title" style="margin-top:0"><h2>${ch} 成绩</h2><span class="pill">${line}</span></div><div class="score-grid">${teams.map(t=>`<div class="score-team"><h4>${t}组</h4><input aria-label="${ch}${t}组分数" class="table-input" type="number" min="0" max="100" step="0.5" value="${state.scores?.[ch]?.[t]??''}" placeholder="0–100" onchange="setScore('${ch}','${t}',this.value)"><span class="subtle"> /100</span></div>`).join('')}</div><div class="branch"><strong>五组平均分：</strong><span class="big-number mono">${avg===null?'—':avg.toFixed(1)}</span> <span class="pill ${avg===null?'':avg>=70?'good':'warn'}">${avg===null?'等待完整录入':avg>=70?'达标':'未达标'}</span><div class="subtle">${avg===null?'请填入A—E五组分数。':branchText(ch,avg>=70)}</div></div></div>`}document.getElementById('scoreInputs').innerHTML=html;renderProfileInputs();renderScoreSummary()}
-function branchText(ch,ok){const x={M1:ok?'M2启用「回声确认频道」：每组可申请一次复述核对。':'M2启用「单线传讯」：每次只能一名成员发言，接收者复述、发送者确认。',M2:ok?'M3开放「交叉索引」：查阅补充索引，帮助确认两个站点优先级。':'M3启用「原档封存」：前30分钟每组最多使用7点人力资源。',M3:ok?'M4开放「备用资源额度」：每组可对一位NPC使用一次1分钟剧情吐真剂。':'M4启用「调度审批制」：每轮访问减少1分钟，五分钟转入证词核对。',M4:ok?'M5身份：幕后+1、黑粉−1（主播1、幕后6、黑粉10、间谍3）。':'M5身份：间谍+1、黑粉−1（主播1、幕后5、黑粉10、间谍4）。',M6:ok?'播放M6达标结尾广播。':'播放带着希望、略有遗憾的M6未达标结尾广播。'};return x[ch]}
-function setScore(ch,t,v){if(!state.scores[ch])state.scores[ch]={};state.scores[ch][t]=v===''?'':Math.max(0,Math.min(100,Number(v)));recordEvent('score',ch+'-'+t,'upsert',{mission:ch,team:t,score:state.scores[ch][t]});renderScores()}
-function renderProfileInputs(){let teams=['A','B','C','D','E'];document.getElementById('profileInputs').innerHTML=teams.map(t=>`<div class="card" style="margin:10px 0"><div class="section-title" style="margin-top:0"><h3>${t}组｜团队特质分</h3><span class="pill">按原评分小项汇总</span></div><div class="grid4">${PROFILES.map(p=>{let v=state.profiles?.[t]?.[p.name]||{actual:'',max:''};return `<div class="field"><label>${p.name}｜${p.key}</label><div class="toolbar"><input class="table-input" type="number" min="0" placeholder="实际分" value="${v.actual}" onchange="setProfile('${t}','${p.name}','actual',this.value)"><span>/</span><input class="table-input" type="number" min="0" placeholder="满分" value="${v.max}" onchange="setProfile('${t}','${p.name}','max',this.value)"></div></div>`}).join('')}</div></div>`).join('')}
-function setProfile(t,p,k,v){if(!state.profiles[t])state.profiles[t]={};if(!state.profiles[t][p])state.profiles[t][p]={actual:'',max:''};state.profiles[t][p][k]=v===''?'':Number(v);recordEvent('profile',t+'-'+p,'upsert',{team:t,type:p,...state.profiles[t][p]});renderScoreSummary()}
-function renderScoreSummary(){const el=document.getElementById('scoreSummary');if(!el)return;el.innerHTML=`<div class="section-title"><h2>团队画像摘要</h2><p>主型／副型由标准化指数决定</p></div><div class="profile-grid">${['A','B','C','D','E'].map(t=>{let vals=PROFILES.map(p=>{let v=state.profiles?.[t]?.[p.name]||{};let x=Number(v.actual),m=Number(v.max);return {p,val:v.actual!==''&&v.max!==''&&m>0?x/m*100:null}});let sorted=[...vals].filter(x=>x.val!==null).sort((a,b)=>b.val-a.val);return `<div class="profile-box"><h4>${t}组</h4>${vals.map(x=>`<div class="profile-row"><span>${x.p.name}</span><strong>${x.val===null?'未记录':x.val.toFixed(1)+'%'}</strong></div>${x.val===null?'':`<div class="progress"><i style="width:${Math.max(0,Math.min(100,x.val))}%"></i></div>`}`).join('')}<p class="subtle">${sorted.length>=2?'主型：'+sorted[0].p.name+'／副型：'+sorted[1].p.name:'完成四项指数录入后生成主型与副型。'}</p></div>`}).join('')}</div>`}
-function renderScoreSummarySafe(){renderScoreSummary()}
-function renderTodos(){const host=document.getElementById('todoList');if(!host)return;document.getElementById('todoCount').textContent=state.tasks.filter(x=>x.status==='已完成').length+' / '+state.tasks.length+' 已完成';host.innerHTML=state.tasks.map(t=>`<div class="task-row ${t.status==='已完成'?'done':''}"><input type="checkbox" ${t.status==='已完成'?'checked':''} onchange="updateTask('${t.id}','status',this.checked?'已完成':'进行中')"><div><div class="task-title">${escapeHtml(t.title)}</div><div class="task-meta">${escapeHtml(t.priority)} · ${escapeHtml(t.detail)}</div></div><select onchange="updateTask('${t.id}','status',this.value)"><option ${t.status==='未开始'?'selected':''}>未开始</option><option ${t.status==='进行中'?'selected':''}>进行中</option><option ${t.status==='待确认'?'selected':''}>待确认</option><option ${t.status==='已完成'?'selected':''}>已完成</option></select><input class="table-input" type="text" placeholder="负责人" value="${escapeHtml(t.owner)}" onchange="updateTask('${t.id}','owner',this.value)"></div><div class="toolbar" style="padding:0 8px 6px"><input type="date" class="table-input" value="${t.due||''}" onchange="updateTask('${t.id}','due',this.value)"><input class="search" style="min-width:160px;max-width:360px" placeholder="备注／下一步" value="${escapeHtml(t.notes)}" onchange="updateTask('${t.id}','notes',this.value)"></div>`).join('')}
-function updateTask(id,key,val){let t=state.tasks.find(x=>x.id===id);if(!t)return;t[key]=val;recordEvent('task',id,'upsert',t);renderTodos()}
-function addCustomTask(){const title=document.getElementById('newTaskTitle').value.trim();if(!title)return;let t={id:'TASK-'+uid(),priority:document.getElementById('newTaskPriority').value,title,detail:document.getElementById('newTaskDetail').value.trim(),status:'未开始',owner:'待分配',due:'',notes:''};state.tasks.push(t);recordEvent('task',t.id,'upsert',t);document.getElementById('newTaskTitle').value='';document.getElementById('newTaskDetail').value='';renderTodos()}
-function addDiscussion(){const title=document.getElementById('discussionTitle').value.trim(),body=document.getElementById('discussionBody').value.trim();if(!title||!body){alert('请填写讨论主题和内容。');return}const post={id:uid(),title,body,author:document.getElementById('discussionAuthor').value.trim()||'未署名',type:document.getElementById('discussionType').value,createdAt:new Date().toISOString(),replies:[]};state.discussions.unshift(post);recordEvent('discussion',post.id,'upsert',post);document.getElementById('discussionTitle').value='';document.getElementById('discussionBody').value='';renderDiscussions()}
-function renderDiscussions(){const el=document.getElementById('discussionList');if(!el)return;document.getElementById('discussionCount').textContent=state.discussions.length+'条';el.innerHTML=state.discussions.length?state.discussions.map(p=>`<article class="discussion"><div class="discussion-head"><strong>${escapeHtml(p.title)}</strong><span class="pill ${p.type==='已决定'?'good':p.type==='风险／问题'?'bad':'warn'}">${escapeHtml(p.type)}</span></div><p>${escapeHtml(p.body)}</p><div class="task-meta">${escapeHtml(p.author)} · ${new Date(p.createdAt).toLocaleString('zh-CN')}</div>${(p.replies||[]).map(r=>`<div class="reply">${escapeHtml(r.author)}：${escapeHtml(r.body)}</div>`).join('')}<div class="toolbar"><input class="search" id="reply-${p.id}" placeholder="添加回应／结论"><button class="btn small" onclick="replyDiscussion('${p.id}')">回应</button><button class="btn small" onclick="discussionToTask('${p.id}')">转为待办</button></div></article>`).join(''):'<div class="card subtle">还没有讨论记录。可以先写下待确认的问题、测试观察或决定依据。</div>'}
-function replyDiscussion(id){const p=state.discussions.find(x=>x.id===id),el=document.getElementById('reply-'+id);if(!p||!el.value.trim())return;p.replies=p.replies||[];p.replies.push({author:localStorage.getItem('radioActor')||'工委成员',body:el.value.trim(),createdAt:new Date().toISOString()});recordEvent('discussion',id,'upsert',p);renderDiscussions()}
-function discussionToTask(id){const p=state.discussions.find(x=>x.id===id);if(!p)return;let t={id:'TASK-'+uid(),priority:'P1',title:'讨论跟进：'+p.title,detail:p.body,status:'未开始',owner:'待分配',due:'',notes:'由讨论区转入'};state.tasks.push(t);recordEvent('task',t.id,'upsert',t);go('todos');renderTodos()}
-let emergencyOn=false;let m3Allocation={};
-function renderM3Tools(){const el=document.getElementById('m3GroupTools');if(!el)return;el.innerHTML=['A','B','C','D','E'].map(g=>{let a=m3Allocation[g]||{tasks:[],pair:['','']};let used=a.tasks.reduce((s,x)=>s+x.cost,0);return `<div class="member-card"><h4>${g}组 <span class="pill">${emergencyOn?'紧急调度中':used+'/8点'}</span></h4><div class="subtle" style="font-size:11px">固定任务分配</div>${TASK_NAMES.map((t,i)=>`<label class="task-pick"><input type="checkbox" ${a.tasks.some(x=>x.name===t.name)?'checked':''} ${emergencyOn?'disabled':''} onchange="toggleM3Task('${g}',${i},this.checked)"><span>${t.name}<small> · ${t.cost}点</small></span></label>`).join('')}<div class="metric"><strong>资源占用</strong><strong>${used}/8</strong></div>${emergencyOn?`<div class="field"><label>派往紧急任务的成员（固定一对）</label><select onchange="setEmergencyPair('${g}',0,this.value)"><option value="">选择成员1</option>${[1,2,3,4].map(n=>`<option value="${n}" ${a.pair[0]==n?'selected':''}>${g}${n}</option>`).join('')}</select><select onchange="setEmergencyPair('${g}',1,this.value)"><option value="">选择成员2</option>${[1,2,3,4].map(n=>`<option value="${n}" ${a.pair[1]==n?'selected':''}>${g}${n}</option>`).join('')}</select><div class="subtle">派出后锁定4点，留在紧急任务直至完成。</div></div>`:''}</div>`}).join('');const st=document.getElementById('emergencyStatus');if(st)st.innerHTML=emergencyOn?`<strong>紧急广播已启动。</strong> 选出A—E每组各一对成员。五组全部完成报到后，其余成员才恢复原任务。<div class="toolbar"><button class="btn primary" onclick="confirmEmergencyReport()">确认五组全部报到</button><button class="btn" onclick="completeEmergency()">紧急任务完成并验收</button></div>`:'突发任务尚未启动。广播后所有固定任务暂停，必须每组派出一对成员报到。';}
-function toggleM3Task(g,i,on){let a=m3Allocation[g]||{tasks:[],pair:['','']};let t=TASK_NAMES[i];if(on){if(a.tasks.some(x=>x.name===t.name))return;let sum=a.tasks.reduce((s,x)=>s+x.cost,0)+t.cost;if(sum>8){alert('超过8点人力资源上限。');return}a.tasks.push(t)}else a.tasks=a.tasks.filter(x=>x.name!==t.name);m3Allocation[g]=a;renderM3Tools()}
-function toggleEmergency(){emergencyOn=!emergencyOn;renderM3Tools();document.getElementById('emergencyBtn').textContent=emergencyOn?'结束紧急模式':'模拟突发广播：启动'}
-function setEmergencyPair(g,i,v){let a=m3Allocation[g]||{tasks:[],pair:['','']};if(v&&a.pair[1-i]===v){alert('同一成员不能重复选择。');return}a.pair[i]=v;m3Allocation[g]=a}
-function confirmEmergencyReport(){let missing=['A','B','C','D','E'].filter(g=>{let p=m3Allocation[g]?.pair||[];return !p[0]||!p[1]});if(missing.length){alert('以下组别尚未完成一对成员选择：'+missing.join('、'));return}document.getElementById('emergencyStatus').innerHTML='<strong>五组全部报到。</strong>未被派出的成员可恢复原固定任务；紧急小组仍留在现场直到任务完成。';}
-function completeEmergency(){if(!emergencyOn)return;let missing=['A','B','C','D','E'].filter(g=>{let p=m3Allocation[g]?.pair||[];return !p[0]||!p[1]});if(missing.length){alert('请先完成五组报到。');return}emergencyOn=false;Object.keys(m3Allocation).forEach(g=>{m3Allocation[g].pair=['','']});renderM3Tools();document.getElementById('emergencyStatus').textContent='紧急任务已完成并通过验收，4点资源释放。固定任务可按现场记录恢复。';document.getElementById('emergencyBtn').textContent='模拟突发广播：启动'}
-function resetM3(){m3Allocation={};emergencyOn=false;renderM3Tools();document.getElementById('emergencyBtn').textContent='模拟突发广播：启动'}
-function renderCloud(){const c=state.cloud||{};const fields={cloudClient:c.clientId||'',cloudSpreadsheet:c.spreadsheetId||'',cloudSheetName:c.sheetName||'CollabLog',cloudActor:c.actor||''};Object.entries(fields).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});const pending=document.getElementById('pendingCount');if(pending)pending.textContent=state.pendingEvents.length;const last=document.getElementById('lastSync');if(last)last.textContent=state.lastSync||'尚未同步';const info=document.getElementById('workbookInfo');if(info)info.textContent=c.spreadsheetId?(c.sheetName||'CollabLog')+' · 已配置':'未设定';const account=document.getElementById('cloudAccount');if(account)account.textContent=googleAccessToken&&googleTokenExpiresAt>Date.now()?'Google账号已授权':'未授权'}
-function saveCloudConfig(){state.cloud={clientId:document.getElementById('cloudClient').value.trim(),spreadsheetId:document.getElementById('cloudSpreadsheet').value.trim(),sheetName:document.getElementById('cloudSheetName').value.trim()||'CollabLog',actor:document.getElementById('cloudActor').value.trim()||'工委成员'};localStorage.setItem('radioActor',state.cloud.actor);saveState();setCloudMessage('Google Sheets连接设置已保存到此浏览器。下一步请进行Google账号授权。')}
-function setCloudMessage(m){const el=document.getElementById('cloudMessage');if(el)el.textContent=m}
-function loadGoogleIdentity(){return new Promise((resolve,reject)=>{if(window.google?.accounts?.oauth2){resolve();return}let script=document.querySelector('script[data-google-identity]');if(!script){script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.defer=true;script.dataset.googleIdentity='1';script.onload=()=>resolve();script.onerror=()=>reject(new Error('Google Identity Services载入失败，请检查网络或CDN。'));document.head.appendChild(script)}else{let tries=0;const timer=setInterval(()=>{if(window.google?.accounts?.oauth2){clearInterval(timer);resolve()}else if(++tries>40){clearInterval(timer);reject(new Error('Google登录组件未能载入。'))}},150)}})}
-function requestGoogleAccessToken(promptMode='consent'){return new Promise((resolve,reject)=>{const c=state.cloud;if(!c.clientId)return reject(new Error('请先填写Google OAuth Client ID。'));try{googleTokenClient=window.google.accounts.oauth2.initTokenClient({client_id:c.clientId,scope:'https://www.googleapis.com/auth/spreadsheets',include_granted_scopes:true,callback:(resp)=>{if(resp.error){reject(new Error(resp.error_description||resp.error));return}googleAccessToken=resp.access_token;googleTokenExpiresAt=Date.now()+(Number(resp.expires_in||3600)*1000);resolve(googleAccessToken)},error_callback:(err)=>reject(new Error(err.message||err.type||'Google授权失败'))});googleTokenClient.requestAccessToken({prompt:promptMode})}catch(e){reject(e)}})}
-async function connectGoogleSheets(){saveCloudConfig();const c=state.cloud;if(!c.clientId||!c.spreadsheetId){setCloudMessage('请填写OAuth Client ID与Spreadsheet ID。');return}try{await loadGoogleIdentity();await requestGoogleAccessToken('consent');setCloudMessage('Google账号授权成功。现在可以读取并同步共享工作表。');renderCloud();renderSmallStatus()}catch(e){setCloudMessage('授权失败：'+(e.message||e)+'。请检查OAuth来源网址、测试用户及Sheets API设置。')}}
-async function getGoogleToken(){if(googleAccessToken&&googleTokenExpiresAt>Date.now()+60000)return googleAccessToken;throw new Error('Google授权已过期或尚未授权。请先点击「Google账号授权」，再同步。')}
-async function sheetsFetch(url,token,opts={}){const r=await fetch(url,{...opts,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',...(opts.headers||{})}});if(!r.ok){let msg='';try{msg=await r.text()}catch(e){}throw new Error('Google Sheets API '+r.status+': '+msg.slice(0,450))}return r.status===204?null:r.json()}
-async function verifyGoogleSheet(){if(googleBusy)return;saveCloudConfig();const c=state.cloud;if(!c.spreadsheetId||!c.sheetName){setCloudMessage('请填写Spreadsheet ID及工作表名称。');return}try{const token=await getGoogleToken();const base='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(c.spreadsheetId)+'/values/';const headRange=encodeURIComponent("'"+c.sheetName.replace(/'/g,"''")+"'!A1:G1");const head=await sheetsFetch(base+headRange,token);const expected=['eventId','entityType','entityId','action','payloadJson','actor','createdAt'];const actual=head.values?.[0]||[];if(actual.length===0){await sheetsFetch(base+headRange+'?valueInputOption=RAW',token,{method:'PUT',body:JSON.stringify({majorDimension:'ROWS',values:[expected]})});setCloudMessage('工作表表头已初始化。现在可以点击「立即同步」。')}else if(expected.every((v,i)=>actual[i]===v)){setCloudMessage('连接成功，CollabLog表头正确，可以开始同步。')}else{throw new Error('表头不符合模板。请确认A1:G1依次为：'+expected.join(' / '))}renderCloud()}catch(e){setCloudMessage('检查失败：'+(e.message||e)+'。请确认Spreadsheet ID、工作表名称、Sheets API及当前账号编辑权限。')}}
-async function syncCloud(){if(googleBusy)return;saveCloudConfig();const c=state.cloud;if(!c.spreadsheetId||!c.sheetName){setCloudMessage('请填写Spreadsheet ID及工作表名称。');return}googleBusy=true;setCloudMessage('正在读取Google Sheets云端事件…');try{const token=await getGoogleToken();const base='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(c.spreadsheetId)+'/values/';const headRange=encodeURIComponent("'"+c.sheetName.replace(/'/g,"''")+"'!A1:G1");const head=await sheetsFetch(base+headRange,token);const expected=['eventId','entityType','entityId','action','payloadJson','actor','createdAt'];const actual=head.values?.[0]||[];if(!expected.every((v,i)=>actual[i]===v))throw new Error('CollabLog表头不存在或不正确。请先点击「检查／初始化工作表」。');const range=encodeURIComponent("'"+c.sheetName.replace(/'/g,"''")+"'!A2:G");const data=await sheetsFetch(base+range,token);const rows=data.values||[];const events=[];for(const v of rows){if(v.length>=7){try{events.push({eventId:String(v[0]),entityType:String(v[1]),entityId:String(v[2]),action:String(v[3]),payload:JSON.parse(v[4]||'{}'),actor:String(v[5]||''),createdAt:String(v[6]||'')})}catch(e){}}}const seen=new Set(events.map(e=>e.eventId));const pending=state.pendingEvents.filter(e=>!seen.has(e.eventId));const allEvents=[...events,...pending].sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));const applied=new Set();for(const ev of allEvents){if(!ev.eventId||applied.has(ev.eventId))continue;applied.add(ev.eventId);applyRemoteEvent(ev)}if(pending.length){const appendUrl=base+encodeURIComponent("'"+c.sheetName.replace(/'/g,"''")+"'!A:G")+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS';const values=pending.map(e=>[e.eventId,e.entityType,e.entityId,e.action,JSON.stringify(e.payload),e.actor,e.createdAt]);await sheetsFetch(appendUrl,token,{method:'POST',body:JSON.stringify({majorDimension:'ROWS',values})});const pushed=new Set(pending.map(e=>e.eventId));state.pendingEvents=state.pendingEvents.filter(e=>!pushed.has(e.eventId))}state.lastSync=fmtDate();saveState();renderAllInteractive();setCloudMessage(`同步完成：读取${events.length}条云端记录，上传${pending.length}条本机记录。`);renderCloud();renderSmallStatus()}catch(e){setCloudMessage('同步失败：'+(e.message||e)+'。请确认工作表名为'+c.sheetName+'、第一行为7个指定字段，并且当前Google账号拥有该文件的编辑权限。')}finally{googleBusy=false}}
-function applyRemoteEvent(ev){if(ev.entityType==='task'){const i=state.tasks.findIndex(x=>x.id===ev.entityId);if(i<0)state.tasks.push({...ev.payload,_updatedAt:ev.createdAt});else if(new Date(ev.createdAt)>=new Date(state.tasks[i]._updatedAt||0))state.tasks[i]={...ev.payload,_updatedAt:ev.createdAt}}
-else if(ev.entityType==='discussion'){const i=state.discussions.findIndex(x=>x.id===ev.entityId);if(i<0)state.discussions.push({...ev.payload,_updatedAt:ev.createdAt});else if(new Date(ev.createdAt)>=new Date(state.discussions[i]._updatedAt||0))state.discussions[i]={...ev.payload,_updatedAt:ev.createdAt}}
-else if(ev.entityType==='score'){let p=ev.payload;if(!state.scores[p.mission])state.scores[p.mission]={};state.scores[p.mission][p.team]=p.score}
-else if(ev.entityType==='profile'){let p=ev.payload;if(!state.profiles[p.team])state.profiles[p.team]={};state.profiles[p.team][p.type]={actual:p.actual,max:p.max}}
+const CHAPTER_LABELS = {M1:'讯号台重启',M2:'档案 101',M3:'随叫随到',M4:'你说得对',M5:'来人护驾',M6:'最后的频率'};
+const $ = (s, root=document) => root.querySelector(s);
+const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const clone = value => JSON.parse(JSON.stringify(value));
+const store = {get(k,d){try{const v=localStorage.getItem('radio_v1_'+k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem('radio_v1_'+k,JSON.stringify(v))}catch(_){}}};
+let cloudState = null;
+let revision = 0;
+let token = sessionStorage.getItem('radio_v1_token') || '';
+let actorLabel = sessionStorage.getItem('radio_v1_actor') || '工作人员';
+let dirty = false;
+let saveInFlight = false;
+let pendingRemote = null;
+let pollTimer = null;
+let activeScoreChapter = 'M1';
+let currentRoute = 'home';
+
+function setConnection(text, cls='') { const el=$('#connection'); el.textContent=text; el.className='top-status '+cls; }
+function apiRequest(path, options={}) {
+  return fetch(API_BASE+path, {...options, cache:'no-store'}).then(async response => {
+    let data;
+    try { data = await response.json(); } catch (_) { throw new Error('云端返回了无法读取的响应。'); }
+    if (!response.ok && !data.code) throw new Error('HTTP '+response.status);
+    return data;
+  });
 }
-function disconnectGoogleSheets(){googleAccessToken=null;googleTokenExpiresAt=0;googleTokenClient=null;setCloudMessage('已清除当前网页的Google授权状态；本机及云端资料均未删除。');renderCloud();renderSmallStatus()}
-function renderSmallStatus(){const dot=document.getElementById('syncDot'),label=document.getElementById('syncLabel');if(!dot||!label)return;dot.classList.toggle('connected',!!state.lastSync);label.textContent=state.lastSync?'上次同步 '+state.lastSync:'本机保存';}
-function renderAllInteractive(){if(currentPage==='todos')renderTodos();if(currentPage==='discussion')renderDiscussions();if(currentPage==='scores')renderScores();if(currentPage==='m3tools')renderM3Tools();if(currentPage==='cloud')renderCloud()}
-function exportData(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='锅铲电台_协作数据备份.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{const f=input.files[0];if(!f)return;const v=JSON.parse(await f.text());if(v.state){state={...defaultState(),...v.state};saveState();renderAllInteractive();alert('已导入备份。')} };input.click()}
-document.addEventListener('DOMContentLoaded',()=>{buildNav();buildPages();buildKeyDecisions();const todo=document.querySelector('#page-todos .hero');if(todo){todo.insertAdjacentHTML('afterend',`<div class="card"><div class="form-grid"><div class="field"><label>新增待办标题</label><input id="newTaskTitle" placeholder="待办事项"></div><div class="field"><label>优先级</label><select id="newTaskPriority"><option>P0</option><option>P1</option><option>P2</option></select></div></div><div class="field" style="margin-top:8px"><label>交付内容／说明</label><input id="newTaskDetail" placeholder="描述要完成什么"></div><div class="toolbar" style="margin-top:8px"><button class="btn primary" onclick="addCustomTask()">新增待办</button><button class="btn" onclick="exportData()">导出JSON备份</button><button class="btn" onclick="importData()">导入备份</button></div></div><div class="section-title"><h2>执行清单</h2><p id="todoCount"></p></div><div id="todoList" class="task-list"></div>`)};renderTodos();renderDiscussions();renderScores();renderM3Tools();renderCloud();document.getElementById('themeBtn').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('radioTheme',dark?'dark':'light');document.getElementById('themeBtn').textContent=dark?'切换至明亮模式':'切换至暗色模式'};const theme=localStorage.getItem('radioTheme')||'light';document.documentElement.dataset.theme=theme;document.getElementById('themeBtn').textContent=theme==='dark'?'切换至明亮模式':'切换至暗色模式';renderSmallStatus();window.addEventListener('focus',()=>{if(googleAccessToken&&googleTokenExpiresAt>Date.now()&&state.cloud.spreadsheetId)syncCloud()});setInterval(()=>{if(document.visibilityState==='visible'&&googleAccessToken&&googleTokenExpiresAt>Date.now()&&state.cloud.spreadsheetId)syncCloud()},60000);});
+async function refreshCloud(force=false) {
+  try {
+    const data = await apiRequest('/api/state');
+    if (!data.ok) throw new Error(data.error || '读取云端失败');
+    if (!data.state || data.state.schemaVersion !== 1) {
+      cloudState = null;
+      revision = Number(data.revision || 0);
+      setConnection('待初始化 schema v1','bad');
+      render();
+      return;
+    }
+    if (dirty && !force && data.revision !== revision) {
+      pendingRemote = data;
+      setConnection('有较新云端版本','bad');
+      showSyncBanner();
+      return;
+    }
+    if (force || !cloudState || data.revision !== revision) {
+      cloudState = data.state;
+      revision = data.revision;
+      pendingRemote = null;
+      dirty = false;
+      render();
+    }
+    setConnection('云端同步正常 · Rev '+revision,'ok');
+    showSyncBanner();
+  } catch (error) {
+    setConnection('连接异常','bad');
+    if (!cloudState) $('#app').innerHTML = `<div class="notice bad"><strong>无法读取云端资料</strong>${esc(error.message)}<div class="actions"><button class="btn alt" data-action="refresh" type="button">重试连接</button></div></div>`;
+  }
+}
+function showSyncBanner() {
+  const old = $('#syncBanner');
+  if (old) old.remove();
+  if (!dirty && !pendingRemote) return;
+  const banner = document.createElement('div');
+  banner.id='syncBanner'; banner.className='banner notice '+(pendingRemote?'bad':'warn');
+  if (pendingRemote) {
+    banner.innerHTML = `<strong>检测到另一台设备有更新</strong>当前页面保留了尚未提交的草稿。请先复制或记录草稿，再载入最新版本；不要用旧版本强制覆盖。<div class="actions"><button class="btn alt" data-action="reload-latest" type="button">放弃本机草稿并载入最新资料</button></div>`;
+  } else {
+    banner.innerHTML = '<strong>本机有尚未保存的更改</strong>保存前不会写入云端；此期间若其他设备更新，系统会提示版本冲突。';
+  }
+  const main=$('#app'); if(main) main.prepend(banner);
+}
+function markDirty() { dirty=true; showSyncBanner(); updateSaveControls(); }
+function updateSaveControls() {
+  document.querySelectorAll('[data-action="save-roster"],[data-action="save-scores"]').forEach(btn => {
+    btn.disabled = !isEditor() || !dirty || saveInFlight;
+    btn.setAttribute('aria-busy', saveInFlight ? 'true' : 'false');
+  });
+}
+function isEditor() { return !!token; }
+function requireEditor() { if (!isEditor()) { openLogin(); return false; } return true; }
+function openLogin() { $('#loginModal').classList.add('open'); $('#password').focus(); }
+function closeLogin() { $('#loginModal').classList.remove('open'); }
+async function login() {
+  $('#loginMessage').textContent='正在验证…';
+  try {
+    const data = await apiRequest('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',password:$('#password').value})});
+    if (!data.ok) throw new Error(data.error || '登录失败');
+    token=data.token; actorLabel=($('#actorLabel').value.trim() || '工作人员').slice(0,40);
+    sessionStorage.setItem('radio_v1_token',token); sessionStorage.setItem('radio_v1_actor',actorLabel);
+    $('#password').value=''; $('#loginMessage').textContent='登录成功'; closeLogin(); updateAuthButton(); render();
+  } catch(error) { $('#loginMessage').textContent=error.message; }
+}
+function logout() { token=''; sessionStorage.removeItem('radio_v1_token'); updateAuthButton(); render(); }
+function updateAuthButton() { $('#authBtn').textContent=isEditor()?'退出编辑':'编辑登录'; $('#resetBtn').classList.toggle('hidden', !isEditor()); }
+async function saveState(nextState, meta={}) {
+  if (!requireEditor()) return false;
+  if (saveInFlight) return false;
+  if (pendingRemote) { alert('云端已有新版本。请先载入最新资料，再重新应用本次修改。'); return false; }
+  saveInFlight = true;
+  updateSaveControls();
+  setConnection('正在保存…','');
+  const mutationId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+'-'+Math.random().toString(16).slice(2));
+  try {
+    const data = await apiRequest('/api/update',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      action:'update',token,expectedRevision:revision,state:nextState,mutationId,actorLabel,
+      note:meta.note || 'schema v1 update',entityType:meta.entityType || 'state',entityId:meta.entityId || 'shared'
+    })});
+    if (!data.ok) {
+      if (data.code==='UNAUTHORIZED') { logout(); alert('编辑会话已过期，请重新登录。'); return false; }
+      if (data.code==='CONFLICT') {
+        pendingRemote=data.current || null;
+        setConnection('版本冲突','bad'); showSyncBanner();
+        alert('另一台设备已先完成更新。本机草稿没有被覆盖，也没有写入。请复制草稿后载入最新资料，再重新输入。');
+        return false;
+      }
+      throw new Error(data.error || '保存失败');
+    }
+    revision=data.revision;
+    nextState.meta=nextState.meta||{};
+    nextState.meta.updatedAt=data.updatedAt;
+    nextState.meta.lastMutationId=mutationId;
+    cloudState=nextState; pendingRemote=null; dirty=false;
+    setConnection('云端同步正常 · Rev '+revision,'ok');
+    render();
+    return true;
+  } catch(error) {
+    setConnection('保存失败','bad'); alert(error.message); return false;
+  } finally {
+    saveInFlight = false;
+    updateSaveControls();
+  }
+}
+function getRoute() { const key=(location.hash||'#home').slice(1); return ['home','teams','scores','rules'].includes(key)?key:'home'; }
+function nav() {
+  const items=[['home','总览','OVERVIEW'],['teams','分组与岗位','ROSTER'],['scores','计分板','SCORE'],['rules','动态规则','TRANSITIONS']];
+  $('#nav').innerHTML=items.map(([id,label,code])=>`<a href="#${id}" ${currentRoute===id?'aria-current="page"':''}><small>${code}</small>${label}</a>`).join('');
+}
+function statusPill(status) {
+  const map={not_started:['未开始','neutral'],in_progress:['进行中','warn'],submitted:['已提交','neutral'],reviewed:['已复核','ok'],not_reviewed:['待复核','warn'],locked:['已锁定','ok'],pending:['待确认','warn'],not_ready:['未就绪','neutral'],partial:['部分确认','warn'],complete:['已完成','ok']};
+  const v=map[status]||[status||'未记录','neutral']; return `<span class="pill ${v[1]}">${v[0]}</span>`;
+}
+function render() {
+  currentRoute=getRoute(); nav(); updateAuthButton();
+  const app=$('#app');
+  if (!cloudState || cloudState.schemaVersion!==1) { app.innerHTML=renderNotInitialized(); return; }
+  if (currentRoute==='home') app.innerHTML=renderHome();
+  else if (currentRoute==='teams') app.innerHTML=renderTeams();
+  else if (currentRoute==='scores') app.innerHTML=renderScores();
+  else app.innerHTML=renderRules();
+  if (dirty || pendingRemote) showSyncBanner();
+  updateSaveControls();
+}
+function renderNotInitialized() {
+  return `<section class="hero"><div class="eyebrow">SYSTEM SETUP · SCHEMA V1</div><h1>锅铲电台云端系统</h1><p>网页已连接到 API，但 Google Sheets 尚未初始化正式资料结构。</p></section>
+  <div class="notice warn" style="margin-top:18px"><strong>需要先执行一次 initializeSchemaV1()</strong>这一步会把目前的测试 JSON 备份到 Google Sheet 的 <b>StateBackups</b> 工作表，再建立 16 名匿名编号、A–D 四组、评分表和动态规则的正式 schemaVersion 1。不会把测试分数当成正式成绩。<ol><li>打开 Google Sheet → 扩展功能 → Apps Script。</li><li>保存更新后的 Code.gs。</li><li>函数选择栏选择 <code>initializeSchemaV1</code>，点击 Run。</li><li>执行成功后重新载入本网页。</li></ol></div>`;
+}
+function renderHome() {
+  const participants=cloudState.roster.participants.length;
+  const groupCount=GROUP_IDS.filter(g=>cloudState.roster.groups[g].memberIds.length===4).length;
+  const groupsReady=GROUP_IDS.filter(g=>ROLE_DEFS.every(r=>cloudState.roster.participants.some(p=>p.groupId===g&&p.fixedRole===r.code))).length;
+  const transitionRows=['M1_TO_M2','M2_TO_M3','M3_TO_M4','M4_TO_M5'];
+  const locked=transitionRows.filter(k=>cloudState.transitions[k].status==='locked').length;
+  const scoreStatus=['M1','M2','M3','M4','M6'].map(id=>{const s=chapterScoreSummary(cloudState,id);const entryStatus=id==='M6'?(s.complete?'<span class="pill warn">已确认 80 分项目录入</span>':`<span class="pill warn">80 分项目尚缺 ${s.missing} 项</span>`):(s.complete?'<span class="pill ok">四组已填完</span>':`<span class="pill warn">尚缺 ${s.missing} 组／项</span>`);return `<tr><td><b>${id}</b> ${CHAPTER_LABELS[id]}</td><td>${entryStatus}</td><td class="n">${id==='M6'?'—':(s.complete?fmt(s.average):'—')}</td><td>${id==='M6'?'<span class="pill warn">80／100，未完整</span>':statusPill(cloudState.scores.chapterResults[id].status)}</td></tr>`;}).join('');
+  return `<section class="hero"><div class="eyebrow">POT SPATULA RADIO · CLOUD CONSOLE</div><h1>《锅铲电台：注意事项》</h1><p>16 名营员 · A–D 四组 · 六章任务 · 多设备共享执行记录。所有规则以最新完整执行手册为准；未定事项保持待确认。</p></section>
+  <div class="facts"><div class="fact"><b>${participants}</b><span>营员代号</span></div><div class="fact"><b>${groupCount}/4</b><span>组别成员结构</span></div><div class="fact"><b>${groupsReady}/4</b><span>岗位分配完整组</span></div><div class="fact"><b>${locked}/4</b><span>已锁定动态分支</span></div></div>
+  <div class="grid g2">
+    <section class="card"><div class="section-head"><h3>当前云端状态</h3><span class="pill ok">schemaVersion 1</span></div><div class="stat">REV ${revision}</div><p class="muted small">Google Sheets 保存共享 JSON；页面每 5 秒检查更新。编辑者：${isEditor()?esc(actorLabel):'访客／只读'}。</p><div class="actions"><a class="btn alt" href="#teams">管理分组与岗位</a><a class="btn alt" href="#scores">录入章节评分</a></div></section>
+    <section class="card"><h3>资料安全提示</h3><p class="muted small">公开状态只使用 P01–P16 匿名编号／活动昵称。不要填入真实姓名、电话、健康资料。M2 私人文件、M4 NPC 秘密、M5 私有手牌及 M6 密室答案不进入这个公开共享状态。</p><span class="pill warn">共享密码不是个人身份认证</span></section>
+  </div>
+  <h2>章节计分概况</h2><div class="tw"><table><thead><tr><th>章节</th><th>录入状态</th><th class="n">四组平均</th><th>结算状态</th></tr></thead><tbody>${scoreStatus}</tbody></table></div>
+  <h2>动态规则进度</h2><div class="grid g2">${transitionRows.map(k=>{const t=cloudState.transitions[k];const s=chapterScoreSummary(cloudState,t.sourceChapter);return `<div class="card"><div class="section-head"><b>${t.sourceChapter} → ${t.targetChapter}</b>${statusPill(t.status)}</div><p class="muted small">${s.complete?`当前平均分 ${fmt(s.average)}；${s.average>=70?'达标':'未达标'}（预览）`:'评分尚未完整，不能计算正式分支。'}</p>${t.status==='locked'?`<b>${esc(t.branches.pass.code===t.branchCode?t.branches.pass.label:t.branches.fail.label)}</b>`:'<span class="muted small">等待评分、复核及锁分</span>'}</div>`;}).join('')}</div>
+  <div class="notice warn" style="margin-top:16px"><strong>当前阶段范围</strong>本版本正式接入分组／岗位、计分录入与动态规则锁定。M1–M6 详细任务执行面板会在这些核心数据通过验收后逐章接入；不会显示旧版 20 人／A–E 任务模拟。</div>`;
+}
+function renderTeams() {
+  const rows=cloudState.roster.participants.slice().sort((a,b)=>a.participantId.localeCompare(b.participantId)).map(p=>`<tr>
+    <td class="mono"><b>${esc(p.participantId)}</b></td>
+    <td><input class="field" maxlength="24" data-roster-label="${esc(p.participantId)}" value="${esc(p.displayLabel)}" ${isEditor()?'':'disabled'}></td>
+    <td><select class="field select" data-roster-group="${esc(p.participantId)}" ${isEditor()?'':'disabled'}>${GROUP_IDS.map(g=>`<option value="${g}" ${p.groupId===g?'selected':''}>${g}组</option>`).join('')}</select></td>
+    <td><select class="field select" data-roster-role="${esc(p.participantId)}" ${isEditor()?'':'disabled'}><option value="">尚未分配</option>${ROLE_DEFS.map(r=>`<option value="${r.code}" ${p.fixedRole===r.code?'selected':''}>${r.label}</option>`).join('')}</select></td>
+  </tr>`).join('');
+  const summary=GROUP_IDS.map(g=>{const people=cloudState.roster.participants.filter(p=>p.groupId===g);const complete=ROLE_DEFS.every(r=>people.some(p=>p.fixedRole===r.code));return `<div class="card"><div class="section-head"><span class="group-tag">${g} GROUP</span>${statusPill(complete?'complete':'pending')}</div><div class="stat">${people.length}<span class="muted small"> / 4 人</span></div><div class="role-map" style="margin-top:9px">${ROLE_DEFS.map(r=>{const p=people.find(x=>x.fixedRole===r.code);return `<div><b>${r.label}</b><span class="small muted">${p?esc(p.displayLabel):'待分配'}</span></div>`;}).join('')}</div></div>`;}).join('');
+  return `<div class="eyebrow">ROSTER & FIXED ROLES</div><div class="section-head"><div><h1>分组与岗位</h1><p class="muted">16 个匿名营员编号，固定分为 A–D 四组，每组 4 人；每组各有主持人、制作人、情报员、场务员。</p></div>${isEditor()?'<span class="pill ok">编辑模式</span>':'<span class="pill neutral">只读模式</span>'}</div>
+  <div class="notice warn" style="margin:14px 0"><strong>隐私提醒</strong>显示标签请使用 P01–P16 或活动昵称，不要填写真实全名、电话或其他个人敏感资料。初始 P01–P04 等是匿名占位槽，不代表实际成员已经分组。</div>
+  <div class="grid g2">${summary}</div>
+  <h2>营员编组与岗位分配</h2>
+  <div class="tw"><table><thead><tr><th>编号</th><th>显示标签／活动昵称</th><th>组别</th><th>固定岗位</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="muted small" style="margin-top:8px">M1 对应：情报员＝Observer、主持人＝Communicator、制作人＝Builder、场务员＝Coordinator。M4 对应：主持人＝Interviewer、场务员＝Co-host、情报员＝Note-taker、制作人＝Producer。M5 阵营身份与固定岗位独立分配。</p>
+  <div class="actions"><button class="btn accent" data-action="save-roster" ${isEditor()?'':'disabled'}>保存分组与岗位</button><span class="muted small">必须保持每组正好 4 人；同组岗位不可重复。</span></div>`;
+}
+function scoreDef(chapterId) { return cloudState.scores.rubrics[chapterId]; }
+function groupScore(chapterId, groupId) { return cloudState.scores.entries[chapterId].groups[groupId]; }
+function scoreMax(chapterId) { return scoreDef(chapterId).items.reduce((n,x)=>n+x.maxScore,0); }
+function chapterScoreSummary(state, chapterId) {
+  const rubric=state.scores.rubrics[chapterId]; const groups=state.scores.entries[chapterId].groups; let complete=true, allReviewed=true, missing=0; const totals={};
+  GROUP_IDS.forEach(g=>{const record=groups[g];let total=0;rubric.items.forEach(item=>{const s=record.items[item.id]?.score;if(typeof s!=='number'||!Number.isFinite(s)){complete=false;missing++;}else total+=s;});totals[g]=total;if(record.reviewStatus!=='reviewed')allReviewed=false;});
+  const average=complete?Math.round(((totals.A+totals.B+totals.C+totals.D)/4)*100)/100:null;
+  return {complete,allReviewed,missing,totals,average,max:scoreMaxFromRubric(rubric),partial:rubric.status==='partial'};
+}
+function scoreMaxFromRubric(rubric){return rubric.items.reduce((n,x)=>n+x.maxScore,0);}
+function fmt(n){return Number(n).toFixed(Number.isInteger(Number(n))?0:2);}
+function renderScores() {
+  const chapters=['M1','M2','M3','M4','M6'];
+  if(!chapters.includes(activeScoreChapter))activeScoreChapter='M1';
+  const rubric=scoreDef(activeScoreChapter); const max=scoreMax(activeScoreChapter); const summary=chapterScoreSummary(cloudState,activeScoreChapter);
+  const chapterMeta={M1:'讯号台重启',M2:'档案 101',M3:'随叫随到',M4:'你说得对',M6:'最后的频率'};
+  const chapterTabs=chapters.map(c=>{
+    const tabSummary=chapterScoreSummary(cloudState,c);
+    const tabRubric=scoreDef(c);
+    const totalItems=tabRubric.items.length*GROUP_IDS.length;
+    const filledItems=totalItems-tabSummary.missing;
+    const percent=totalItems?Math.round(filledItems/totalItems*100):0;
+    const meta=c==='M6'?'80 / 100 分已确认 · 待分配 20 分':`${filledItems} / ${totalItems} 项已录入`;
+    const stateText=c==='M6'?'待补 20 分':(tabSummary.complete?'评分完整':(filledItems?'进行中':'尚未录入'));
+    const meterPercent=c==='M6'?80:percent;
+    return `<button type="button" class="score-tab" role="tab" id="score-tab-${c}" tabindex="${activeScoreChapter===c?'0':'-1'}" aria-selected="${activeScoreChapter===c?'true':'false'}" aria-controls="score-panel" data-action="score-tab" data-chapter="${c}">
+      <span class="score-tab-top"><span class="score-tab-code">${c}</span><span class="small">${esc(stateText)}</span></span>
+      <span class="score-tab-name">${esc(chapterMeta[c])}</span>
+      <span class="score-tab-meta">${meta}</span>
+      <span class="score-tab-meter"><i style="width:${meterPercent}%"></i></span>
+    </button>`;
+  }).join('');
+  const groupCards=GROUP_IDS.map(g=>{const rec=groupScore(activeScoreChapter,g);const total=summary.totals[g];const gComplete=rubric.items.every(it=>typeof rec.items[it.id]?.score==='number');return `<section class="card score-group"><div class="section-head"><div><span class="group-tag">${g}组</span><span class="muted small"> ${cloudState.roster.groups[g].memberIds.map(id=>{const p=cloudState.roster.participants.find(x=>x.participantId===id);return p?esc(p.displayLabel):id;}).join(' · ')}</span></div><div><span class="score-total">${gComplete?fmt(total):'—'} / ${max}</span></div></div>
+    <div class="tw"><table><thead><tr><th>评分项目</th><th class="n">满分</th><th class="n">实得分</th><th>评语／备注</th></tr></thead><tbody>${rubric.items.map(it=>{const value=rec.items[it.id]?.score;const note=rec.items[it.id]?.note||'';return `<tr><td>${esc(it.label)}</td><td class="n mono">${it.maxScore}</td><td class="n"><input class="field score-input" type="number" min="0" max="${it.maxScore}" step="0.1" data-score="${activeScoreChapter}|${g}|${it.id}" value="${value===null?'':esc(value)}" placeholder="—" ${isEditor()?'':'disabled'}></td><td><input class="field" data-note="${activeScoreChapter}|${g}|${it.id}" maxlength="160" value="${esc(note)}" placeholder="可选备注" ${isEditor()?'':'disabled'}></td></tr>`;}).join('')}</tbody></table></div>
+    <div class="actions"><label class="small"><input type="checkbox" data-review="${g}" ${rec.reviewStatus==='reviewed'?'checked':''} ${isEditor()&&gComplete?'':'disabled'}> 已复核</label><input class="field" style="max-width:220px" maxlength="40" data-reviewer="${g}" value="${esc(rec.reviewerLabel||'')}" placeholder="复核者标签（自填）" ${isEditor()?'':'disabled'}></div>
+    <p class="muted small">${gComplete?'该组评分项目已填完。':`尚缺 ${rubric.items.filter(it=>typeof rec.items[it.id]?.score!=='number').length} 项评分。`} ${statusPill(rec.reviewStatus)}</p>
+  </section>`;}).join('');
+  const known80=activeScoreChapter==='M6';
+  return `<div class="eyebrow">SCORING REGISTER · VAULT CONSOLE</div><div class="section-head"><div><h1>计分板</h1><p class="muted">评分按最新手册逐项录入；未评分留空，不把空白当作 0 分。</p></div>${isEditor()?'<span class="pill ok">编辑模式</span>':'<span class="pill neutral">只读模式</span>'}</div>
+    <section class="card score-console">
+      <div class="score-console-head"><div class="score-console-title"><div class="eyebrow">CHAPTER SELECTOR</div><h3>选择评分章节</h3><p>点击章节分页签切换，不需要从下拉菜单寻找。</p></div>
+      <div class="score-active-summary"><span class="score-active-code">${activeScoreChapter}</span><span class="score-active-copy"><small>本章已确认满分</small><strong>${max} / 100</strong></span><span class="pill ${known80?'warn':'ok'}">${known80?'部分确认':'已确认'}</span></div></div>
+      <div class="score-chapter-tabs" role="tablist" aria-label="评分章节">${chapterTabs}</div>
+      <div id="score-panel" role="tabpanel" aria-labelledby="score-tab-${activeScoreChapter}" tabindex="0" class="score-console-notes">
+      ${known80?'<div class="notice warn"><strong>M6 暂时不能进行正式结算</strong>目前密室 30、剪辑 20、下厨 20、清洁 10，合计 80 分。剩余 20 分尚未分配；本页只记录已确认的四项，不计算 100 分总分、平均门槛或最终广播。</div>':''}
+      ${activeScoreChapter==='M1'?'<div class="notice warn"><strong>M1 评分口径提醒</strong>第三阶段颜色修正正确度纳入「结构与颜色准确」30 分，但评分时点及与原计分锁定原则的衔接仍待确认。分数可记录，动态分支暂不能锁定。</div>':''}
+      ${activeScoreChapter==='M3'?'<div class="notice warn"><strong>M3 评分口径提醒</strong>紧急任务 15 分的多次触发累计／封顶及未触发时处理方式待确认。分数可记录，动态分支暂不能锁定。</div>':''}
+      <div class="actions"><span class="pill ${summary.complete?'ok':'warn'}">${summary.complete?'四组评分完整':`尚缺 ${summary.missing} 个评分项`}</span><span class="pill ${summary.allReviewed?'ok':'warn'}">${summary.allReviewed?'四组均已复核':'等待四组复核'}</span>${summary.complete&&!known80?`<b class="mono">四组平均：${fmt(summary.average)} / 100</b>`:`<span class="muted small">平均分：尚不可计算</span>`}</div>
+      </div>
+    </section>
+    <div class="grid g2" style="margin-top:13px">${groupCards}</div>
+    <div class="actions"><button class="btn accent" data-action="save-scores" ${isEditor()?'':'disabled'}>保存 ${activeScoreChapter} 评分</button><span class="muted small">保存后，其他设备约 5 秒内同步。评分复核是共享记录，不代表系统验证了真实身份。</span></div>`;
+}
+function transitionInfo() {
+  return {
+    M1_TO_M2:{pass:'回声确认频道',fail:'单线传讯',passText:'M2 口头交换档案时，每组可使用一次复述核对机会。',failText:'M2 档案交换期间，每次只能由一名成员发言。',block:'M1 颜色修正评分时点待确认。'},
+    M2_TO_M3:{pass:'交叉索引',fail:'原档封存',passText:'M3 开始前，每组可查阅一份相同补充索引，确认两个预先指定站点的标准优先级。',failText:'M3 开始后的前 1 小时，每组最多只能使用 7 点；一小时后才可动用第 8 点。',block:''},
+    M3_TO_M4:{pass:'备用资源额度（吐真喷雾）',fail:'调度审批制',passText:'M4 期间每组获得一次吐真喷雾使用机会。',failText:'M4 每轮 Setup 3 分钟、正式访问 5 分钟；五轮每轮仍为 12 分钟。',block:'M3 紧急任务 15 分评分口径待确认。'},
+    M4_TO_M5:{pass:'认证系统开放',fail:'认证系统开放失败',passText:'M5 阵营人数：主播 1、幕后 5、黑粉 8、间谍 2。',failText:'M5 阵营人数：主播 1、幕后 4、黑粉 8、间谍 3。',block:''}
+  };
+}
+function renderRules() {
+  const defs=transitionInfo();
+  const cards=Object.keys(defs).map(key=>{
+    const t=cloudState.transitions[key]; const info=defs[key]; const summary=chapterScoreSummary(cloudState,t.sourceChapter);
+    const prereq=t.sourceChapter==='M1'?cloudState.scores.rubrics.M1.assessmentTimingStatus!=='confirmed':t.sourceChapter==='M3'?cloudState.scores.rubrics.M3.emergencyScoringStatus!=='confirmed':false;
+    const ready=summary.complete&&summary.allReviewed&&!prereq;
+    const passed=summary.average===null?null:summary.average>=70;
+    const branch=t.status==='locked'?(t.passed?info.pass:info.fail):null;
+    return `<section class="branch-card"><div class="section-head"><div><div class="eyebrow">${t.sourceChapter} → ${t.targetChapter}</div><h3>${CHAPTER_LABELS[t.sourceChapter]} 结算</h3></div>${statusPill(t.status)}</div>
+      ${t.status==='locked'?`<div class="notice ok"><strong>已锁定：${esc(branch)}</strong>平均分 ${fmt(t.average)}／100 · ${esc(t.lockedByLabel||'工作人员')} · ${esc(t.lockedAt||'')}</div>`:`<div class="notice ${ready?'':'warn'}"><strong>${summary.complete?`四组平均预览：${fmt(summary.average)} 分，${passed?'达标':'未达标'}`:`评分尚未完整（缺 ${summary.missing} 项）`}</strong>${summary.allReviewed?'四组评分均已复核。':'仍有小组未完成复核。'} ${prereq?esc(info.block):''}</div>`}
+      <div class="branch-path"><div class="branch-option pass"><b>${esc(info.pass)} <span class="pill ok">平均 ≥70</span></b><span class="small muted">${esc(info.passText)}</span></div><div class="arrow">⇄</div><div class="branch-option fail"><b>${esc(info.fail)} <span class="pill bad">平均 &lt;70</span></b><span class="small muted">${esc(info.failText)}</span></div></div>
+      <div class="actions">${t.status==='locked'?'<span class="muted small">锁定后不能通过共享编辑密码直接改分或解锁。</span>':`<button class="btn accent" data-action="lock-transition" data-key="${key}" ${isEditor()&&ready?'':'disabled'}>复核后锁定本章分支</button><span class="muted small">${prereq?'完成待确认评分口径后才能锁定。':ready?'锁定后影响下一章节。':'需四组项目完整并全部复核。'}</span>`}</div>
+    </section>`;
+  }).join('');
+  const m6=chapterScoreSummary(cloudState,'M6');
+  return `<div class="eyebrow">DYNAMIC BRANCH CONTROL</div><h1>动态规则</h1><p class="muted">只有四组完整录入、评分员复核，并且前置评分口径已确认后，才能锁定章节分支。锁定后不自动随评分变化。</p>
+    <div class="notice warn" style="margin:14px 0"><strong>统一门槛</strong>四组平均分 ≥70（含 70）为达标；低于 70 为未达标。M5 不计团队分，也没有 M5→M6 动态规则。</div>
+    <div class="grid g2">${cards}</div>
+    <h2>M5 → M6</h2><div class="card"><div class="section-head"><b>M5 来人护驾</b><span class="pill neutral">无动态分支</span></div><p class="muted small">无论哪一阵营胜出，M5 结束后都回到共同目标；不会增加新限制或奖励。</p></div>
+    <h2>M6 最终广播</h2><div class="card"><div class="section-head"><b>M6 最后的频率</b>${statusPill('pending')}</div><p>目前已知评分项目合计 ${m6.max}/100，剩余 20 分未分配。正式最终平均分、达标判断和结尾广播暂不启用。</p><div class="barline"><i style="width:${m6.max}%"></i></div><p class="muted small" style="margin-top:7px">已确认：密室 30 · 剪辑 20 · 下厨 20 · 清洁 10；待定：20 分。</p></div>
+    <p class="footer-note">注意：共享编辑密码目前没有独立管理员等级。此版本可锁定章节结算，但不能由网页端单独解锁；若确需解锁，须通过后续管理员专用流程并保留审计记录。</p>`;
+}
+function collectRoster() {
+  const participants=clone(cloudState.roster.participants);
+  participants.forEach(p=>{
+    const label=$(`[data-roster-label="${p.participantId}"]`);
+    const group=$(`[data-roster-group="${p.participantId}"]`);
+    const role=$(`[data-roster-role="${p.participantId}"]`);
+    p.displayLabel=(label?.value.trim()||p.participantId).slice(0,24);
+    p.groupId=group.value;
+    p.fixedRole=role.value||null;
+  });
+  const members={A:[],B:[],C:[],D:[]}; const roleSeen={A:new Set(),B:new Set(),C:new Set(),D:new Set()};
+  participants.forEach(p=>{members[p.groupId].push(p.participantId);if(p.fixedRole){if(roleSeen[p.groupId].has(p.fixedRole))throw new Error(p.groupId+' 组出现重复岗位：'+ROLE_DEFS.find(r=>r.code===p.fixedRole).label);roleSeen[p.groupId].add(p.fixedRole);}});
+  GROUP_IDS.forEach(g=>{if(members[g].length!==4)throw new Error(g+' 组目前有 '+members[g].length+' 人，必须正好 4 人。');});
+  const groups=clone(cloudState.roster.groups); GROUP_IDS.forEach(g=>groups[g].memberIds=members[g]);
+  const assignmentStatus=GROUP_IDS.every(g=>ROLE_DEFS.every(r=>roleSeen[g].has(r.code)))?'complete':'in_progress';
+  return {participants,groups,staffAssignments:cloudState.roster.staffAssignments||[],assignmentStatus};
+}
+function collectScores() {
+  const chapter=activeScoreChapter;
+  const next=clone(cloudState);
+  const rubric=next.scores.rubrics[chapter];
+  const now=new Date().toISOString();
+  GROUP_IDS.forEach(g=>{
+    const rec=next.scores.entries[chapter].groups[g];
+    let complete=true;
+    let changedContent=false;
+    const wasReviewed=rec.reviewStatus==='reviewed';
+    rubric.items.forEach(it=>{
+      const input=$(`[data-score="${chapter}|${g}|${it.id}"]`);
+      const note=$(`[data-note="${chapter}|${g}|${it.id}"]`);
+      let score=null;
+      if(input.value.trim()!==''){
+        score=Number(input.value);
+        if(!Number.isFinite(score)||score<0||score>it.maxScore)throw new Error(g+' 组「'+it.label+'」必须介于 0 至 '+it.maxScore+' 分。');
+        if(Math.round(score*10)!==score*10)throw new Error(g+' 组「'+it.label+'」最多只能输入一位小数。');
+      } else complete=false;
+      const noteValue=(note?.value||'').trim().slice(0,160);
+      if(rec.items[it.id].score!==score || rec.items[it.id].note!==noteValue) changedContent=true;
+      rec.items[it.id]={score:score,note:noteValue};
+    });
+    const review=$(`[data-review="${g}"]`);
+    const reviewer=$(`[data-reviewer="${g}"]`);
+    rec.reviewStatus=complete&&review.checked&&!changedContent?'reviewed':'not_reviewed';
+    rec.reviewerLabel=rec.reviewStatus==='reviewed'?(reviewer.value.trim().slice(0,40)||actorLabel):'';
+    rec.status=rec.reviewStatus==='reviewed'?'reviewed':(complete?'submitted':(rubric.items.some(it=>rec.items[it.id].score!==null)?'in_progress':'not_started'));
+    rec.submittedAt=complete?(changedContent?now:(rec.submittedAt||now)):null;
+    rec.reviewedAt=rec.reviewStatus==='reviewed'?(wasReviewed&&!changedContent?(rec.reviewedAt||now):now):null;
+  });
+  return next;
+}
+function transitionDetails(key) { const t=cloudState.transitions[key]; const summary=chapterScoreSummary(cloudState,t.sourceChapter); return {t,summary}; }
+async function lockTransition(key) {
+  if(!requireEditor()||dirty||pendingRemote)return;
+  const {t,summary}=transitionDetails(key);
+  if(!summary.complete||!summary.allReviewed){alert('必须完成四组所有评分并完成复核。');return;}
+  if(t.sourceChapter==='M1'&&cloudState.scores.rubrics.M1.assessmentTimingStatus!=='confirmed'){alert('M1 颜色修正评分时点仍待确认，暂不能锁定。');return;}
+  if(t.sourceChapter==='M3'&&cloudState.scores.rubrics.M3.emergencyScoringStatus!=='confirmed'){alert('M3 紧急任务评分口径仍待确认，暂不能锁定。');return;}
+  const passed=summary.average>=70; const branch=passed?t.branches.pass:t.branches.fail;
+  const prompt=`即将锁定 ${t.sourceChapter} → ${t.targetChapter}\n四组平均：${fmt(summary.average)} 分\n判定：${passed?'达标':'未达标'}\n生效规则：${branch.label}\n\n锁定后不能通过当前共享密码直接解锁。确定继续吗？`;
+  if(!confirm(prompt))return;
+  const next=clone(cloudState); const now=new Date().toISOString();
+  next.scores.chapterResults[t.sourceChapter]={status:'locked',average:summary.average,passed:passed,branchCode:branch.code,groupTotals:summary.totals,lockedAt:now,lockedByLabel:actorLabel,rubricVersion:next.scores.rubrics[t.sourceChapter].rubricVersion};
+  next.transitions[key]={...next.transitions[key],status:'locked',branchCode:branch.code,passed:passed,average:summary.average,lockedAt:now,lockedByLabel:actorLabel};
+  await saveState(next,{note:'Locked '+t.sourceChapter+' transition',entityType:'transition',entityId:key});
+}
+async function resetAllData() {
+  if (!requireEditor()) return;
+  if (dirty || pendingRemote) {
+    const ok = confirm('当前页面有未保存草稿或检测到其他设备更新。继续重置会放弃本机草稿，并以服务器当前版本为准。继续吗？');
+    if (!ok) return;
+    await refreshCloud(true);
+    if (dirty || pendingRemote || !cloudState) {
+      alert('无法载入最新云端版本，已取消重置。请刷新连接后再试。');
+      return;
+    }
+  }
+  const resetPassword = $('#resetPassword').value;
+  const confirmText = $('#resetConfirmText').value.trim().toUpperCase();
+  if (!resetPassword) { $('#resetMessage').textContent = '请输入独立重置密码。'; return; }
+  if (confirmText !== 'RESET ALL') { $('#resetMessage').textContent = '确认文字不正确，请输入 RESET ALL。'; return; }
+  const finalConfirm = confirm('最后确认：将清空所有当前活动资料、评分、复核与动态分支。服务器会先备份资料并归档旧日志。此操作无法从网页撤销。确定重置吗？');
+  if (!finalConfirm) return;
+
+  const button = $('#confirmReset');
+  button.disabled = true;
+  button.setAttribute('aria-busy','true');
+  $('#resetMessage').textContent = '正在验证并执行重置…';
+  try {
+    const data = await apiRequest('/api/reset', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'reset', token, resetPassword, confirmText: 'RESET ALL',
+        expectedRevision: revision, actorLabel
+      })
+    });
+    if (!data.ok) {
+      if (data.code === 'UNAUTHORIZED') { logout(); }
+      if (data.code === 'CONFLICT') { await refreshCloud(true); }
+      throw new Error(data.error || '重置失败');
+    }
+    token = '';
+    sessionStorage.removeItem('radio_v1_token');
+    sessionStorage.removeItem('radio_v1_actor');
+    actorLabel = '工作人员';
+    dirty = false;
+    pendingRemote = null;
+    $('#resetPassword').value = '';
+    $('#resetConfirmText').value = '';
+    $('#resetModal').classList.remove('open');
+    updateAuthButton();
+    await refreshCloud(true);
+    alert('重置完成。\n新 Revision：' + data.revision + '\n旧资料已备份；旧 ActivityLog 已归档 ' + (data.archivedActivityLogRows || 0) + ' 条记录。所有编辑会话已失效。');
+  } catch (error) {
+    $('#resetMessage').textContent = error.message;
+  } finally {
+    $('#resetPassword').value = '';
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+  }
+}
+function closeResetModal() {
+  $('#resetPassword').value = '';
+  $('#resetConfirmText').value = '';
+  $('#resetMessage').textContent = '';
+  $('#resetModal').classList.remove('open');
+}
+
+function renderRoute() { render(); }
+
+// Delegated controls: the page body is re-rendered from the latest shared state.
+document.addEventListener('click', async event=>{
+  const actionEl=event.target.closest('[data-action]'); if(!actionEl)return;
+  const action=actionEl.dataset.action;
+  if(action==='refresh'){await refreshCloud(true);return;}
+  if(action==='reload-latest'){
+    if(pendingRemote){cloudState=pendingRemote.state;revision=pendingRemote.revision;pendingRemote=null;dirty=false;render();setConnection('已载入最新版本 · Rev '+revision,'ok');}else await refreshCloud(true);
+    return;
+  }
+  if(action==='save-roster'){
+    if(!requireEditor())return;
+    try{const next=clone(cloudState);next.roster=collectRoster();await saveState(next,{note:'Saved participant grouping and fixed roles',entityType:'roster',entityId:'all-groups'});}catch(error){alert(error.message);}
+    return;
+  }
+  if(action==='save-scores'){
+    if(!requireEditor())return;
+    try{const next=collectScores();await saveState(next,{note:'Saved '+activeScoreChapter+' score entries',entityType:'scores',entityId:activeScoreChapter});}catch(error){alert(error.message);}
+    return;
+  }
+  if(action==='score-tab'){
+    const target=actionEl.dataset.chapter;
+    if(!['M1','M2','M3','M4','M6'].includes(target)||target===activeScoreChapter)return;
+    if((dirty||pendingRemote)&&!confirm('切换章节会放弃本机尚未保存的草稿，继续吗？'))return;
+    activeScoreChapter=target; dirty=false; pendingRemote=null; render(); return;
+  }
+  if(action==='lock-transition'){await lockTransition(actionEl.dataset.key);return;}
+});
+document.addEventListener('keydown',event=>{
+  const tab=event.target.closest('.score-tab[role="tab"]');
+  if(!tab)return;
+  const tabs=Array.from(document.querySelectorAll('.score-tab[role="tab"]'));
+  const index=tabs.indexOf(tab);
+  let nextIndex=null;
+  if(event.key==='ArrowRight')nextIndex=(index+1)%tabs.length;
+  else if(event.key==='ArrowLeft')nextIndex=(index-1+tabs.length)%tabs.length;
+  else if(event.key==='Home')nextIndex=0;
+  else if(event.key==='End')nextIndex=tabs.length-1;
+  if(nextIndex!==null){event.preventDefault();tabs[nextIndex].focus();tabs[nextIndex].click();}
+});
+document.addEventListener('input', event=>{
+  const t=event.target;
+  if(t.matches('[data-roster-label],[data-score],[data-note],[data-reviewer]'))markDirty();
+});
+document.addEventListener('change', event=>{
+  const t=event.target;
+  if(t.matches('[data-roster-group],[data-roster-role],[data-review]'))markDirty();
+});
+$('#authBtn').addEventListener('click',()=>isEditor()?logout():openLogin());
+$('#resetBtn').addEventListener('click',()=>{ if(!requireEditor()) return; $('#resetModal').classList.add('open'); $('#resetPassword').focus(); });
+$('#closeReset').addEventListener('click',closeResetModal);
+$('#confirmReset').addEventListener('click',resetAllData);
+$('#resetConfirmText').addEventListener('keydown',e=>{if(e.key==='Enter')resetAllData();});
+$('#resetModal').addEventListener('click',e=>{if(e.target.id==='resetModal')closeResetModal();});
+$('#closeLogin').addEventListener('click',closeLogin);
+$('#doLogin').addEventListener('click',login);
+$('#password').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+$('#loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin();});
+function applyTheme(theme,persist=true) {
+  const next=theme==='dark'?'dark':'light';
+  document.documentElement.dataset.theme=next;
+  const button=$('#themeBtn');
+  if(button){
+    button.setAttribute('aria-pressed',next==='dark'?'true':'false');
+    button.setAttribute('aria-label','切换界面风格，当前为'+(next==='dark'?'深色终端':'暖色工业控制台'));
+    button.title='当前：'+(next==='dark'?'深色终端':'暖色工业控制台')+'；点击切换';
+  }
+  if(persist)store.set('theme',next);
+}
+$('#themeBtn').addEventListener('click',()=>{
+  const cur=document.documentElement.dataset.theme||'light';
+  applyTheme(cur==='dark'?'light':'dark',true);
+});
+const savedTheme=store.get('theme',null);
+const initialTheme=(savedTheme==='dark'||savedTheme==='light')?savedTheme:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+applyTheme(initialTheme,false);
+addEventListener('hashchange',()=>{
+  if(dirty&&!confirm('本机有尚未保存的更改。离开此页会放弃这些表单草稿，继续吗？')){location.hash='#'+currentRoute;return;}
+  dirty=false;pendingRemote=null;renderRoute();
+});
+addEventListener('visibilitychange',()=>{if(document.hidden){if(pollTimer)clearInterval(pollTimer);}else{refreshCloud(false);startPolling();}});
+function startPolling(){if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(()=>{if(!document.hidden)refreshCloud(false);},POLL_MS);}
+(async function init(){updateAuthButton();await refreshCloud(true);startPolling();})();
 </script>
-</body></html>
+</body>
+</html>
