@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>锅铲电台｜云端连接测试</title>
+  <style>
+    body{font:16px/1.55 system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;color:#222}
+    input,textarea,button{font:inherit;padding:10px;box-sizing:border-box;width:100%;margin:5px 0 12px}
+    textarea{min-height:130px;font-family:ui-monospace,monospace}button{cursor:pointer}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted{color:#666;font-size:13px}
+    pre{white-space:pre-wrap;background:#f3f3f3;padding:12px;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <h1>锅铲电台｜云端连接测试</h1>
+  <p class="muted">仅用于验证 API，不是正式活动页面。请在 Worker 部署完成后填写 API 基础网址。</p>
+  <label>Worker API 基础网址</label>
+  <input id="api" placeholder="https://your-worker.your-subdomain.workers.dev">
+  <div class="row">
+    <div><label>编辑密码</label><input id="password" type="password" inputmode="numeric" placeholder="输入共享密码"></div>
+    <div><label>授权状态</label><input id="auth" readonly value="未登录"></div>
+  </div>
+  <button id="login">验证密码 / 登录</button>
+  <h2>共享测试资料</h2>
+  <p class="muted">自动每 5 秒读取。修改 JSON 后按「提交测试资料」。</p>
+  <label>JSON 状态</label>
+  <textarea id="state">{
+  "testMessage": "锅铲电台云端连接成功",
+  "updatedByDevice": "device-A"
+}</textarea>
+  <button id="save">提交测试资料（需要登录）</button>
+  <h2>云端状态</h2>
+  <pre id="status">尚未连接</pre>
+  <script>
+    let token = '';
+    let revision = 0;
+    let pollHandle = null;
+    const $ = id => document.getElementById(id);
+    const apiBase = () => $('api').value.trim().replace(/\/$/, '');
+    const show = value => $('status').textContent = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+
+    async function request(path, options={}) {
+      if (!apiBase()) throw new Error('请先填写 Worker API 基础网址。');
+      const response = await fetch(apiBase() + path, options);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+      return data;
+    }
+
+    async function refresh() {
+      try {
+        const data = await request('/api/state');
+        if (!data.ok) throw new Error(data.error || '读取失败');
+        revision = data.revision;
+        $('state').value = JSON.stringify(data.state, null, 2);
+        show({connection:'connected', revision:data.revision, updatedAt:data.updatedAt, state:data.state});
+      } catch (error) { show({connection:'error', message:error.message}); }
+    }
+
+    $('login').addEventListener('click', async () => {
+      try {
+        const data = await request('/api/login', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({action:'login', password:$('password').value})
+        });
+        if (!data.ok) throw new Error(data.error || '登录失败');
+        token = data.token;
+        $('auth').value = '已授权（临时会话）';
+        $('password').value = '';
+        show({login:'success', expiresAt:new Date(data.expiresAt).toISOString()});
+      } catch (error) { $('auth').value='未登录'; show({login:'failed', message:error.message}); }
+    });
+
+    $('save').addEventListener('click', async () => {
+      try {
+        if (!token) throw new Error('请先登录。');
+        const state = JSON.parse($('state').value);
+        const data = await request('/api/update', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({action:'update', token, expectedRevision:revision, state})
+        });
+        if (data.code === 'CONFLICT') {
+          revision = data.current.revision;
+          $('state').value = JSON.stringify(data.current.state, null, 2);
+          throw new Error('发生版本冲突，已载入云端最新资料。请确认后重新编辑及提交。');
+        }
+        if (!data.ok) throw new Error(data.error || '提交失败');
+        revision = data.revision;
+        show({save:'success', revision:data.revision, updatedAt:data.updatedAt});
+        await refresh();
+      } catch (error) { show({save:'failed', message:error.message}); }
+    });
+
+    $('api').addEventListener('change', () => { refresh(); if (pollHandle) clearInterval(pollHandle); pollHandle=setInterval(refresh,5000); });
+  </script>
+</body>
+</html>
