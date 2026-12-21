@@ -1,41 +1,81 @@
-# spatula-radio｜锅铲电台互动执行工作台
+# 锅铲电台 — 云端共享资料后端（第一阶段）
 
-这是《锅铲电台》营会的互动式执行网站，包含完整企划内容、章节导航、待办事项、讨论记录、成绩及团队画像、M3资源调度模拟，以及 Google Sheets 云端协作入口。
+本包只建立连接架构，不定义最终活动资料字段，也不修改现有 `index.html`。
 
-## GitHub Pages 发布
+## 架构
 
-本仓库采用 GitHub Pages，从 `main` 分支根目录发布。请将网站文件命名为 `index.html` 并放在仓库根目录。
+浏览器（GitHub Pages） → Cloudflare Worker → Google Apps Script → Google Sheets
 
-更新时直接用新版 `index.html` 覆盖旧版，再提交到 `main`。进入 Settings → Pages，确认 Branch=`main`、Folder=`/(root)`。
+- `CloudData`：一笔 JSON 状态、revision、更新时间。
+- `ActivityLog`：记录每次成功写入。
+- 任何人可读取；写入必须先通过统一密码取得 session token。
+- 更新必须携带 `expectedRevision`；版本不一致时返回 `CONFLICT`，不覆盖他人更新。
+- 前端之后以 5 秒间隔读取 `/api/state`。
 
-## Google Sheets 云端协作
+## A. 建立 Google Sheet 与 Apps Script
 
-网站使用 Google Identity Services + Google Sheets API。请按 `GOOGLE_SHEETS_SETUP.md` 完成：
+1. 新建一份专用 Google Sheet（建议不要放个人敏感资料）。
+2. 在该 Sheet 选择「扩展功能 → Apps Script」。
+3. 将 `Code.gs` 全部复制到编辑器并保存。
+4. 在 Apps Script「项目设置 → 脚本属性」新增：
+   - 名称：`INITIAL_EDIT_PASSWORD`
+   - 值：`6767`
+5. 回到编辑器，选择并运行 `setupBackend`，按提示授权。
+   - 此函数会把密码转换为 SHA-256，并删除临时明文脚本属性。
+   - 确认脚本属性出现 `EDIT_PASSWORD_SHA256`，且不再有 `INITIAL_EDIT_PASSWORD`。
+6. 选择「部署 → 新部署 → 网页应用」：
+   - 执行身份：我
+   - 谁有权访问：任何人
+   - 部署并复制 Web App URL（以 `/exec` 结尾）。
+7. Apps Script 项目保持私有；不要把 Sheet 的编辑权限公开给活动参与者。
 
-1. 建立共享 Google Sheet，工作表标签为 `CollabLog`。
-2. 启用 Google Sheets API。
-3. 建立 OAuth Web Client ID，并将 GitHub Pages origin 加入 Authorized JavaScript origins。
-4. 将 Client ID 与 Spreadsheet ID 填入网站 CLOUD SYNC 页面。
-5. 每位工委使用自己的 Google 账号授权，并对同一份 Sheet 拥有编辑权限。
+## B. 建立 Cloudflare Worker
 
-前端不需要 Client Secret。切勿将 Client Secret、密码或访问令牌提交到 GitHub。
+1. 在 Cloudflare Dashboard 建立一个 Worker。
+2. 将 `worker.js` 内容贴入 Worker 编辑器并部署。
+3. 在 Worker 的 Settings → Variables and Secrets 添加：
+   - Secret `APPS_SCRIPT_URL`：上一步的 Apps Script `/exec` URL。
+   - Variable `ALLOWED_ORIGIN`：GitHub Pages 的网页来源（origin），例如 `https://你的用户名.github.io`。不要在这里加具体 HTML 路径。
+4. Worker 的 API 地址会是：
+   - `GET https://你的-worker域名/api/state`
+   - `POST https://你的-worker域名/api/login`
+   - `POST https://你的-worker域名/api/update`
 
-## 本机预览
+## C. API 格式
 
-建议使用本机静态服务器，不要直接用 `file://` 测试 Google OAuth。例如：
+登录：
 
-```bash
-python -m http.server 8000
+```json
+{"action":"login","password":"6767"}
 ```
 
-然后访问 `http://localhost:8000`，并把该 origin 加入 OAuth Authorized JavaScript origins。
+成功返回 `token`。之后更新：
 
-## 文件
+```json
+{
+  "action":"update",
+  "token":"登录取得的token",
+  "expectedRevision":0,
+  "state":{"test":"hello"}
+}
+```
 
-- `index.html`：网站主文件。
-- `GOOGLE_SHEETS_SETUP.md`：Google Sheets 与 OAuth 完整设置说明。
-- `.nojekyll`：GitHub Pages 静态发布辅助文件。
+读取：`GET /api/state`，返回 `state`、`revision`、`updatedAt`。
 
-## 注意
+若版本已被其他设备更新，会返回 `code: "CONFLICT"` 及最新 `current` 状态。前端应先载入最新状态，再让编辑者重新应用更改；不要自动强制覆盖。
 
-网站可公开访问；Google Sheet 请只分享给工委账号，不要设置成任何人都可编辑。同步采用追加式事件记录，不是实时数据库；多人同时修改同一事项时，以最后写入的事件为准。建议重要待办指定单一负责人，并定期导出 JSON 备份。
+## D. 连接验收（接入现有 HTML 之前）
+
+- 两台不同设备打开同一测试页面，均可读取同一份初始资料。
+- 未登录直接写入必须失败。
+- 错误密码不能取得 token；正确密码可以取得 token。
+- 设备 A 更新后，设备 B 最迟约 5 秒内读到新 revision。
+- 两台设备基于相同 revision 同时提交时，只允许一个成功，另一个收到 `CONFLICT`。
+- 浏览器开发者工具中不应出现密码、Apps Script URL 或 Google 私密凭证。
+
+## 重要说明
+
+- `6767` 是目前的临时共享密码，属于低强度密码；上线前建议更换为更长的随机密码。
+- 统一密码只能提供基本编辑门槛，不等于个人身份认证。知道密码的人都能编辑。
+- 本阶段没有建立正式数据结构，也没有接入现有页面。待活动资料审核完成后，再设计字段和页面存储适配层。
+- Apps Script / Worker 部署后必须实际做跨设备测试；不要在未验收前把系统视为已上线。
