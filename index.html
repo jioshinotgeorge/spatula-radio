@@ -423,6 +423,168 @@ input[type=number]{font-variant-numeric:tabular-nums}
 @media(max-width:420px){.m5-grid{grid-template-columns:1fr}.m5-toolbar .field{max-width:none}}
 
 </style>
+
+<style>
+/* WIDE LANDSCAPE CONSOLE — optimized for 16:9 desktop displays */
+@media (min-width: 1100px) {
+  .wrap { max-width: 1740px; padding-inline: 30px; }
+  main { padding-block: 24px 54px; }
+  .facts { margin-block: 16px 20px; }
+  .roster-group-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .roster-panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+  .roster-half { padding:12px; }
+  .roster-half-head,.roster-table-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .roster-half-head { margin-bottom:9px; }
+  .roster-half-head h3 { margin:2px 0 0; }
+  .roster-table-wrap { overflow:visible; }
+  .roster-table { min-width:0; table-layout:fixed; font-size:12px; }
+  .roster-table th,.roster-table td { padding:6px 7px; }
+  .roster-table th:nth-child(1) { width:58px; }
+  .roster-table th:nth-child(2) { width:42%; }
+  .roster-table th:nth-child(3) { width:20%; }
+  .roster-table th:nth-child(4) { width:28%; }
+  .roster-table .field { padding:6px 7px; font-size:12px; }
+  .roster-table .select { min-width:0; }
+  .roster-actions { margin-top:14px; }
+  .rules-transition-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:stretch; }
+  .rules-transition-grid .branch-card { padding:12px; min-width:0; }
+  .rules-transition-grid .branch-path { grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr); gap:5px; }
+  .rules-transition-grid .branch-option { padding:8px; min-width:0; }
+  .rules-transition-grid .branch-option b { font-size:13px; }
+  .rules-transition-grid .branch-option .small { font-size:11px; line-height:1.45; }
+  .rules-transition-grid .actions { align-items:flex-start; }
+  .rules-followup-grid { display:grid; grid-template-columns:minmax(280px,1fr) minmax(0,2fr); gap:14px; margin-top:14px; }
+  .rules-followup-grid .card { margin:0; }
+}
+.roster-table-heading { margin:22px 0 10px; }
+.roster-table-heading h2 { margin:3px 0 0; }
+.roster-group-card .role-map { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.roster-group-card .role-map>div { padding:7px; }
+.roster-group-card .role-map b { font-size:12px; }
+.roster-group-card .role-map span { display:block; overflow-wrap:anywhere; }
+.rules-transition-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.rules-followup-grid { display:grid; grid-template-columns:minmax(280px,1fr) minmax(0,2fr); gap:14px; margin-top:14px; }
+.rules-followup-grid h3 { margin:2px 0 6px; }
+
+/* M5 clockwise 16-seat ring. Seat 01 is the leader and occupies the first top-left slot. */
+.m5-page-head { margin-top:10px; margin-bottom:12px; }
+.m5-ring {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-rows:minmax(220px,auto) minmax(220px,auto) minmax(220px,auto) minmax(220px,auto);
+  gap:10px;
+  align-items:stretch;
+  padding:12px;
+  border:2px solid #577b83;
+  border-radius:12px;
+  background:linear-gradient(145deg,#142c38,#0e202b);
+  box-shadow:inset 0 0 0 3px rgba(177,207,205,.08),inset 0 0 32px rgba(0,0,0,.16);
+}
+.m5-center { grid-column:2 / 6; grid-row:2 / 4; min-width:0; display:flex; flex-direction:column; justify-content:center; padding:clamp(16px,2vw,28px); border:2px solid #67929a; border-radius:10px; color:#eaf1e8; background:linear-gradient(140deg,#1a4251,#102b3a 70%,#203d45); box-shadow:inset 0 0 0 3px rgba(255,255,255,.045),0 8px 20px rgba(0,0,0,.18); }
+.m5-center-top { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#9fc9c7; }
+.m5-center-title { display:flex; align-items:center; justify-content:center; gap:16px; margin:8px 0 4px; }
+.m5-center-code { color:#e6c879; font:700 clamp(36px,4vw,62px)/1 var(--mono); letter-spacing:.08em; }
+.m5-center-title small { display:block; color:#9fc4c6; font:11px var(--mono); letter-spacing:.16em; }
+.m5-center-title h2 { margin:0; color:#f0e9d2; font-size:clamp(26px,3vw,42px); }
+.m5-nonscore { border:1px solid #c9ab65; border-radius:4px; padding:5px 10px; color:#e8ca83; font:600 12px var(--mono); white-space:nowrap; }
+.m5-center-copy { max-width:72ch; margin:4px auto 12px; text-align:center; color:#bfd0cf; font-size:12px; }
+.m5-faction-counts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:0 0 12px; }
+.m5-faction-counts>div { padding:7px 8px; text-align:center; border:1px solid #456c78; border-radius:6px; background:rgba(4,24,34,.36); }
+.m5-faction-counts b { display:block; color:#ebcd83; font:600 20px var(--mono); }
+.m5-faction-counts span { color:#b5cbca; font-size:11px; }
+.m5-control-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:10px; }
+.m5-branch-select { display:block; min-width:0; }
+.m5-branch-select small,.m5-outcome-row small { display:block; margin-bottom:4px; color:#9fc2c4; font:10px var(--mono); letter-spacing:.08em; }
+.m5-center .field { background:#0d2634; border-color:#527985; color:#eaf1e8; font-size:12px; }
+.m5-deal-button { min-height:39px; white-space:nowrap; padding-inline:18px; }
+.m5-center-foot { display:flex; justify-content:space-between; gap:10px; margin-top:8px; color:#a7c1c2; font-size:10px; }
+.m5-outcome-row { display:flex; align-items:end; justify-content:space-between; gap:12px; margin-top:10px; padding-top:9px; border-top:1px solid rgba(133,177,183,.25); }
+.m5-outcome-row label { width:min(260px,52%); }
+.m5-outcome-note { color:#a7bdbe; font-size:10px; }
+.m5-slot-1 { grid-column:1;grid-row:1; }.m5-slot-2 { grid-column:2;grid-row:1; }.m5-slot-3 { grid-column:3;grid-row:1; }.m5-slot-4 { grid-column:4;grid-row:1; }.m5-slot-5 { grid-column:5;grid-row:1; }.m5-slot-6 { grid-column:6;grid-row:1; }
+.m5-slot-7 { grid-column:6;grid-row:2; }.m5-slot-8 { grid-column:6;grid-row:3; }
+.m5-slot-9 { grid-column:6;grid-row:4; }.m5-slot-10 { grid-column:5;grid-row:4; }.m5-slot-11 { grid-column:4;grid-row:4; }.m5-slot-12 { grid-column:3;grid-row:4; }.m5-slot-13 { grid-column:2;grid-row:4; }.m5-slot-14 { grid-column:1;grid-row:4; }
+.m5-slot-15 { grid-column:1;grid-row:3; }.m5-slot-16 { grid-column:1;grid-row:2; }
+.m5-slot { min-width:0; min-height:0; }
+.m5-card-shell { display:grid; grid-template-columns:minmax(0,1fr) 32px; gap:4px; height:100%; min-width:0; color:#eaf1e8; }
+.m5-card { display:flex; flex-direction:column; min-width:0; height:100%; padding:10px 9px 8px; border:1px solid #496d77; border-radius:7px; color:#eaf1e8; background:linear-gradient(155deg,#1b3540,#122a35); box-shadow:inset 0 1px rgba(255,255,255,.08),0 3px 9px rgba(0,0,0,.18); }
+.m5-card-shell.is-eliminated .m5-card { opacity:.56; filter:grayscale(.9); }
+.m5-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:5px; min-width:0; }
+.m5-name-block { min-width:0; display:flex; flex-direction:column; }
+.m5-name-block strong { color:#f0d28b; font-size:12px; line-height:1.35; overflow-wrap:anywhere; }
+.m5-name-block small { color:#98b3b8; font:9px var(--mono); margin-top:2px; }
+.m5-life { flex:none; padding:2px 5px; border:1px solid #6a8a82; border-radius:3px; font:9px var(--mono); white-space:nowrap; }
+.m5-life.is-alive { color:#9fdbac; border-color:#54856b; background:rgba(57,113,76,.18); }
+.m5-life.is-dead { color:#f0a49b; border-color:#a2605b; background:rgba(127,49,45,.22); }
+.m5-player-meta { display:flex; flex-direction:column; gap:1px; margin-top:5px; }
+.m5-identity { color:#f0d49a; font-size:13px; font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
+.m5-role { color:#b1c4c2; font-size:10px; line-height:1.3; }
+.m5-utility-row { display:flex; align-items:stretch; gap:4px; margin-top:6px; min-height:29px; }
+.m5-utility { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:3px; padding:4px 5px; border:1px solid #657d7d; border-radius:4px; background:#29434b; color:#dfe9df; font-size:9px; line-height:1.15; }
+.m5-utility b { color:#f0d28b; font:600 9px var(--mono); }
+.m5-utility small { flex-basis:100%; color:#a9bcbc; font-size:8px; }
+.m5-utility.is-off,.m5-utility:disabled { color:#829194; background:#23353b; border-color:#3d555b; opacity:.46; }
+.m5-guard { border-color:#7d967d; }
+.m5-utility-spacer { flex:1; }
+.m5-hp-head { display:flex; justify-content:space-between; align-items:center; margin-top:7px; color:#b8cbca; font:9px var(--mono); }
+.m5-hp-head b { color:#f0d28b; font-size:11px; }
+.m5-hp-track { height:6px; margin:4px 0 7px; border-radius:10px; overflow:hidden; background:#364950; box-shadow:inset 0 1px 2px #0006; }
+.m5-hp-track i { display:block; height:100%; border-radius:10px; background:linear-gradient(90deg,#5caa83,#d4bb6b); transition:width .2s ease; }
+.m5-skill { width:100%; display:flex; align-items:center; gap:6px; min-width:0; margin-top:1px; padding:7px 6px; text-align:left; border:1px solid #4e6c70; border-radius:6px; background:#233e47; color:#e8eee5; }
+.m5-skill-icon { flex:none; display:grid; place-items:center; width:29px; height:29px; border:1px solid #698b8a; border-radius:5px; color:#e7c87d; background:#314d53; font-size:17px; }
+.m5-skill-copy { min-width:0; flex:1; display:flex; flex-direction:column; line-height:1.25; }
+.m5-skill-copy strong { font-size:10px; color:#f0d697; }
+.m5-skill-copy small { margin-top:2px; color:#b5c9c7; font-size:8px; line-height:1.3; }
+.m5-skill-copy em { margin-top:3px; color:#9dd1b1; font:8px var(--mono); font-style:normal; }
+.m5-skill-state { flex:none; color:#9ed5ae; font:8px var(--mono); }
+.m5-skill.is-cooldown { filter:grayscale(1); opacity:.46; }
+.m5-skill.is-cooldown .m5-skill-icon { color:#a0a6a5; }
+.m5-skill.is-next-turn { opacity:.62; border-style:dashed; }
+.m5-skill.is-next-turn .m5-skill-icon { opacity:.56; }
+.m5-skill:disabled { cursor:default; }
+.m5-buff-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin-top:auto; padding-top:7px; }
+.m5-buff { min-width:0; padding:5px 2px; border:1px solid #4b6066; border-radius:4px; background:#25383f; color:#829496; font-size:8px; line-height:1.2; }
+.m5-buff.is-active { border-color:#b3a36c; background:#5d583c; color:#fff0b9; box-shadow:0 0 8px rgba(221,195,115,.12); }
+.m5-buff:disabled { cursor:default; }
+.m5-hp-tools { display:flex; flex-direction:column; gap:4px; }
+.m5-hp-tools button { padding:4px 1px; border:1px solid #5a7780; border-radius:4px; background:linear-gradient(180deg,#294a56,#1b3542); color:#d7e4de; font:9px var(--mono); }
+.m5-hp-tools button:disabled { opacity:.25; }
+.m5-legend { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-top:8px; padding-inline:4px; color:var(--muted); font-size:10px; }
+.m5-legend span { display:inline-flex; align-items:center; gap:5px; }
+.m5-legend i { width:9px;height:9px;display:inline-block;border-radius:2px; }
+.legend-light { background:#d7bf7f; }.legend-gray { background:#6f7e7e; }.legend-half { background:#8fb5b0;opacity:.55; }
+
+@media (max-width: 1250px) and (min-width: 761px) {
+  .wrap { max-width:100%; padding-inline:20px; }
+  .m5-ring { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:auto; }
+  .m5-center { grid-column:1 / -1; grid-row:1; }
+  .m5-slot { grid-column:auto!important;grid-row:auto!important; }
+  .m5-slot .m5-card-shell { min-height:220px; }
+  .rules-transition-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .roster-panels { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  .roster-group-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .roster-group-card .role-map { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .roster-panels { display:grid; grid-template-columns:1fr; gap:10px; }
+  .roster-table-wrap { overflow:auto; }
+  .roster-table { min-width:640px; }
+  .rules-transition-grid,.rules-followup-grid { grid-template-columns:1fr; }
+  .m5-ring { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:8px; }
+  .m5-center { grid-column:1 / -1; grid-row:1; padding:14px; }
+  .m5-slot { grid-column:auto!important;grid-row:auto!important; }
+  .m5-slot .m5-card-shell { min-height:232px; }
+  .m5-control-row { grid-template-columns:1fr; }
+  .m5-deal-button { width:100%; }
+  .m5-center-foot { flex-direction:column; gap:3px; }
+  .m5-outcome-row { align-items:stretch; flex-direction:column; }
+  .m5-outcome-row label { width:100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .m5-hp-track i { transition:none; }
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#app">跳到主要内容</a>
@@ -805,20 +967,23 @@ function renderHome() {
   <div class="notice warn" style="margin-top:16px"><strong>当前阶段范围</strong>本版本集中管理分组／岗位、六章计分、M5 阵营人物状态及动态规则；详细任务执行资料仍以审核中的执行手册为准，不会自动生成尚未确认的任务内容。</div>`;
 }
 function renderTeams() {
-  const rows=cloudState.roster.participants.slice().sort((a,b)=>a.participantId.localeCompare(b.participantId)).map(p=>`<tr>
-    <td class="mono"><b>${esc(p.participantId)}</b></td>
+  const participants=cloudState.roster.participants.slice().sort((a,b)=>a.participantId.localeCompare(b.participantId));
+  const makeRows=list=>list.map(p=>`<tr>
+    <td class="mono roster-id"><b>${esc(p.participantId)}</b></td>
     <td><input class="field" maxlength="24" data-roster-label="${esc(p.participantId)}" value="${esc(p.displayLabel)}" ${isEditor()?'':'disabled'}></td>
     <td><select class="field select" data-roster-group="${esc(p.participantId)}" ${isEditor()?'':'disabled'}>${GROUP_IDS.map(g=>`<option value="${g}" ${p.groupId===g?'selected':''}>${g}组</option>`).join('')}</select></td>
     <td><select class="field select" data-roster-role="${esc(p.participantId)}" ${isEditor()?'':'disabled'}><option value="">尚未分配</option>${ROLE_DEFS.map(r=>`<option value="${r.code}" ${p.fixedRole===r.code?'selected':''}>${r.label}</option>`).join('')}</select></td>
   </tr>`).join('');
-  const summary=GROUP_IDS.map(g=>{const people=cloudState.roster.participants.filter(p=>p.groupId===g);const complete=ROLE_DEFS.every(r=>people.some(p=>p.fixedRole===r.code));return `<div class="card"><div class="section-head"><span class="group-tag">${g} GROUP</span>${statusPill(complete?'complete':'pending')}</div><div class="stat">${people.length}<span class="muted small"> / 4 人</span></div><div class="role-map" style="margin-top:9px">${ROLE_DEFS.map(r=>{const p=people.find(x=>x.fixedRole===r.code);return `<div><b>${r.label}</b><span class="small muted">${p?esc(p.displayLabel):'待分配'}</span></div>`;}).join('')}</div></div>`;}).join('');
+  const summary=GROUP_IDS.map(g=>{const people=cloudState.roster.participants.filter(p=>p.groupId===g);const complete=ROLE_DEFS.every(r=>people.some(p=>p.fixedRole===r.code));return `<div class="card roster-group-card"><div class="section-head"><span class="group-tag">${g} GROUP</span>${statusPill(complete?'complete':'pending')}</div><div class="stat">${people.length}<span class="muted small"> / 4 人</span></div><div class="role-map" style="margin-top:9px">${ROLE_DEFS.map(r=>{const p=people.find(x=>x.fixedRole===r.code);return `<div><b>${r.label}</b><span class="small muted">${p?esc(p.displayLabel):'待分配'}</span></div>`;}).join('')}</div></div>`;}).join('');
+  const left=participants.slice(0,8), right=participants.slice(8,16);
+  const half=(list,label)=>`<section class="card roster-half"><div class="roster-half-head"><div><div class="eyebrow">${label}</div><h3>${list[0].participantId} — ${list[list.length-1].participantId}</h3></div><span class="pill">${list.length} SLOTS</span></div><div class="tw roster-table-wrap"><table class="roster-table"><thead><tr><th>编号</th><th>显示标签／活动昵称</th><th>组别</th><th>固定岗位</th></tr></thead><tbody>${makeRows(list)}</tbody></table></div></section>`;
   return `<div class="eyebrow">ROSTER & FIXED ROLES</div><div class="section-head"><div><h1>分组与岗位</h1><p class="muted">16 个匿名营员编号，固定分为 A–D 四组，每组 4 人；每组各有主持人、制作人、情报员、场务员。</p></div>${isEditor()?'<span class="pill ok">编辑模式</span>':'<span class="pill neutral">只读模式</span>'}</div>
   <div class="notice warn" style="margin:14px 0"><strong>隐私提醒</strong>显示标签请使用 P01–P16 或活动昵称，不要填写真实全名、电话或其他个人敏感资料。初始 P01–P04 等是匿名占位槽，不代表实际成员已经分组。</div>
-  <div class="grid g2">${summary}</div>
-  <h2>营员编组与岗位分配</h2>
-  <div class="tw"><table><thead><tr><th>编号</th><th>显示标签／活动昵称</th><th>组别</th><th>固定岗位</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="muted small" style="margin-top:8px">M1 对应：情报员＝Observer、主持人＝Communicator、制作人＝Builder、场务员＝Coordinator。M4 对应：主持人＝Interviewer、场务员＝Co-host、情报员＝Note-taker、制作人＝Producer。M5 阵营身份与固定岗位独立分配。</p>
-  <div class="actions"><button class="btn alt" data-action="randomize-roster" ${isEditor()?'':'disabled'}>随机分配分组与岗位</button><button class="btn accent" data-action="save-roster" ${isEditor()?'':'disabled'}>保存分组与岗位</button><span class="muted small">必须保持每组正好 4 人；同组岗位不可重复。随机分配会自动保存并重置尚未开始的 M5 身份。</span></div>`;
+  <div class="roster-group-summary">${summary}</div>
+  <div class="roster-table-heading"><div><div class="eyebrow">PARTICIPANT REGISTER</div><h2>营员编组与岗位分配</h2></div><span class="muted small">左侧 P01–P08 · 右侧 P09–P16</span></div>
+  <div class="roster-panels">${half(left,'REGISTER · 01–08')}${half(right,'REGISTER · 09–16')}</div>
+  <p class="muted small" style="margin-top:10px">M1 对应：情报员＝Observer、主持人＝Communicator、制作人＝Builder、场务员＝Coordinator。M4 对应：主持人＝Interviewer、场务员＝Co-host、情报员＝Note-taker、制作人＝Producer。M5 阵营身份与固定岗位独立分配。</p>
+  <div class="actions roster-actions"><button class="btn alt" data-action="randomize-roster" ${isEditor()?'':'disabled'}>随机分配分组与岗位</button><button class="btn accent" data-action="save-roster" ${isEditor()?'':'disabled'}>保存分组与岗位</button><span class="muted small">随机分配后自动保存；每组正好 4 人，且岗位不可重复。</span></div>`;
 }
 function scoreDef(chapterId) { return cloudState.scores.rubrics[chapterId]; }
 function groupScore(chapterId, groupId) { return cloudState.scores.entries[chapterId].groups[groupId]; }
@@ -876,23 +1041,69 @@ function renderScores() {
 }
 
 function identityLabel(identity){return ({LEADER:'主公／主播',BACKSTAGE:'幕后',BLACKFAN:'黑粉',SPY:'坤粉／间谍'})[identity]||'身份未分配';}
-function m5SkillForRole(code){return ({HOST:{name:'干扰 · Disrupt',icon:'radio-tower'},PRODUCER:{name:'追打 · Follow-up',icon:'hammer'},INFO:{name:'再动 · Second Signal',icon:'eye'},FLOOR:{name:'守护 · Protection',icon:'shield-check'}})[code]||{name:'未分配技能',icon:'circle-help'};}
+function m5SkillForRole(code){return ({HOST:{name:'干扰 · Disrupt',icon:'radio-tower',description:'范围内敌对玩家弃牌，只保留一张。'},PRODUCER:{name:'追打 · Follow-up',icon:'hammer',description:'发动后紧接普通攻击，该次攻击额外 +1 伤害。'},INFO:{name:'再动 · Second Signal',icon:'eye',description:'立即获得一张闪避卡及额外一个动作。'},FLOOR:{name:'守护 · Protection',icon:'shield-check',description:'指定其他玩家；其下一次受伤由场务员代承。'}})[code]||{name:'未分配技能',icon:'circle-help',description:'先完成固定岗位分配。'};}
 function renderM5Panel(){
-  const m5=cloudState.modules.m5; const locked=cloudState.transitions.M4_TO_M5.status==='locked';
+  const m5=cloudState.modules.m5;
+  const locked=cloudState.transitions.M4_TO_M5.status==='locked';
   const branchValue=locked?(cloudState.transitions.M4_TO_M5.passed?'M4_PASS':'M4_FAIL'):(m5.selectedBranch||'M4_PASS');
   const counts={LEADER:0,BACKSTAGE:0,BLACKFAN:0,SPY:0};
   Object.values(m5.players).forEach(p=>{if(p.identity)counts[p.identity]++;});
-  const cards=GROUP_IDS.map(g=>`<section><div class="section-head" style="margin:16px 0 8px"><h3>${g} GROUP</h3><span class="pill">${cloudState.roster.groups[g].memberIds.length} PLAYERS</span></div><div class="m5-grid">${cloudState.roster.groups[g].memberIds.map(pid=>{
-    const participant=cloudState.roster.participants.find(p=>p.participantId===pid);const player=m5.players[pid];const role=ROLE_DEFS.find(r=>r.code===participant.fixedRole);const skill=m5SkillForRole(participant.fixedRole);const maxHp=role?role.hp:0;const hp=player.currentHp;const pct=maxHp?Math.max(0,Math.min(100,hp/maxHp*100)):0;
-    const effects=[['PROTECTED','PROTECTED'],['EVADING','EVADING'],['DEFENDING','DEFENDING']];
-    return `<article class="m5-card ${player.eliminated?'eliminated':''}"><div class="m5-card-head"><span class="m5-id">${pid}</span><span class="pill ${player.eliminated?'bad':'ok'}">${player.eliminated?'ELIMINATED':'ACTIVE'}</span></div><div class="m5-identity">${esc(identityLabel(player.identity))}</div><div class="m5-role">${esc(participant.displayLabel)} · ${role?esc(role.label):'岗位未分配'}</div><div class="m5-hp-row"><span>CURRENT HP</span><b>${m5.status==='not_assigned'?'—':hp+' / '+maxHp}</b></div><div class="m5-hp-bar"><i style="width:${pct}%"></i></div><div class="m5-skill ${player.skillStatus==='cooldown'?'cooldown':''}"><span class="m5-skill-icon">${skill.icon==='radio-tower'?'◉':skill.icon==='hammer'?'⚒':skill.icon==='eye'?'◎':'◇'}</span><span style="flex:1"><b>${esc(skill.name)}</b><small>${player.skillStatus==='cooldown'?'COOLDOWN · 冷却中':'READY · 可使用'}</small></span></div><div class="m5-effect-list">${player.activeEffects.length?player.activeEffects.map(e=>`<span class="m5-effect">${e}</span>`).join(''):'<span class="pill">NO ACTIVE EFFECT</span>'}</div><div class="m5-actions"><button data-action="m5-hp" data-player="${pid}" data-delta="-1" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}>HP −</button><button data-action="m5-hp" data-player="${pid}" data-delta="1" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}>HP +</button><button data-action="m5-skill" data-player="${pid}" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}>${player.skillStatus==='cooldown'?'解除冷却':'设为冷却'}</button></div><div class="m5-actions">${effects.map(([code,label])=>`<button data-action="m5-effect" data-player="${pid}" data-effect="${code}" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}>${player.activeEffects.includes(code)?'移除':'+'} ${label}</button>`).join('')}</div><div class="m5-actions"><button data-action="m5-last-signal" data-player="${pid}" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}>最后讯号：${player.lastSignalUsed?'已使用':'未使用'}</button></div><div class="m5-role" style="margin-top:7px">守护成功：${player.protectionUses}/2</div></article>`;
-  }).join('')}</div></section>`).join('');
-  return `<div class="section-head" style="margin-top:14px"><div><div class="eyebrow">FACTION & PLAYER STATUS</div><h2 style="margin:4px 0">M5 人物状态管理</h2><p class="muted small">身份与固定岗位独立；16 张人物卡共享 HP、技能冷却及激活效果。</p></div><span class="pill ${m5.status==='not_assigned'?'warn':'ok'}">${m5.status==='not_assigned'?'身份未分配':'身份已分配'}</span></div>
-  <div class="m5-toolbar"><div><label class="label">M4 结算配置</label><select class="field" id="m5BranchSelect" ${locked||!isEditor()?'disabled':''}><option value="M4_PASS" ${branchValue==='M4_PASS'?'selected':''}>M4 达标：幕后 5 · 黑粉 8 · 间谍 2</option><option value="M4_FAIL" ${branchValue==='M4_FAIL'?'selected':''}>M4 未达标：幕后 4 · 黑粉 8 · 间谍 3</option></select></div><button class="btn accent" data-action="m5-randomize" ${isEditor()?'':'disabled'}>随机抽选主公并分配身份</button><div class="small muted">${locked?'已依照锁定的 M4 结果分配。': 'M4 尚未锁定时可选择测试配置；正式运行应使用已锁定分支。'}</div></div>
-  <div class="grid g2" style="margin-top:12px"><div class="card"><b>阵营人数</b><div class="role-map" style="margin-top:8px"><div><b>主公</b><span>${counts.LEADER}/1</span></div><div><b>幕后</b><span>${counts.BACKSTAGE}/${branchValue==='M4_FAIL'?4:5}</span></div><div><b>黑粉</b><span>${counts.BLACKFAN}/8</span></div><div><b>坤粉</b><span>${counts.SPY}/${branchValue==='M4_FAIL'?3:2}</span></div></div></div><div class="card"><b>游戏结果</b><select class="field" data-action="m5-outcome" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'} style="margin-top:8px"><option value="pending" ${m5.outcome==='pending'?'selected':''}>尚未结算</option><option value="radio" ${m5.outcome==='radio'?'selected':''}>电台阵营胜利</option><option value="blackfan" ${m5.outcome==='blackfan'?'selected':''}>黑粉阵营胜利</option><option value="spy" ${m5.outcome==='spy'?'selected':''}>坤粉／间谍胜利</option></select><p class="muted small" style="margin-top:6px">此结果仅记录 M5 游戏结局，不产生团队分数。</p></div></div>
-  ${cards}<p class="footer-note">技能冷却依照完整回合记录；效果标签用于现场状态登记。HP 调整为工作人员记录工具，正式淘汰与复活仍应遵守 M5 游戏规则。</p>`;
+  const branchLabel=branchValue==='M4_FAIL'?'M4 未达标':'M4 达标';
+  const identityLabelText=identity=>identityLabel(identity);
+  const slotIds=Object.keys(m5.players);
+  const cardFor=(pid,index)=>{
+    const participant=cloudState.roster.participants.find(p=>p.participantId===pid);
+    const player=m5.players[pid];
+    const role=ROLE_DEFS.find(r=>r.code===participant?.fixedRole);
+    const skill=m5SkillForRole(participant?.fixedRole);
+    const maxHp=role?role.hp:0;
+    const hp=player.currentHp;
+    const pct=maxHp?Math.max(0,Math.min(100,hp/maxHp*100)):0;
+    const skillStatus=player.skillStatus||'ready';
+    const skillLabel=skillStatus==='cooldown'?'冷却中 · 本回合不可用':skillStatus==='next_turn'?'下回合恢复 · 半待命':'可使用 · READY';
+    const effects=[['DEFENDING','防守中'],['EVADING','闪避中'],['PROTECTED','被守护']];
+    const blackfan=player.identity==='BLACKFAN';
+    const signalDisabled=!isEditor()||m5.status==='not_assigned'||blackfan||!player.eliminated||player.lastSignalUsed;
+    const guardian=participant?.fixedRole==='FLOOR';
+    const guardLeft=Math.max(0,2-(player.protectionUses||0));
+    return `<div class="m5-slot m5-slot-${index+1}">
+      <article class="m5-card-shell ${player.eliminated?'is-eliminated':''}">
+        <div class="m5-card">
+          <div class="m5-card-head"><div class="m5-name-block"><strong>${esc(participant?.displayLabel||pid)}</strong><small>${pid} · POSITION ${String(index+1).padStart(2,'0')}</small></div><span class="m5-life ${player.eliminated?'is-dead':'is-alive'}">${player.eliminated?'淘汰':'存活'}</span></div>
+          <div class="m5-player-meta"><div class="m5-identity">${esc(identityLabelText(player.identity))}</div><div class="m5-role">${role?esc(role.label):'岗位未分配'}</div></div>
+          <div class="m5-utility-row">
+            <button class="m5-utility ${player.lastSignalUsed?'is-off':''}" data-action="m5-last-signal" data-player="${pid}" ${signalDisabled?'disabled':''} title="最后讯号：仅限已淘汰且非黑粉玩家，每人一次">最后讯号 <b>${player.lastSignalUsed?'已使用':'未使用'}</b>${blackfan?'<small>黑粉不可用</small>':''}</button>
+            ${guardian?`<button class="m5-utility m5-guard" data-action="m5-protection" data-player="${pid}" ${!isEditor()||m5.status==='not_assigned'||guardLeft<=0?'disabled':''} title="每场最多成功守护两次；每记录一次成功，剩余次数减一">守护成功 <b>${guardLeft}/2</b><small>记录一次 −1</small></button>`:`<span class="m5-utility-spacer"></span>`}
+          </div>
+          <div class="m5-hp-head"><span>CURRENT HP</span><b>${m5.status==='not_assigned'?'—':hp+' / '+maxHp}</b></div>
+          <div class="m5-hp-track"><i style="width:${pct}%"></i></div>
+          <button class="m5-skill ${skillStatus==='cooldown'?'is-cooldown':skillStatus==='next_turn'?'is-next-turn':''}" data-action="m5-skill" data-player="${pid}" ${!isEditor()||m5.status==='not_assigned'?'disabled':''} title="点击循环：可使用 → 冷却中（灰色）→ 下回合恢复（半透明）→ 可使用">
+            <span class="m5-skill-icon" aria-hidden="true">${skill.icon==='radio-tower'?'◉':skill.icon==='hammer'?'⚒':skill.icon==='eye'?'◎': '◇'}</span>
+            <span class="m5-skill-copy"><strong>${esc(skill.name)}</strong><small>${esc(skill.description||'技能状态由工作人员记录。')}</small><em>${skillLabel}</em></span>
+            <span class="m5-skill-state">${skillStatus==='cooldown'?'COOL':skillStatus==='next_turn'?'NEXT':'READY'}</span>
+          </button>
+          <div class="m5-buff-row">${effects.map(([code,label])=>`<button class="m5-buff ${player.activeEffects.includes(code)?'is-active':'is-inactive'}" data-action="m5-effect" data-player="${pid}" data-effect="${code}" ${!isEditor()||m5.status==='not_assigned'?'disabled':''}>${label}</button>`).join('')}</div>
+        </div>
+        <div class="m5-hp-tools"><button data-action="m5-hp" data-player="${pid}" data-delta="1" ${!isEditor()||m5.status==='not_assigned'||player.eliminated&&hp>=maxHp?'disabled':''} title="增加 1 HP">HP +</button><button data-action="m5-hp" data-player="${pid}" data-delta="-1" ${!isEditor()||m5.status==='not_assigned'||hp<=0?'disabled':''} title="减少 1 HP">HP −</button></div>
+      </article>
+    </div>`;
+  };
+  const cards=slotIds.map((pid,index)=>cardFor(pid,index)).join('');
+  const central=`<section class="m5-center">
+    <div class="m5-center-top"><span class="eyebrow">FACTION CONTROL · NON-SCORING MODULE</span><span class="pill ${m5.status==='not_assigned'?'warn':'ok'}">${m5.status==='not_assigned'?'待分配身份':m5.status==='in_progress'?'游戏进行中':'身份已分配'}</span></div>
+    <div class="m5-center-title"><span class="m5-center-code">M5</span><div><small>当前模块</small><h2>来人护驾</h2></div><span class="m5-nonscore">不计分</span></div>
+    <p class="m5-center-copy">从四位主持人中抽出一位成为主公，固定在 1 号位；其余 15 人随机排序并分配阵营身份。</p>
+    <div class="m5-faction-counts">
+      <div><b>${counts.LEADER}/1</b><span>主公</span></div><div><b>${counts.BACKSTAGE}/${branchValue==='M4_FAIL'?4:5}</b><span>幕后</span></div><div><b>${counts.BLACKFAN}/8</b><span>黑粉</span></div><div><b>${counts.SPY}/${branchValue==='M4_FAIL'?3:2}</b><span>坤粉</span></div>
+    </div>
+    <div class="m5-control-row"><label class="m5-branch-select"><small>M4 结算依据</small><select class="field" id="m5BranchSelect" ${locked||!isEditor()?'disabled':''}><option value="M4_PASS" ${branchValue==='M4_PASS'?'selected':''}>M4 达标 · 幕后 5 / 黑粉 8 / 坤粉 2</option><option value="M4_FAIL" ${branchValue==='M4_FAIL'?'selected':''}>M4 未达标 · 幕后 4 / 黑粉 8 / 坤粉 3</option></select></label><button class="btn accent m5-deal-button" data-action="m5-randomize" ${isEditor()?'':'disabled'}>随机分配 16 人身份</button></div>
+    <div class="m5-center-foot"><span>${locked?'阵营人数依据已锁定的 M4 结算。':branchLabel+' 配置；正式运行建议使用已锁定的 M4 结果。'}</span><span>${m5.assignedAt?'分配时间：'+esc(m5.assignedAt):'等待身份抽选'}</span></div>
+    <div class="m5-outcome-row"><label><small>M5 游戏结果</small><select class="field" data-action="m5-outcome" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}><option value="pending" ${m5.outcome==='pending'?'selected':''}>尚未结算</option><option value="radio" ${m5.outcome==='radio'?'selected':''}>电台阵营胜利</option><option value="blackfan" ${m5.outcome==='blackfan'?'selected':''}>黑粉阵营胜利</option><option value="spy" ${m5.outcome==='spy'?'selected':''}>坤粉／间谍胜利</option></select></label><span class="m5-outcome-note">胜负记录仅供现场管理，不产生团队分数。</span></div>
+  </section>`;
+  return `<div class="section-head m5-page-head"><div><div class="eyebrow">FACTION & PLAYER STATUS</div><h2 style="margin:4px 0">M5 人物状态管理</h2><p class="muted small">16 位玩家以顺时针编号排列；1 号位固定为主公，其余按随机顺序就位。</p></div><span class="pill ${m5.status==='not_assigned'?'warn':'ok'}">${m5.status==='not_assigned'?'身份未分配':'身份已分配'}</span></div>
+    <div class="m5-ring">${central}${cards}</div>
+    <div class="m5-legend"><span><i class="legend-light"></i>效果激活</span><span><i class="legend-gray"></i>冷却中</span><span><i class="legend-half"></i>下回合恢复</span><span class="muted">所有状态修改均会同步至云端。</span></div>`;
 }
-
 function transitionInfo() {
   return {
     M1_TO_M2:{pass:'回声确认频道',fail:'单线传讯',passText:'M2 口头交换档案时，每组可使用一次复述核对机会。',failText:'M2 档案交换期间，每次只能由一名成员发言。'},
@@ -918,9 +1129,11 @@ function renderRules() {
   const m6=chapterScoreSummary(cloudState,'M6');
   return `<div class="eyebrow">DYNAMIC BRANCH CONTROL</div><h1>动态规则</h1><p class="muted">只有四组完整录入、评分员复核，且相应评分口径已在云端确认后，才能锁定章节分支。锁定后不自动随评分变化。</p>
     <div class="notice warn" style="margin:14px 0"><strong>统一门槛</strong>四组平均分 ≥70（含 70）为达标；低于 70 为未达标。M5 不计团队分，也没有 M5→M6 动态规则。</div>
-    <div class="grid g2">${cards}</div>
-    <h2>M5 → M6</h2><div class="card"><div class="section-head"><b>M5 来人护驾</b><span class="pill neutral">无动态分支</span></div><p class="muted small">无论哪一阵营胜出，M5 结束后都回到共同目标；不会增加新限制或奖励。</p></div>
-    <h2>M6 最终广播</h2><div class="card"><div class="section-head"><b>M6 最后的频率</b>${statusPill(cloudState.scores.chapterResults.M6.status)}</div><p>${m6.complete?`四组平均 ${fmt(m6.average)}／100；${m6.average>=70?'达标':'未达标'}。`: `四组评分尚未完整，仍缺 ${m6.missing} 个评分项目。`} 每组自动获得基础 20 分，密室 30、剪辑 20、下厨 20、清洁 10 共 80 分。</p><div class="barline"><i style="width:${m6.complete?m6.average:20}%"></i></div>${cloudState.scores.chapterResults.M6.status==='locked'?`<p class="muted small">已锁定：${cloudState.scores.chapterResults.M6.passed?'达标结尾广播':'未达标结尾广播'}。</p>`:'<p class="muted small">评分全部录入并复核后，可在 M6 评分页锁定最终广播。</p>'}</div>
+    <div class="rules-transition-grid">${cards}</div>
+    <div class="rules-followup-grid">
+      <section class="card rules-m5-followup"><div class="eyebrow">M5 → M6</div><div class="section-head"><h3>M5 来人护驾</h3><span class="pill neutral">无动态分支</span></div><p class="muted small">无论哪一阵营胜出，M5 结束后都回到共同目标；不会增加新限制或奖励。</p></section>
+      <section class="card rules-m6-followup"><div class="eyebrow">FINAL TRANSMISSION</div><div class="section-head"><h3>M6 最终广播 · 最后的频率</h3>${statusPill(cloudState.scores.chapterResults.M6.status)}</div><p>${m6.complete?`四组平均 ${fmt(m6.average)}／100；${m6.average>=70?'达标':'未达标'}。`: `四组评分尚未完整，仍缺 ${m6.missing} 个评分项目。`} 每组自动获得基础 20 分，密室 30、剪辑 20、下厨 20、清洁 10 共 80 分。</p><div class="barline"><i style="width:${m6.complete?m6.average:20}%"></i></div>${cloudState.scores.chapterResults.M6.status==='locked'?`<p class="muted small">已锁定：${cloudState.scores.chapterResults.M6.passed?'达标结尾广播':'未达标结尾广播'}。</p>`:'<p class="muted small">评分全部录入并复核后，可在 M6 评分页锁定最终广播。</p>'}</section>
+    </div>
     <p class="footer-note">注意：共享编辑密码目前没有独立管理员等级。此版本可锁定章节结算，但不能由网页端单独解锁；若确需解锁，须通过后续管理员专用流程并保留审计记录。</p>`;
 }
 function collectRoster() {
@@ -1017,7 +1230,7 @@ async function randomizeM5(){
   const backstage=branch==='M4_PASS'?5:4;const spies=branch==='M4_PASS'?2:3;
   const identities=shuffleArray([...Array(backstage).fill('BACKSTAGE'),...Array(8).fill('BLACKFAN'),...Array(spies).fill('SPY')]);
   const assigned={};assigned[leader.participantId]='LEADER';others.forEach((p,i)=>assigned[p.participantId]=identities[i]);
-  const players={};participants.forEach(p=>{const role=ROLE_DEFS.find(r=>r.code===p.fixedRole);players[p.participantId]={identity:assigned[p.participantId],currentHp:role.hp,skillStatus:'ready',activeEffects:[],eliminated:false,lastSignalUsed:false,protectionUses:0};});
+  const players={};[leader,...others].forEach(p=>{const role=ROLE_DEFS.find(r=>r.code===p.fixedRole);players[p.participantId]={identity:assigned[p.participantId],currentHp:role.hp,skillStatus:'ready',activeEffects:[],eliminated:false,lastSignalUsed:false,protectionUses:0};});
   next.modules.m5={status:'assigned',selectedBranch:branch,assignedAt:new Date().toISOString(),assignedBy:actorLabel,outcome:'pending',players};
   await saveState(next,{note:'Randomized M5 leader and faction identities using '+branch,entityType:'m5_assignment',entityId:'all-players'});
 }
@@ -1168,9 +1381,10 @@ document.addEventListener('click', async event=>{
   }
   if(action==='m5-randomize'){await randomizeM5();return;}
   if(action==='m5-hp'){const id=actionEl.dataset.player;const delta=Number(actionEl.dataset.delta);await updateM5Player(id,p=>{p.currentHp+=delta;},'Adjusted M5 HP');return;}
-  if(action==='m5-skill'){const id=actionEl.dataset.player;await updateM5Player(id,p=>{p.skillStatus=p.skillStatus==='cooldown'?'ready':'cooldown';},'Changed M5 skill state');return;}
+  if(action==='m5-skill'){const id=actionEl.dataset.player;await updateM5Player(id,p=>{p.skillStatus=p.skillStatus==='ready'?'cooldown':p.skillStatus==='cooldown'?'next_turn':'ready';},'Changed M5 skill state');return;}
   if(action==='m5-effect'){const id=actionEl.dataset.player;const effect=actionEl.dataset.effect;await updateM5Player(id,p=>{p.activeEffects=p.activeEffects.includes(effect)?p.activeEffects.filter(x=>x!==effect):p.activeEffects.concat(effect);},'Changed M5 active effect');return;}
-  if(action==='m5-last-signal'){const id=actionEl.dataset.player;await updateM5Player(id,p=>{p.lastSignalUsed=!p.lastSignalUsed;},'Changed M5 last signal status');return;}
+  if(action==='m5-last-signal'){const id=actionEl.dataset.player;const participant=cloudState.roster.participants.find(p=>p.participantId===id);const player=cloudState.modules.m5.players[id];if(!participant||player?.identity==='BLACKFAN'||player?.lastSignalUsed||!player?.eliminated){return;}await updateM5Player(id,p=>{p.lastSignalUsed=true;},'Used M5 last signal');return;}
+  if(action==='m5-protection'){const id=actionEl.dataset.player;const participant=cloudState.roster.participants.find(p=>p.participantId===id);if(participant?.fixedRole!=='FLOOR')return;await updateM5Player(id,p=>{p.protectionUses=Math.min(2,(p.protectionUses||0)+1);},'Recorded M5 successful protection');return;}
   if(action==='lock-final-broadcast'){await lockFinalBroadcast();return;}
   if(action==='lock-transition'){await lockTransition(actionEl.dataset.key);return;}
 });
