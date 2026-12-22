@@ -422,6 +422,8 @@ input[type=number]{font-variant-numeric:tabular-nums}
 @media(max-width:900px){.m5-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.m5-grid{grid-template-columns:1fr}.m5-toolbar .field{max-width:none}}
 
+
+
 </style>
 
 <style>
@@ -583,6 +585,103 @@ input[type=number]{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce) {
   .m5-hp-track i { transition:none; }
 }
+/* M5 16:9 compact console: keep all sixteen seats visible at once. */
+@media (min-width:1251px) and (min-aspect-ratio:16/10) {
+  main:has(.m5-ring) { padding-top:12px; padding-bottom:24px; }
+  .m5-page-head { margin-top:2px; margin-bottom:8px; }
+  .m5-page-head h2 { font-size:20px; }
+  .m5-page-head p { margin-bottom:0; }
+  .m5-ring {
+    height:clamp(580px,calc(100svh - 250px),620px);
+    min-height:0;
+    grid-template-rows:repeat(4,minmax(0,1fr)) !important;
+    gap:7px;
+    padding:8px;
+  }
+  .m5-slot { min-height:0; height:100%; }
+  .m5-card-shell { height:100%; grid-template-columns:minmax(0,1fr) 30px; gap:3px; }
+  .m5-card { padding:6px 6px 5px; }
+  .m5-name-block strong { font-size:11px; line-height:1.2; }
+  .m5-name-block small { font-size:8px; margin-top:1px; }
+  .m5-life { font-size:8px; padding:1px 4px; }
+  .m5-player-meta { margin-top:3px; }
+  .m5-identity { font-size:11px; line-height:1.15; }
+  .m5-role { font-size:9px; line-height:1.15; }
+  .m5-utility-row { gap:3px; margin-top:4px; min-height:22px; }
+  .m5-utility { padding:2px 3px; font-size:8px; line-height:1.05; }
+  .m5-utility b { font-size:8px; }
+  .m5-utility small { font-size:7px; }
+  .m5-hp-head { margin-top:4px; font-size:8px; }
+  .m5-hp-head b { font-size:10px; }
+  .m5-hp-track { height:5px; margin:3px 0 5px; }
+  .m5-skill { gap:4px; padding:4px; min-height:34px; }
+  .m5-skill-icon { width:23px; height:23px; font-size:14px; }
+  .m5-skill-copy strong { font-size:9px; }
+  .m5-skill-copy small { font-size:7px; line-height:1.15; margin-top:1px; }
+  .m5-skill-copy em { font-size:7px; margin-top:1px; }
+  .m5-skill-state { font-size:7px; }
+  .m5-hp-tools button { min-height:23px; padding:2px 0; font-size:8px; line-height:1; }
+  .m5-effect-tools { gap:3px; }
+  .m5-effect-icon { width:29px; height:23px; }
+  .m5-effect-icon svg { width:17px; height:17px; }
+  .m5-center { padding:12px 16px; }
+  .m5-center-title { margin:4px 0 2px; gap:10px; }
+  .m5-center-code { font-size:42px; }
+  .m5-center-title h2 { font-size:27px; }
+  .m5-center-copy { margin:2px auto 7px; font-size:11px; }
+  .m5-faction-counts { gap:5px; margin-bottom:7px; }
+  .m5-faction-counts>div { padding:5px; }
+  .m5-faction-counts b { font-size:17px; }
+  .m5-faction-counts span { font-size:10px; }
+  .m5-control-row { gap:7px; }
+  .m5-deal-button { min-height:34px; padding-inline:12px; font-size:11px; }
+  .m5-center-foot { margin-top:5px; font-size:9px; }
+  .m5-outcome-row { margin-top:6px; padding-top:6px; }
+  .m5-outcome-row .field { padding:5px 7px; }
+  .m5-outcome-note { font-size:9px; }
+  .m5-legend { margin-top:5px; font-size:9px; gap:12px; }
+}
+
+/* Narrower desktop and tablet: retain a readable two-column player grid. */
+@media (min-width:761px) and (max-width:1250px) {
+  .m5-slot .m5-card-shell { min-height:205px; }
+}
+
+/* Player utility rail: HP controls followed by three icon-only effect toggles. */
+.m5-card-shell { grid-template-columns:minmax(0,1fr) 34px; }
+.m5-side-tools { display:flex; flex-direction:column; align-items:stretch; gap:5px; min-width:0; }
+.m5-hp-tools { display:flex; flex-direction:column; gap:3px; }
+.m5-hp-tools button { min-height:25px; padding:3px 1px; }
+.m5-effect-tools { display:flex; flex-direction:column; gap:3px; }
+.m5-effect-icon {
+  display:grid; place-items:center; width:34px; height:27px; padding:2px;
+  border:1px solid #4f6870; border-radius:5px; background:#263c45; color:#819397;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease;
+}
+.m5-effect-icon svg { width:20px; height:20px; display:block; }
+.m5-effect-icon.is-active { color:#fff0b9; border-color:#c3a76a; background:#665b38; box-shadow:0 0 8px rgba(221,195,115,.18); }
+.m5-effect-icon:disabled { opacity:.35; cursor:not-allowed; }
+.m5-effect-icon:focus-visible { outline:2px solid #d6ae66; outline-offset:1px; }
+.m5-buff-row { display:none; }
+@media (min-width:1251px) and (min-aspect-ratio:16/10) {
+  .m5-card-shell { grid-template-columns:minmax(0,1fr) 30px; }
+  .m5-side-tools { gap:3px; }
+  .m5-hp-tools { gap:2px; }
+  .m5-hp-tools button { min-height:22px; }
+  .m5-effect-tools { gap:2px; }
+  .m5-effect-icon { width:30px; height:22px; }
+  .m5-effect-icon svg { width:16px; height:16px; }
+}
+@media (max-width:760px) {
+  .m5-card-shell { grid-template-columns:minmax(0,1fr) 34px; }
+}
+
+
+.m5-skill-icon svg { width:19px; height:19px; display:block; }
+.m5-effect-icon.is-inactive { color:#829498; }
+.m5-effect-icon.is-active { color:#fff0b9; }
+
+
 </style>
 
 </head>
@@ -1041,7 +1140,19 @@ function renderScores() {
 }
 
 function identityLabel(identity){return ({LEADER:'主公／主播',BACKSTAGE:'幕后',BLACKFAN:'黑粉',SPY:'坤粉／间谍'})[identity]||'身份未分配';}
-function m5SkillForRole(code){return ({HOST:{name:'干扰 · Disrupt',icon:'radio-tower',description:'范围内敌对玩家弃牌，只保留一张。'},PRODUCER:{name:'追打 · Follow-up',icon:'hammer',description:'发动后紧接普通攻击，该次攻击额外 +1 伤害。'},INFO:{name:'再动 · Second Signal',icon:'eye',description:'立即获得一张闪避卡及额外一个动作。'},FLOOR:{name:'守护 · Protection',icon:'shield-check',description:'指定其他玩家；其下一次受伤由场务员代承。'}})[code]||{name:'未分配技能',icon:'circle-help',description:'先完成固定岗位分配。'};}
+function m5InlineIcon(name){
+  const paths={
+    'radio-tower':'<path d="M12 3v3M8 21l4-15 4 15M9.5 17h5M5 8a10 10 0 0 0 0 8M19 8a10 10 0 0 1 0 8M2.5 5a14 14 0 0 0 0 14M21.5 5a14 14 0 0 1 0 14"/>',
+    'fist':'<path d="M7 11V6.8a1.5 1.5 0 0 1 3 0V10 5.8a1.5 1.5 0 0 1 3 0V10 6.8a1.5 1.5 0 0 1 3 0V11l.8-1a1.7 1.7 0 0 1 3 1.1l-.5 5.2a5 5 0 0 1-5 4.7H10a5 5 0 0 1-4.6-3L3.7 14a1.8 1.8 0 0 1 3.3-1.5L8 14"/><path d="M7 11v2M10 10v2M13 10v2M16 11v2"/>',
+    'wing':'<path d="M3 19c7-1 11-7 15-15 0 5 1 8 3 10-5 0-8 1-11 5-2 0-4 0-7 0Z"/><path d="M7 17c3-2 6-5 9-9M11 17l5-5M15 17l4-4"/>',
+    'shield-check':'<path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>',
+    'defending':'<path d="M12 2.8 20 6v5c0 5-3.5 8.7-8 10.2C7.5 19.7 4 16 4 11V6l8-3.2Z"/><path d="M8 12h8"/>',
+    'evading':'<path d="M3 15c5 0 7-3 9-9 1 5 4 8 9 8-3 3-7 4-11 2-2-1-4-1-7-1Z"/><path d="M5 19c4-1 7-3 10-7"/>',
+    'protected':'<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.5-5 5.5-5 1.4 0 2.6.4 3.5 1.2"/><path d="m17 11 4 1.6v2.5c0 2.4-1.5 4-4 5-2.5-1-4-2.6-4-5v-2.5L17 11Z"/>'
+  };
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths['shield-check']}</svg>`;
+}
+function m5SkillForRole(code){return ({HOST:{name:'干扰 · Disrupt',icon:'radio-tower',description:'范围内敌对玩家弃牌，只保留一张。'},PRODUCER:{name:'追打 · Follow-up',icon:'fist',description:'发动后紧接普通攻击，该次攻击额外 +1 伤害。'},INFO:{name:'再动 · Second Signal',icon:'wing',description:'立即获得一张闪避卡及额外一个动作。'},FLOOR:{name:'守护 · Protection',icon:'shield-check',description:'指定其他玩家；其下一次受伤由场务员代承。'}})[code]||{name:'未分配技能',icon:'circle-help',description:'先完成固定岗位分配。'};}
 function renderM5Panel(){
   const m5=cloudState.modules.m5;
   const locked=cloudState.transitions.M4_TO_M5.status==='locked';
@@ -1061,7 +1172,7 @@ function renderM5Panel(){
     const pct=maxHp?Math.max(0,Math.min(100,hp/maxHp*100)):0;
     const skillStatus=player.skillStatus||'ready';
     const skillLabel=skillStatus==='cooldown'?'冷却中 · 本回合不可用':skillStatus==='next_turn'?'下回合恢复 · 半待命':'可使用 · READY';
-    const effects=[['DEFENDING','防守中'],['EVADING','闪避中'],['PROTECTED','被守护']];
+    const effects=[['DEFENDING','防守中','defending'],['EVADING','闪避中','evading'],['PROTECTED','被守护','protected']];
     const blackfan=player.identity==='BLACKFAN';
     const signalDisabled=!isEditor()||m5.status==='not_assigned'||blackfan||!player.eliminated||player.lastSignalUsed;
     const guardian=participant?.fixedRole==='FLOOR';
@@ -1078,13 +1189,21 @@ function renderM5Panel(){
           <div class="m5-hp-head"><span>CURRENT HP</span><b>${m5.status==='not_assigned'?'—':hp+' / '+maxHp}</b></div>
           <div class="m5-hp-track"><i style="width:${pct}%"></i></div>
           <button class="m5-skill ${skillStatus==='cooldown'?'is-cooldown':skillStatus==='next_turn'?'is-next-turn':''}" data-action="m5-skill" data-player="${pid}" ${!isEditor()||m5.status==='not_assigned'?'disabled':''} title="点击循环：可使用 → 冷却中（灰色）→ 下回合恢复（半透明）→ 可使用">
-            <span class="m5-skill-icon" aria-hidden="true">${skill.icon==='radio-tower'?'◉':skill.icon==='hammer'?'⚒':skill.icon==='eye'?'◎': '◇'}</span>
+            <span class="m5-skill-icon" aria-hidden="true">${m5InlineIcon(skill.icon)}</span>
             <span class="m5-skill-copy"><strong>${esc(skill.name)}</strong><small>${esc(skill.description||'技能状态由工作人员记录。')}</small><em>${skillLabel}</em></span>
             <span class="m5-skill-state">${skillStatus==='cooldown'?'COOL':skillStatus==='next_turn'?'NEXT':'READY'}</span>
           </button>
-          <div class="m5-buff-row">${effects.map(([code,label])=>`<button class="m5-buff ${player.activeEffects.includes(code)?'is-active':'is-inactive'}" data-action="m5-effect" data-player="${pid}" data-effect="${code}" ${!isEditor()||m5.status==='not_assigned'?'disabled':''}>${label}</button>`).join('')}</div>
+
         </div>
-        <div class="m5-hp-tools"><button data-action="m5-hp" data-player="${pid}" data-delta="1" ${!isEditor()||m5.status==='not_assigned'||player.eliminated&&hp>=maxHp?'disabled':''} title="增加 1 HP">HP +</button><button data-action="m5-hp" data-player="${pid}" data-delta="-1" ${!isEditor()||m5.status==='not_assigned'||hp<=0?'disabled':''} title="减少 1 HP">HP −</button></div>
+        <div class="m5-side-tools">
+          <div class="m5-hp-tools">
+            <button data-action="m5-hp" data-player="${pid}" data-delta="1" ${!isEditor()||m5.status==='not_assigned'||player.eliminated&&hp>=maxHp?'disabled':''} title="增加 1 HP" aria-label="增加 1 HP">HP +</button>
+            <button data-action="m5-hp" data-player="${pid}" data-delta="-1" ${!isEditor()||m5.status==='not_assigned'||hp<=0?'disabled':''} title="减少 1 HP" aria-label="减少 1 HP">HP −</button>
+          </div>
+          <div class="m5-effect-tools" aria-label="玩家状态效果">
+            ${effects.map(([code,label,icon])=>`<button class="m5-effect-icon ${player.activeEffects.includes(code)?'is-active':'is-inactive'}" data-action="m5-effect" data-player="${pid}" data-effect="${code}" ${!isEditor()||m5.status==='not_assigned'?'disabled':''} aria-label="${label}" aria-pressed="${player.activeEffects.includes(code)?'true':'false'}" title="${label}：点击切换状态">${m5InlineIcon(icon)}</button>`).join('')}
+          </div>
+        </div>
       </article>
     </div>`;
   };
