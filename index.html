@@ -33,7 +33,7 @@ header{border-top:3px solid var(--teal);box-shadow:0 3px 16px rgba(27,51,66,.055
 .score-active-copy{display:flex;flex-direction:column;line-height:1.35}
 .score-active-copy small{font-size:10px;color:var(--muted)}
 .score-active-copy strong{font:600 13px var(--mono);font-variant-numeric:tabular-nums}
-.score-chapter-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:6px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
+.score-chapter-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:6px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
 .score-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;min-height:88px;padding:10px 11px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);text-align:left;transition:background .15s ease,border-color .15s ease,transform .15s ease}
 .score-tab:hover{background:color-mix(in srgb,var(--surface) 75%,var(--surface2));border-color:var(--line)}
 .score-tab[aria-selected="true"]{background:#25465A;color:#F8FBFC;border-color:#25465A;box-shadow:0 2px 8px rgba(20,45,60,.16)}
@@ -178,7 +178,7 @@ td{border-bottom:1px solid #b6c6c6}
 .score-active-copy small{font:11px "Share Tech Mono",var(--mono);color:#9fc4c3;letter-spacing:.08em}
 .score-active-copy strong{font:400 25px/1 "VT323","Share Tech Mono",var(--mono);color:#e8f0dc;letter-spacing:.05em}
 .score-active-summary .pill{color:#efd78e;border-color:#8b865a;background:rgba(207,174,96,.08)}
-.score-chapter-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px;border:2px solid #5c8b96;border-radius:4px;background:linear-gradient(180deg,#061a28,#0c2c3d);box-shadow:inset 0 2px 8px rgba(0,0,0,.45),0 1px rgba(255,255,255,.1)}
+.score-chapter-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:7px;border:2px solid #5c8b96;border-radius:4px;background:linear-gradient(180deg,#061a28,#0c2c3d);box-shadow:inset 0 2px 8px rgba(0,0,0,.45),0 1px rgba(255,255,255,.1)}
 .score-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:104px;padding:10px 11px 9px;border:1px solid #416d7a;border-radius:3px;background:linear-gradient(180deg,#1a4558,#102f42);color:#dce9dd;text-align:left;box-shadow:inset 0 1px rgba(255,255,255,.13),0 2px 0 #061b27;transition:filter .15s ease,transform .15s ease}
 .score-tab:hover{filter:brightness(1.18);border-color:#86bbc0;background:linear-gradient(180deg,#22596b,#123d50)}
 .score-tab[aria-selected="true"]{background:linear-gradient(180deg,#257e88,#155365);color:#fff5d5;border-color:#a4d0c7;box-shadow:inset 0 1px rgba(255,255,255,.25),0 0 0 1px #4b9ca0,0 2px 0 #061b27}
@@ -407,6 +407,21 @@ input[type=number]{font-variant-numeric:tabular-nums}
   .story-index button{flex:1 1 calc(50% - 6px)}
 }
 
+
+/* M5 player status cards — retro-futurist shelter terminal */
+.m5-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:10px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.m5-toolbar .field{max-width:220px}.m5-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:14px}
+.m5-card{min-width:0;border:1px solid #536c72;border-radius:9px;padding:12px;background:linear-gradient(155deg,#17313b,#1c2830);color:#e9eee7;box-shadow:inset 0 1px rgba(255,255,255,.07),0 3px 10px #10222a22}
+.m5-card.eliminated{opacity:.62;filter:grayscale(.85)}.m5-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.m5-id{font:600 12px var(--mono);color:#d6ae66;letter-spacing:.08em}.m5-identity{font:700 16px var(--disp);color:#f0d39a;margin:8px 0 2px}
+.m5-role{font-size:11px;color:#a9c0c0}.m5-hp-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#d5e0da;font:500 11px var(--mono)}
+.m5-hp-bar{height:7px;border-radius:8px;background:#35474c;overflow:hidden;margin:5px 0 8px}.m5-hp-bar i{display:block;height:100%;background:#83b38e}
+.m5-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.m5-actions button{border:1px solid #627b7e;background:#2a4148;color:#eaf0e8;border-radius:5px;padding:5px 7px;font-size:11px}
+.m5-actions button:disabled{opacity:.35}.m5-skill{display:flex;align-items:center;gap:8px;margin-top:9px;padding:8px;border:1px solid #455d62;border-radius:7px;background:#21383e}
+.m5-skill-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:#36535a;color:#e7c982;font-size:16px}.m5-skill.cooldown .m5-skill-icon{filter:grayscale(1);opacity:.35}.m5-skill small{display:block;color:#adc0bb;font-size:10px}.m5-effect-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.m5-effect{font:10px var(--mono);padding:3px 6px;border:1px solid #6e9b83;border-radius:99px;color:#bfe0c5;background:#28483d}.m5-card .pill{font-size:9px;border-color:#637b7d;color:#c4d4d0}.m5-card .pill.bad{color:#f0a59b;border-color:#a66b62}
+@media(max-width:900px){.m5-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.m5-grid{grid-template-columns:1fr}.m5-toolbar .field{max-width:none}}
+
 </style>
 </head>
 <body>
@@ -452,7 +467,7 @@ input[type=number]{font-variant-numeric:tabular-nums}
     <div class="section-head"><h2 id="resetTitle">系统重置确认</h2><button class="smallbtn" id="closeReset" type="button">关闭</button></div>
     <div class="reset-warning">
       <strong>危险操作：重置全部活动资料</strong>
-      将清空当前营员显示标签与岗位分配、所有章节评分与复核、动态分支锁定、章节进度及模块记录，并恢复为 Schema V1 初始状态。
+      将清空当前营员显示标签与岗位分配、所有章节评分与复核、动态分支锁定、章节进度及模块记录，并恢复为 Schema V2 初始状态。
       <br><br>
       重置前，服务器会备份完整共享资料，并将旧 ActivityLog 归档。当前活动日志会清空后仅保留本次重置记录。所有编辑会话会失效。
     </div>
@@ -463,7 +478,7 @@ input[type=number]{font-variant-numeric:tabular-nums}
     <input class="field reset-confirm-field" id="resetConfirmText" maxlength="16" placeholder="RESET ALL" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <div class="notice warn" style="margin-top:12px">
       <strong>版本号处理</strong>
-      Schema 仍保留为 V1；全局 Revision 不会归零，而是递增 1，以避免其他设备的旧页面覆盖重置后的资料。
+      Schema V2；全局 Revision 不会归零，而是递增 1，以避免其他设备的旧页面覆盖重置后的资料。
     </div>
     <div class="actions"><button class="btn danger" id="confirmReset" type="button">确认清空并重置</button><span id="resetMessage" class="muted small" aria-live="polite"></span></div>
   </div>
@@ -509,10 +524,10 @@ async function refreshCloud(force=false) {
   try {
     const data = await apiRequest('/api/state');
     if (!data.ok) throw new Error(data.error || '读取云端失败');
-    if (!data.state || data.state.schemaVersion !== 1) {
+    if (!data.state || data.state.schemaVersion !== 2) {
       cloudState = null;
       revision = Number(data.revision || 0);
-      setConnection('待初始化 schema v1','bad');
+      setConnection('待执行 Schema V2 升级','bad');
       render();
       return;
     }
@@ -586,7 +601,7 @@ async function saveState(nextState, meta={}) {
   try {
     const data = await apiRequest('/api/update',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       action:'update',token,expectedRevision:revision,state:nextState,mutationId,actorLabel,
-      note:meta.note || 'schema v1 update',entityType:meta.entityType || 'state',entityId:meta.entityId || 'shared'
+      note:meta.note || 'schema v2 update',entityType:meta.entityType || 'state',entityId:meta.entityId || 'shared'
     })});
     if (!data.ok) {
       if (data.code==='UNAUTHORIZED') { logout(); alert('编辑会话已过期，请重新登录。'); return false; }
@@ -627,7 +642,7 @@ function render() {
   const app=$('#app');
   // The story archive is static editorial content and remains available even if cloud data is offline.
   if (currentRoute==='story') { app.innerHTML=renderStory(); updateSaveControls(); return; }
-  if (!cloudState || cloudState.schemaVersion!==1) { app.innerHTML=renderNotInitialized(); return; }
+  if (!cloudState || cloudState.schemaVersion!==2) { app.innerHTML=renderNotInitialized(); return; }
   if (currentRoute==='home') app.innerHTML=renderHome();
   else if (currentRoute==='teams') app.innerHTML=renderTeams();
   else if (currentRoute==='scores') app.innerHTML=renderScores();
@@ -770,8 +785,8 @@ function renderStory() {
 }
 
 function renderNotInitialized() {
-  return `<section class="hero"><div class="eyebrow">SYSTEM SETUP · SCHEMA V1</div><h1>锅铲电台云端系统</h1><p>网页已连接到 API，但 Google Sheets 尚未初始化正式资料结构。</p></section>
-  <div class="notice warn" style="margin-top:18px"><strong>需要先执行一次 initializeSchemaV1()</strong>这一步会把目前的测试 JSON 备份到 Google Sheet 的 <b>StateBackups</b> 工作表，再建立 16 名匿名编号、A–D 四组、评分表和动态规则的正式 schemaVersion 1。不会把测试分数当成正式成绩。<ol><li>打开 Google Sheet → 扩展功能 → Apps Script。</li><li>保存更新后的 Code.gs。</li><li>函数选择栏选择 <code>initializeSchemaV1</code>，点击 Run。</li><li>执行成功后重新载入本网页。</li></ol></div>`;
+  return `<section class="hero"><div class="eyebrow">SYSTEM SETUP · SCHEMA V2</div><h1>锅铲电台云端系统</h1><p>网页已连接到 API，但 Google Sheets 尚未完成 Schema V2 迁移。</p></section>
+  <div class="notice warn" style="margin-top:18px"><strong>需要先执行一次 initializeSchemaV2()</strong>请先部署新版 Code.gs，再在 Apps Script 函数选择栏运行 <code>initializeSchemaV2</code>。系统会先把完整旧资料备份到 StateBackups，再迁移现有分组、评分、复核及已锁定动态分支；不会清空旧数据。</div>`;
 }
 function renderHome() {
   const participants=cloudState.roster.participants.length;
@@ -779,16 +794,16 @@ function renderHome() {
   const groupsReady=GROUP_IDS.filter(g=>ROLE_DEFS.every(r=>cloudState.roster.participants.some(p=>p.groupId===g&&p.fixedRole===r.code))).length;
   const transitionRows=['M1_TO_M2','M2_TO_M3','M3_TO_M4','M4_TO_M5'];
   const locked=transitionRows.filter(k=>cloudState.transitions[k].status==='locked').length;
-  const scoreStatus=['M1','M2','M3','M4','M6'].map(id=>{const s=chapterScoreSummary(cloudState,id);const entryStatus=id==='M6'?(s.complete?'<span class="pill warn">已确认 80 分项目录入</span>':`<span class="pill warn">80 分项目尚缺 ${s.missing} 项</span>`):(s.complete?'<span class="pill ok">四组已填完</span>':`<span class="pill warn">尚缺 ${s.missing} 组／项</span>`);return `<tr><td><b>${id}</b> ${CHAPTER_LABELS[id]}</td><td>${entryStatus}</td><td class="n">${id==='M6'?'—':(s.complete?fmt(s.average):'—')}</td><td>${id==='M6'?'<span class="pill warn">80／100，未完整</span>':statusPill(cloudState.scores.chapterResults[id].status)}</td></tr>`;}).join('');
+  const scoreStatus=['M1','M2','M3','M4','M6'].map(id=>{const s=chapterScoreSummary(cloudState,id);const entryStatus=s.complete?'<span class="pill ok">四组已填完</span>':`<span class="pill warn">尚缺 ${s.missing} 个评分项</span>`;return `<tr><td><b>${id}</b> ${CHAPTER_LABELS[id]}</td><td>${entryStatus}</td><td class="n">${s.complete?fmt(s.average):'—'}</td><td>${id==='M6'?(s.complete?'<span class="pill ok">基础 20 + 评分 80 完整</span>':'<span class="pill warn">基础 20 已计入</span>'):statusPill(cloudState.scores.chapterResults[id].status)}</td></tr>`;}).join('');
   return `<section class="hero"><div class="eyebrow">POT SPATULA RADIO · CLOUD CONSOLE</div><h1>《锅铲电台：注意事项》</h1><p>16 名营员 · A–D 四组 · 六章任务 · 多设备共享执行记录。所有规则以最新完整执行手册为准；未定事项保持待确认。</p></section>
   <div class="facts"><div class="fact"><b>${participants}</b><span>营员代号</span></div><div class="fact"><b>${groupCount}/4</b><span>组别成员结构</span></div><div class="fact"><b>${groupsReady}/4</b><span>岗位分配完整组</span></div><div class="fact"><b>${locked}/4</b><span>已锁定动态分支</span></div></div>
   <div class="grid g2">
-    <section class="card"><div class="section-head"><h3>当前云端状态</h3><span class="pill ok">schemaVersion 1</span></div><div class="stat">REV ${revision}</div><p class="muted small">Google Sheets 保存共享 JSON；页面每 5 秒检查更新。编辑者：${isEditor()?esc(actorLabel):'访客／只读'}。</p><div class="actions"><a class="btn alt" href="#teams">管理分组与岗位</a><a class="btn alt" href="#scores">录入章节评分</a></div></section>
+    <section class="card"><div class="section-head"><h3>当前云端状态</h3><span class="pill ok">schemaVersion 2</span></div><div class="stat">REV ${revision}</div><p class="muted small">Google Sheets 保存共享 JSON；页面每 5 秒检查更新。编辑者：${isEditor()?esc(actorLabel):'访客／只读'}。</p><div class="actions"><a class="btn alt" href="#teams">管理分组与岗位</a><a class="btn alt" href="#scores">录入章节评分</a></div></section>
     <section class="card"><h3>资料安全提示</h3><p class="muted small">公开状态只使用 P01–P16 匿名编号／活动昵称。不要填入真实姓名、电话、健康资料。M2 私人文件、M4 NPC 秘密、M5 私有手牌及 M6 密室答案不进入这个公开共享状态。</p><span class="pill warn">共享密码不是个人身份认证</span></section>
   </div>
   <h2>章节计分概况</h2><div class="tw"><table><thead><tr><th>章节</th><th>录入状态</th><th class="n">四组平均</th><th>结算状态</th></tr></thead><tbody>${scoreStatus}</tbody></table></div>
   <h2>动态规则进度</h2><div class="grid g2">${transitionRows.map(k=>{const t=cloudState.transitions[k];const s=chapterScoreSummary(cloudState,t.sourceChapter);return `<div class="card"><div class="section-head"><b>${t.sourceChapter} → ${t.targetChapter}</b>${statusPill(t.status)}</div><p class="muted small">${s.complete?`当前平均分 ${fmt(s.average)}；${s.average>=70?'达标':'未达标'}（预览）`:'评分尚未完整，不能计算正式分支。'}</p>${t.status==='locked'?`<b>${esc(t.branches.pass.code===t.branchCode?t.branches.pass.label:t.branches.fail.label)}</b>`:'<span class="muted small">等待评分、复核及锁分</span>'}</div>`;}).join('')}</div>
-  <div class="notice warn" style="margin-top:16px"><strong>当前阶段范围</strong>本版本正式接入分组／岗位、计分录入与动态规则锁定。M1–M6 详细任务执行面板会在这些核心数据通过验收后逐章接入；不会显示旧版 20 人／A–E 任务模拟。</div>`;
+  <div class="notice warn" style="margin-top:16px"><strong>当前阶段范围</strong>本版本集中管理分组／岗位、六章计分、M5 阵营人物状态及动态规则；详细任务执行资料仍以审核中的执行手册为准，不会自动生成尚未确认的任务内容。</div>`;
 }
 function renderTeams() {
   const rows=cloudState.roster.participants.slice().sort((a,b)=>a.participantId.localeCompare(b.participantId)).map(p=>`<tr>
@@ -804,61 +819,81 @@ function renderTeams() {
   <h2>营员编组与岗位分配</h2>
   <div class="tw"><table><thead><tr><th>编号</th><th>显示标签／活动昵称</th><th>组别</th><th>固定岗位</th></tr></thead><tbody>${rows}</tbody></table></div>
   <p class="muted small" style="margin-top:8px">M1 对应：情报员＝Observer、主持人＝Communicator、制作人＝Builder、场务员＝Coordinator。M4 对应：主持人＝Interviewer、场务员＝Co-host、情报员＝Note-taker、制作人＝Producer。M5 阵营身份与固定岗位独立分配。</p>
-  <div class="actions"><button class="btn accent" data-action="save-roster" ${isEditor()?'':'disabled'}>保存分组与岗位</button><span class="muted small">必须保持每组正好 4 人；同组岗位不可重复。</span></div>`;
+  <div class="actions"><button class="btn alt" data-action="randomize-roster" ${isEditor()?'':'disabled'}>随机分配分组与岗位</button><button class="btn accent" data-action="save-roster" ${isEditor()?'':'disabled'}>保存分组与岗位</button><span class="muted small">必须保持每组正好 4 人；同组岗位不可重复。随机分配会自动保存并重置尚未开始的 M5 身份。</span></div>`;
 }
 function scoreDef(chapterId) { return cloudState.scores.rubrics[chapterId]; }
 function groupScore(chapterId, groupId) { return cloudState.scores.entries[chapterId].groups[groupId]; }
-function scoreMax(chapterId) { return scoreDef(chapterId).items.reduce((n,x)=>n+x.maxScore,0); }
+function scoreMax(chapterId) { const sum=scoreDef(chapterId).items.reduce((n,x)=>n+x.maxScore,0); return sum+(chapterId==='M6'?20:0); }
 function chapterScoreSummary(state, chapterId) {
   const rubric=state.scores.rubrics[chapterId]; const groups=state.scores.entries[chapterId].groups; let complete=true, allReviewed=true, missing=0; const totals={};
-  GROUP_IDS.forEach(g=>{const record=groups[g];let total=0;rubric.items.forEach(item=>{const s=record.items[item.id]?.score;if(typeof s!=='number'||!Number.isFinite(s)){complete=false;missing++;}else total+=s;});totals[g]=total;if(record.reviewStatus!=='reviewed')allReviewed=false;});
+  const basePoints=chapterId==='M6'?20:0;
+  GROUP_IDS.forEach(g=>{const record=groups[g];let total=basePoints;rubric.items.forEach(item=>{const s=record.items[item.id]?.score;if(typeof s!=='number'||!Number.isFinite(s)){complete=false;missing++;}else total+=s;});totals[g]=total;if(record.reviewStatus!=='reviewed')allReviewed=false;});
   const average=complete?Math.round(((totals.A+totals.B+totals.C+totals.D)/4)*100)/100:null;
-  return {complete,allReviewed,missing,totals,average,max:scoreMaxFromRubric(rubric),partial:rubric.status==='partial'};
+  return {complete,allReviewed,missing,totals,average,max:scoreMax(chapterId),basePoints,partial:false};
 }
 function scoreMaxFromRubric(rubric){return rubric.items.reduce((n,x)=>n+x.maxScore,0);}
 function fmt(n){return Number(n).toFixed(Number.isInteger(Number(n))?0:2);}
 function renderScores() {
-  const chapters=['M1','M2','M3','M4','M6'];
+  const chapters=['M1','M2','M3','M4','M5','M6'];
   if(!chapters.includes(activeScoreChapter))activeScoreChapter='M1';
-  const rubric=scoreDef(activeScoreChapter); const max=scoreMax(activeScoreChapter); const summary=chapterScoreSummary(cloudState,activeScoreChapter);
-  const chapterMeta={M1:'讯号台重启',M2:'档案 101',M3:'随叫随到',M4:'你说得对',M6:'最后的频率'};
+  const chapterMeta={M1:'讯号台重启',M2:'档案 101',M3:'随叫随到',M4:'你说得对',M5:'来人护驾',M6:'最后的频率'};
   const chapterTabs=chapters.map(c=>{
-    const tabSummary=chapterScoreSummary(cloudState,c);
-    const tabRubric=scoreDef(c);
-    const totalItems=tabRubric.items.length*GROUP_IDS.length;
-    const filledItems=totalItems-tabSummary.missing;
+    if(c==='M5'){
+      const m5=cloudState.modules.m5; const assigned=m5.status!=='not_assigned';
+      return `<button type="button" class="score-tab" role="tab" id="score-tab-${c}" tabindex="${activeScoreChapter===c?'0':'-1'}" aria-selected="${activeScoreChapter===c?'true':'false'}" aria-controls="score-panel" data-action="score-tab" data-chapter="${c}"><span class="score-tab-top"><span class="score-tab-code">M5</span><span class="small">${assigned?'身份已分配':'待分配'}</span></span><span class="score-tab-name">${chapterMeta[c]}</span><span class="score-tab-meta">阵营与人物状态 · 不计分</span><span class="score-tab-meter"><i style="width:${assigned?100:0}%"></i></span></button>`;
+    }
+    const tabSummary=chapterScoreSummary(cloudState,c); const tabRubric=scoreDef(c);
+    const totalItems=tabRubric.items.length*GROUP_IDS.length; const filledItems=totalItems-tabSummary.missing;
     const percent=totalItems?Math.round(filledItems/totalItems*100):0;
-    const meta=c==='M6'?'80 / 100 分已确认 · 待分配 20 分':`${filledItems} / ${totalItems} 项已录入`;
-    const stateText=c==='M6'?'待补 20 分':(tabSummary.complete?'评分完整':(filledItems?'进行中':'尚未录入'));
-    const meterPercent=c==='M6'?80:percent;
-    return `<button type="button" class="score-tab" role="tab" id="score-tab-${c}" tabindex="${activeScoreChapter===c?'0':'-1'}" aria-selected="${activeScoreChapter===c?'true':'false'}" aria-controls="score-panel" data-action="score-tab" data-chapter="${c}">
-      <span class="score-tab-top"><span class="score-tab-code">${c}</span><span class="small">${esc(stateText)}</span></span>
-      <span class="score-tab-name">${esc(chapterMeta[c])}</span>
-      <span class="score-tab-meta">${meta}</span>
-      <span class="score-tab-meter"><i style="width:${meterPercent}%"></i></span>
-    </button>`;
+    const meta=c==='M6'?'基础 20 分 + 评分项目 80 分':`${filledItems} / ${totalItems} 项已录入`;
+    const stateText=tabSummary.complete?'评分完整':(filledItems?'进行中':'尚未录入');
+    const meterPercent=percent;
+    return `<button type="button" class="score-tab" role="tab" id="score-tab-${c}" tabindex="${activeScoreChapter===c?'0':'-1'}" aria-selected="${activeScoreChapter===c?'true':'false'}" aria-controls="score-panel" data-action="score-tab" data-chapter="${c}"><span class="score-tab-top"><span class="score-tab-code">${c}</span><span class="small">${esc(stateText)}</span></span><span class="score-tab-name">${esc(chapterMeta[c])}</span><span class="score-tab-meta">${meta}</span><span class="score-tab-meter"><i style="width:${meterPercent}%"></i></span></button>`;
   }).join('');
-  const groupCards=GROUP_IDS.map(g=>{const rec=groupScore(activeScoreChapter,g);const total=summary.totals[g];const gComplete=rubric.items.every(it=>typeof rec.items[it.id]?.score==='number');return `<section class="card score-group"><div class="section-head"><div><span class="group-tag">${g}组</span><span class="muted small"> ${cloudState.roster.groups[g].memberIds.map(id=>{const p=cloudState.roster.participants.find(x=>x.participantId===id);return p?esc(p.displayLabel):id;}).join(' · ')}</span></div><div><span class="score-total">${gComplete?fmt(total):'—'} / ${max}</span></div></div>
-    <div class="tw"><table><thead><tr><th>评分项目</th><th class="n">满分</th><th class="n">实得分</th><th>评语／备注</th></tr></thead><tbody>${rubric.items.map(it=>{const value=rec.items[it.id]?.score;const note=rec.items[it.id]?.note||'';return `<tr><td>${esc(it.label)}</td><td class="n mono">${it.maxScore}</td><td class="n"><input class="field score-input" type="number" min="0" max="${it.maxScore}" step="0.1" data-score="${activeScoreChapter}|${g}|${it.id}" value="${value===null?'':esc(value)}" placeholder="—" ${isEditor()?'':'disabled'}></td><td><input class="field" data-note="${activeScoreChapter}|${g}|${it.id}" maxlength="160" value="${esc(note)}" placeholder="可选备注" ${isEditor()?'':'disabled'}></td></tr>`;}).join('')}</tbody></table></div>
-    <div class="actions"><label class="small"><input type="checkbox" data-review="${g}" ${rec.reviewStatus==='reviewed'?'checked':''} ${isEditor()&&gComplete?'':'disabled'}> 已复核</label><input class="field" style="max-width:220px" maxlength="40" data-reviewer="${g}" value="${esc(rec.reviewerLabel||'')}" placeholder="复核者标签（自填）" ${isEditor()?'':'disabled'}></div>
-    <p class="muted small">${gComplete?'该组评分项目已填完。':`尚缺 ${rubric.items.filter(it=>typeof rec.items[it.id]?.score!=='number').length} 项评分。`} ${statusPill(rec.reviewStatus)}</p>
-  </section>`;}).join('');
-  const known80=activeScoreChapter==='M6';
-  return `<div class="eyebrow">SCORING REGISTER · VAULT CONSOLE</div><div class="section-head"><div><h1>计分板</h1><p class="muted">评分按最新手册逐项录入；未评分留空，不把空白当作 0 分。</p></div>${isEditor()?'<span class="pill ok">编辑模式</span>':'<span class="pill neutral">只读模式</span>'}</div>
-    <section class="card score-console">
-      <div class="score-console-head"><div class="score-console-title"><div class="eyebrow">CHAPTER SELECTOR</div><h3>选择评分章节</h3><p>点击章节分页签切换，不需要从下拉菜单寻找。</p></div>
-      <div class="score-active-summary"><span class="score-active-code">${activeScoreChapter}</span><span class="score-active-copy"><small>本章已确认满分</small><strong>${max} / 100</strong></span><span class="pill ${known80?'warn':'ok'}">${known80?'部分确认':'已确认'}</span></div></div>
-      <div class="score-chapter-tabs" role="tablist" aria-label="评分章节">${chapterTabs}</div>
-      <div id="score-panel" role="tabpanel" aria-labelledby="score-tab-${activeScoreChapter}" tabindex="0" class="score-console-notes">
-      ${known80?'<div class="notice warn"><strong>M6 暂时不能进行正式结算</strong>目前密室 30、剪辑 20、下厨 20、清洁 10，合计 80 分。剩余 20 分尚未分配；本页只记录已确认的四项，不计算 100 分总分、平均门槛或最终广播。</div>':''}
-      ${activeScoreChapter==='M1'?'<div class="notice warn"><strong>M1 评分口径提醒</strong>第三阶段颜色修正正确度纳入「结构与颜色准确」30 分，但评分时点及与原计分锁定原则的衔接仍待确认。分数可记录，动态分支暂不能锁定。</div>':''}
-      ${activeScoreChapter==='M3'?'<div class="notice warn"><strong>M3 评分口径提醒</strong>紧急任务 15 分的多次触发累计／封顶及未触发时处理方式待确认。分数可记录，动态分支暂不能锁定。</div>':''}
-      <div class="actions"><span class="pill ${summary.complete?'ok':'warn'}">${summary.complete?'四组评分完整':`尚缺 ${summary.missing} 个评分项`}</span><span class="pill ${summary.allReviewed?'ok':'warn'}">${summary.allReviewed?'四组均已复核':'等待四组复核'}</span>${summary.complete&&!known80?`<b class="mono">四组平均：${fmt(summary.average)} / 100</b>`:`<span class="muted small">平均分：尚不可计算</span>`}</div>
-      </div>
-    </section>
+  const tabsHeader=`<section class="card score-console"><div class="score-console-head"><div class="score-console-title"><div class="eyebrow">CHAPTER SELECTOR</div><h3>六章控制面板</h3><p>每章独立分页；M5 为人物状态管理，不参与团队计分。</p></div><div class="score-active-summary"><span class="score-active-code">${activeScoreChapter}</span><span class="score-active-copy"><small>当前模块</small><strong>${esc(chapterMeta[activeScoreChapter])}</strong></span><span class="pill ${activeScoreChapter==='M5'?'neutral':'ok'}">${activeScoreChapter==='M5'?'不计分':'100 分制'}</span></div></div><div class="score-chapter-tabs" role="tablist" aria-label="六章控制分页">${chapterTabs}</div></section>`;
+  if(activeScoreChapter==='M5') return `<div class="eyebrow">SCORING REGISTER · VAULT CONSOLE</div><div class="section-head"><div><h1>计分板</h1><p class="muted">M5 仅管理阵营身份与玩家状态，不计入任何团队分数。</p></div>${isEditor()?'<span class="pill ok">编辑模式</span>':'<span class="pill neutral">只读模式</span>'}</div>${tabsHeader}<div id="score-panel" role="tabpanel" aria-labelledby="score-tab-M5">${renderM5Panel()}</div>`;
+
+  const rubric=scoreDef(activeScoreChapter); const max=scoreMax(activeScoreChapter); const summary=chapterScoreSummary(cloudState,activeScoreChapter);
+  const chapterLocked=cloudState.scores.chapterResults[activeScoreChapter].status==='locked';
+  const groupCards=GROUP_IDS.map(g=>{
+    const rec=groupScore(activeScoreChapter,g); const total=summary.totals[g];
+    const gComplete=rubric.items.every(it=>typeof rec.items[it.id]?.score==='number');
+    const itemSum=rubric.items.reduce((n,it)=>n+(typeof rec.items[it.id]?.score==='number'?rec.items[it.id].score:0),0);
+    const shownTotal=activeScoreChapter==='M6'?`${fmt(itemSum+20)} / 100`:`${gComplete?fmt(total):'—'} / ${max}`;
+    return `<section class="card score-group"><div class="section-head"><div><span class="group-tag">${g}组</span><span class="muted small"> ${cloudState.roster.groups[g].memberIds.map(id=>{const p=cloudState.roster.participants.find(x=>x.participantId===id);return p?esc(p.displayLabel):id;}).join(' · ')}</span></div><div><span class="score-total">${activeScoreChapter==='M6'||gComplete?shownTotal:`— / ${max}`}</span></div></div>
+    <div class="tw"><table><thead><tr><th>评分项目</th><th class="n">满分</th><th class="n">实得分</th><th>评语／备注</th></tr></thead><tbody>${activeScoreChapter==='M6'?'<tr><td><b>基础得分（自动）</b></td><td class="n mono">20</td><td class="n mono">20</td><td>每组固定获得，不可修改</td></tr>':''}${rubric.items.map(it=>{const value=rec.items[it.id]?.score;const note=rec.items[it.id]?.note||'';return `<tr><td>${esc(it.label)}</td><td class="n mono">${it.maxScore}</td><td class="n"><input class="field score-input" type="number" min="0" max="${it.maxScore}" step="0.1" data-score="${activeScoreChapter}|${g}|${it.id}" value="${value===null?'':esc(value)}" placeholder="—" ${isEditor()&&!chapterLocked?'':'disabled'}></td><td><input class="field" data-note="${activeScoreChapter}|${g}|${it.id}" maxlength="160" value="${esc(note)}" placeholder="可选备注" ${isEditor()&&!chapterLocked?'':'disabled'}></td></tr>`;}).join('')}</tbody></table></div>
+    <div class="actions"><label class="small"><input type="checkbox" data-review="${g}" ${rec.reviewStatus==='reviewed'?'checked':''} ${isEditor()&&!chapterLocked&&gComplete?'':'disabled'}> 已复核</label><input class="field" style="max-width:220px" maxlength="40" data-reviewer="${g}" value="${esc(rec.reviewerLabel||'')}" placeholder="复核者标签（自填）" ${isEditor()&&!chapterLocked?'':'disabled'}></div>
+    <p class="muted small">${gComplete?'该组评分项目已填完。':`尚缺 ${rubric.items.filter(it=>typeof rec.items[it.id]?.score!=='number').length} 项评分。`} ${statusPill(rec.reviewStatus)}</p></section>`;
+  }).join('');
+  return `<div class="eyebrow">SCORING REGISTER · VAULT CONSOLE</div><div class="section-head"><div><h1>计分板</h1><p class="muted">评分按已确认项目逐项录入；未评分留空，不把空白当作 0 分。</p></div>${isEditor()?'<span class="pill ok">编辑模式</span>':'<span class="pill neutral">只读模式</span>'}</div>${tabsHeader}
+    <div id="score-panel" role="tabpanel" aria-labelledby="score-tab-${activeScoreChapter}" tabindex="0" class="score-console-notes" style="margin-top:12px">
+    ${activeScoreChapter==='M6'?'<div class="notice ok"><strong>M6 基础得分已自动计入</strong>每组固定获得 20 分；密室 30、剪辑 20、下厨 20、清洁 10 合计 80 分。每组满分 100 分。</div>':''}
+    ${activeScoreChapter==='M1'?'<div class="notice warn"><strong>M1 评分口径提醒</strong>第三阶段颜色修正正确度纳入「结构与颜色准确」30 分，但评分时点与第三阶段不改变原计分的衔接仍待确认；动态分支暂不能锁定。</div>':''}
+    ${activeScoreChapter==='M3'?'<div class="notice warn"><strong>M3 评分口径提醒</strong>紧急任务 15 分的多次触发累计／封顶及未触发时处理方式仍待确认；动态分支暂不能锁定。</div>':''}
+    <div class="actions"><span class="pill ${summary.complete?'ok':'warn'}">${summary.complete?'四组评分完整':`尚缺 ${summary.missing} 个评分项`}</span><span class="pill ${summary.allReviewed?'ok':'warn'}">${summary.allReviewed?'四组均已复核':'等待四组复核'}</span>${summary.complete?`<b class="mono">四组平均：${fmt(summary.average)} / 100</b>`:`<span class="muted small">平均分：尚不可计算</span>`}${chapterLocked?'<span class="pill ok">已锁定 · 只读</span>':''}</div></div>
     <div class="grid g2" style="margin-top:13px">${groupCards}</div>
-    <div class="actions"><button class="btn accent" data-action="save-scores" ${isEditor()?'':'disabled'}>保存 ${activeScoreChapter} 评分</button><span class="muted small">保存后，其他设备约 5 秒内同步。评分复核是共享记录，不代表系统验证了真实身份。</span></div>`;
+    <div class="actions"><button class="btn alt" data-action="randomize-scores" ${isEditor()&&!chapterLocked?'':'disabled'}>随机测试分数</button><button class="btn accent" data-action="save-scores" ${isEditor()&&!chapterLocked?'':'disabled'}>保存 ${activeScoreChapter} 评分</button><span class="muted small">随机分数只用于测试，会清除该章复核状态；正式分数请手动录入。</span></div>
+    ${activeScoreChapter==='M6'?(cloudState.scores.chapterResults.M6.status==='locked'?`<div class="notice ok" style="margin-top:12px"><strong>最终广播已锁定：${cloudState.scores.chapterResults.M6.passed?'达标结尾':'未达标结尾'}</strong>四组平均 ${fmt(cloudState.scores.chapterResults.M6.average)}／100 · ${esc(cloudState.scores.chapterResults.M6.lockedByLabel||'工作人员')}</div>`:`<div class="actions"><button class="btn accent" data-action="lock-final-broadcast" ${isEditor()&&summary.complete&&summary.allReviewed?'':'disabled'}>锁定 M6 最终广播结局</button><span class="muted small">四组评分完整且全部复核后，按平均分 ≥70 判定结尾。</span></div>`):''}`;
 }
+
+function identityLabel(identity){return ({LEADER:'主公／主播',BACKSTAGE:'幕后',BLACKFAN:'黑粉',SPY:'坤粉／间谍'})[identity]||'身份未分配';}
+function m5SkillForRole(code){return ({HOST:{name:'干扰 · Disrupt',icon:'radio-tower'},PRODUCER:{name:'追打 · Follow-up',icon:'hammer'},INFO:{name:'再动 · Second Signal',icon:'eye'},FLOOR:{name:'守护 · Protection',icon:'shield-check'}})[code]||{name:'未分配技能',icon:'circle-help'};}
+function renderM5Panel(){
+  const m5=cloudState.modules.m5; const locked=cloudState.transitions.M4_TO_M5.status==='locked';
+  const branchValue=locked?(cloudState.transitions.M4_TO_M5.passed?'M4_PASS':'M4_FAIL'):(m5.selectedBranch||'M4_PASS');
+  const counts={LEADER:0,BACKSTAGE:0,BLACKFAN:0,SPY:0};
+  Object.values(m5.players).forEach(p=>{if(p.identity)counts[p.identity]++;});
+  const cards=GROUP_IDS.map(g=>`<section><div class="section-head" style="margin:16px 0 8px"><h3>${g} GROUP</h3><span class="pill">${cloudState.roster.groups[g].memberIds.length} PLAYERS</span></div><div class="m5-grid">${cloudState.roster.groups[g].memberIds.map(pid=>{
+    const participant=cloudState.roster.participants.find(p=>p.participantId===pid);const player=m5.players[pid];const role=ROLE_DEFS.find(r=>r.code===participant.fixedRole);const skill=m5SkillForRole(participant.fixedRole);const maxHp=role?role.hp:0;const hp=player.currentHp;const pct=maxHp?Math.max(0,Math.min(100,hp/maxHp*100)):0;
+    const effects=[['PROTECTED','PROTECTED'],['EVADING','EVADING'],['DEFENDING','DEFENDING']];
+    return `<article class="m5-card ${player.eliminated?'eliminated':''}"><div class="m5-card-head"><span class="m5-id">${pid}</span><span class="pill ${player.eliminated?'bad':'ok'}">${player.eliminated?'ELIMINATED':'ACTIVE'}</span></div><div class="m5-identity">${esc(identityLabel(player.identity))}</div><div class="m5-role">${esc(participant.displayLabel)} · ${role?esc(role.label):'岗位未分配'}</div><div class="m5-hp-row"><span>CURRENT HP</span><b>${m5.status==='not_assigned'?'—':hp+' / '+maxHp}</b></div><div class="m5-hp-bar"><i style="width:${pct}%"></i></div><div class="m5-skill ${player.skillStatus==='cooldown'?'cooldown':''}"><span class="m5-skill-icon">${skill.icon==='radio-tower'?'◉':skill.icon==='hammer'?'⚒':skill.icon==='eye'?'◎':'◇'}</span><span style="flex:1"><b>${esc(skill.name)}</b><small>${player.skillStatus==='cooldown'?'COOLDOWN · 冷却中':'READY · 可使用'}</small></span></div><div class="m5-effect-list">${player.activeEffects.length?player.activeEffects.map(e=>`<span class="m5-effect">${e}</span>`).join(''):'<span class="pill">NO ACTIVE EFFECT</span>'}</div><div class="m5-actions"><button data-action="m5-hp" data-player="${pid}" data-delta="-1" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}>HP −</button><button data-action="m5-hp" data-player="${pid}" data-delta="1" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}>HP +</button><button data-action="m5-skill" data-player="${pid}" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}>${player.skillStatus==='cooldown'?'解除冷却':'设为冷却'}</button></div><div class="m5-actions">${effects.map(([code,label])=>`<button data-action="m5-effect" data-player="${pid}" data-effect="${code}" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}>${player.activeEffects.includes(code)?'移除':'+'} ${label}</button>`).join('')}</div><div class="m5-actions"><button data-action="m5-last-signal" data-player="${pid}" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}>最后讯号：${player.lastSignalUsed?'已使用':'未使用'}</button></div><div class="m5-role" style="margin-top:7px">守护成功：${player.protectionUses}/2</div></article>`;
+  }).join('')}</div></section>`).join('');
+  return `<div class="section-head" style="margin-top:14px"><div><div class="eyebrow">FACTION & PLAYER STATUS</div><h2 style="margin:4px 0">M5 人物状态管理</h2><p class="muted small">身份与固定岗位独立；16 张人物卡共享 HP、技能冷却及激活效果。</p></div><span class="pill ${m5.status==='not_assigned'?'warn':'ok'}">${m5.status==='not_assigned'?'身份未分配':'身份已分配'}</span></div>
+  <div class="m5-toolbar"><div><label class="label">M4 结算配置</label><select class="field" id="m5BranchSelect" ${locked||!isEditor()?'disabled':''}><option value="M4_PASS" ${branchValue==='M4_PASS'?'selected':''}>M4 达标：幕后 5 · 黑粉 8 · 间谍 2</option><option value="M4_FAIL" ${branchValue==='M4_FAIL'?'selected':''}>M4 未达标：幕后 4 · 黑粉 8 · 间谍 3</option></select></div><button class="btn accent" data-action="m5-randomize" ${isEditor()?'':'disabled'}>随机抽选主公并分配身份</button><div class="small muted">${locked?'已依照锁定的 M4 结果分配。': 'M4 尚未锁定时可选择测试配置；正式运行应使用已锁定分支。'}</div></div>
+  <div class="grid g2" style="margin-top:12px"><div class="card"><b>阵营人数</b><div class="role-map" style="margin-top:8px"><div><b>主公</b><span>${counts.LEADER}/1</span></div><div><b>幕后</b><span>${counts.BACKSTAGE}/${branchValue==='M4_FAIL'?4:5}</span></div><div><b>黑粉</b><span>${counts.BLACKFAN}/8</span></div><div><b>坤粉</b><span>${counts.SPY}/${branchValue==='M4_FAIL'?3:2}</span></div></div></div><div class="card"><b>游戏结果</b><select class="field" data-action="m5-outcome" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'} style="margin-top:8px"><option value="pending" ${m5.outcome==='pending'?'selected':''}>尚未结算</option><option value="radio" ${m5.outcome==='radio'?'selected':''}>电台阵营胜利</option><option value="blackfan" ${m5.outcome==='blackfan'?'selected':''}>黑粉阵营胜利</option><option value="spy" ${m5.outcome==='spy'?'selected':''}>坤粉／间谍胜利</option></select><p class="muted small" style="margin-top:6px">此结果仅记录 M5 游戏结局，不产生团队分数。</p></div></div>
+  ${cards}<p class="footer-note">技能冷却依照完整回合记录；效果标签用于现场状态登记。HP 调整为工作人员记录工具，正式淘汰与复活仍应遵守 M5 游戏规则。</p>`;
+}
+
 function transitionInfo() {
   return {
     M1_TO_M2:{pass:'回声确认频道',fail:'单线传讯',passText:'M2 口头交换档案时，每组可使用一次复述核对机会。',failText:'M2 档案交换期间，每次只能由一名成员发言。',block:'M1 颜色修正评分时点待确认。'},
@@ -886,7 +921,7 @@ function renderRules() {
     <div class="notice warn" style="margin:14px 0"><strong>统一门槛</strong>四组平均分 ≥70（含 70）为达标；低于 70 为未达标。M5 不计团队分，也没有 M5→M6 动态规则。</div>
     <div class="grid g2">${cards}</div>
     <h2>M5 → M6</h2><div class="card"><div class="section-head"><b>M5 来人护驾</b><span class="pill neutral">无动态分支</span></div><p class="muted small">无论哪一阵营胜出，M5 结束后都回到共同目标；不会增加新限制或奖励。</p></div>
-    <h2>M6 最终广播</h2><div class="card"><div class="section-head"><b>M6 最后的频率</b>${statusPill('pending')}</div><p>目前已知评分项目合计 ${m6.max}/100，剩余 20 分未分配。正式最终平均分、达标判断和结尾广播暂不启用。</p><div class="barline"><i style="width:${m6.max}%"></i></div><p class="muted small" style="margin-top:7px">已确认：密室 30 · 剪辑 20 · 下厨 20 · 清洁 10；待定：20 分。</p></div>
+    <h2>M6 最终广播</h2><div class="card"><div class="section-head"><b>M6 最后的频率</b>${statusPill(cloudState.scores.chapterResults.M6.status)}</div><p>${m6.complete?`四组平均 ${fmt(m6.average)}／100；${m6.average>=70?'达标':'未达标'}。`: `四组评分尚未完整，仍缺 ${m6.missing} 个评分项目。`} 每组自动获得基础 20 分，密室 30、剪辑 20、下厨 20、清洁 10 共 80 分。</p><div class="barline"><i style="width:${m6.complete?m6.average:20}%"></i></div>${cloudState.scores.chapterResults.M6.status==='locked'?`<p class="muted small">已锁定：${cloudState.scores.chapterResults.M6.passed?'达标结尾广播':'未达标结尾广播'}。</p>`:'<p class="muted small">评分全部录入并复核后，可在 M6 评分页锁定最终广播。</p>'}</div>
     <p class="footer-note">注意：共享编辑密码目前没有独立管理员等级。此版本可锁定章节结算，但不能由网页端单独解锁；若确需解锁，须通过后续管理员专用流程并保留审计记录。</p>`;
 }
 function collectRoster() {
@@ -939,6 +974,61 @@ function collectScores() {
   });
   return next;
 }
+function shuffleArray(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function freshM5State(participants){const players={};participants.forEach(p=>players[p.participantId]={identity:null,currentHp:0,skillStatus:'ready',activeEffects:[],eliminated:false,lastSignalUsed:false,protectionUses:0});return {status:'not_assigned',selectedBranch:null,assignedAt:null,assignedBy:'',outcome:'pending',players};}
+async function randomizeRoster(){
+  if(!requireEditor())return;
+  if(pendingRemote){alert('云端已有新版本，请先载入最新资料。');return;}
+  if(dirty&&!confirm('当前页面有未保存的修改。随机分配会放弃这些草稿，继续吗？'))return;
+  dirty=false;
+  if(!confirm('将随机重排 16 人的 A–D 组别与四个固定岗位，并重置 M5 身份分配。继续吗？'))return;
+  const next=clone(cloudState);const shuffled=shuffleArray(next.roster.participants);
+  const roles=ROLE_DEFS.map(r=>r.code);const members={A:[],B:[],C:[],D:[]};
+  GROUP_IDS.forEach((g,gi)=>{const groupRoles=shuffleArray(roles);for(let i=0;i<4;i++){const p=shuffled[gi*4+i];p.groupId=g;p.fixedRole=groupRoles[i];members[g].push(p.participantId);}});
+  GROUP_IDS.forEach(g=>next.roster.groups[g].memberIds=members[g]);next.roster.assignmentStatus='complete';
+  next.modules.m5=freshM5State(next.roster.participants);
+  await saveState(next,{note:'Randomized 16-person groups and fixed roles; reset M5 assignment',entityType:'roster',entityId:'randomized'});
+}
+async function randomizeScores(){
+  if(!requireEditor())return;
+  if(pendingRemote){alert('云端已有新版本，请先载入最新资料。');return;}
+  if(dirty&&!confirm('当前页面有未保存的评分草稿。随机测试会放弃草稿，继续吗？'))return;
+  dirty=false;
+  const chapter=activeScoreChapter;if(chapter==='M5')return;
+  if(cloudState.scores.chapterResults[chapter]?.status==='locked'){alert(chapter+' 已锁分，不能随机覆盖。');return;}
+  if(!confirm('将为 '+chapter+' 的 A–D 四组生成随机测试分数，并清除该章复核记录。此操作会保存到云端。继续吗？'))return;
+  const next=clone(cloudState);const rubric=next.scores.rubrics[chapter];
+  GROUP_IDS.forEach(g=>{const rec=next.scores.entries[chapter].groups[g];rubric.items.forEach(it=>{rec.items[it.id]={score:Math.floor(Math.random()*(it.maxScore*10+1))/10,note:'测试随机分数'};});rec.status='submitted';rec.reviewStatus='not_reviewed';rec.reviewerLabel='';rec.submittedAt=new Date().toISOString();rec.reviewedAt=null;});
+  next.scores.chapterResults[chapter]={status:'not_ready',average:null,passed:null,branchCode:null,groupTotals:{},lockedAt:null,lockedByLabel:'',rubricVersion:rubric.rubricVersion};
+  const transitionKey=chapter+'_TO_'+({M1:'M2',M2:'M3',M3:'M4',M4:'M5'}[chapter]||'');
+  if(next.transitions[transitionKey]&&next.transitions[transitionKey].status!=='locked')next.transitions[transitionKey]={...next.transitions[transitionKey],status:'pending',branchCode:null,passed:null,average:null,lockedAt:null,lockedByLabel:''};
+  await saveState(next,{note:'Generated random test scores for '+chapter,entityType:'scores_test',entityId:chapter});
+}
+async function randomizeM5(){
+  if(!requireEditor())return;
+  if(dirty){alert('请先保存或放弃当前未保存的修改，再进行 M5 身份分配。');return;}
+  if(pendingRemote){alert('云端已有新版本，请先载入最新资料。');return;}
+  const rolesComplete=GROUP_IDS.every(g=>ROLE_DEFS.every(r=>cloudState.roster.participants.some(p=>p.groupId===g&&p.fixedRole===r.code)));
+  if(!rolesComplete){alert('请先完成 A–D 四组固定岗位分配。');return;}
+  const locked=cloudState.transitions.M4_TO_M5.status==='locked';
+  const branch=locked?(cloudState.transitions.M4_TO_M5.passed?'M4_PASS':'M4_FAIL'):($('#m5BranchSelect')?.value||'M4_PASS');
+  if(cloudState.modules.m5.status!=='not_assigned'&&!confirm('现有 M5 身份与人物状态将被新随机结果覆盖。继续吗？'))return;
+  const next=clone(cloudState);const participants=next.roster.participants;const hosts=participants.filter(p=>p.fixedRole==='HOST');
+  const leader=shuffleArray(hosts)[0];const others=shuffleArray(participants.filter(p=>p.participantId!==leader.participantId));
+  const backstage=branch==='M4_PASS'?5:4;const spies=branch==='M4_PASS'?2:3;
+  const identities=shuffleArray([...Array(backstage).fill('BACKSTAGE'),...Array(8).fill('BLACKFAN'),...Array(spies).fill('SPY')]);
+  const assigned={};assigned[leader.participantId]='LEADER';others.forEach((p,i)=>assigned[p.participantId]=identities[i]);
+  const players={};participants.forEach(p=>{const role=ROLE_DEFS.find(r=>r.code===p.fixedRole);players[p.participantId]={identity:assigned[p.participantId],currentHp:role.hp,skillStatus:'ready',activeEffects:[],eliminated:false,lastSignalUsed:false,protectionUses:0};});
+  next.modules.m5={status:'assigned',selectedBranch:branch,assignedAt:new Date().toISOString(),assignedBy:actorLabel,outcome:'pending',players};
+  await saveState(next,{note:'Randomized M5 leader and faction identities using '+branch,entityType:'m5_assignment',entityId:'all-players'});
+}
+async function updateM5Player(playerId,mutator,note){
+  if(!requireEditor()||dirty||pendingRemote)return;const next=clone(cloudState);const player=next.modules.m5.players[playerId];if(!player||next.modules.m5.status==='not_assigned')return;
+  mutator(player,next);player.currentHp=Math.max(0,Math.min(ROLE_DEFS.find(r=>r.code===next.roster.participants.find(p=>p.participantId===playerId).fixedRole).hp,player.currentHp));player.eliminated=player.currentHp===0;
+  if(next.modules.m5.status==='assigned')next.modules.m5.status='in_progress';
+  await saveState(next,{note:note+' '+playerId,entityType:'m5_player',entityId:playerId});
+}
+
 function transitionDetails(key) { const t=cloudState.transitions[key]; const summary=chapterScoreSummary(cloudState,t.sourceChapter); return {t,summary}; }
 async function lockTransition(key) {
   if(!requireEditor()||dirty||pendingRemote)return;
@@ -954,6 +1044,19 @@ async function lockTransition(key) {
   next.transitions[key]={...next.transitions[key],status:'locked',branchCode:branch.code,passed:passed,average:summary.average,lockedAt:now,lockedByLabel:actorLabel};
   await saveState(next,{note:'Locked '+t.sourceChapter+' transition',entityType:'transition',entityId:key});
 }
+async function lockFinalBroadcast(){
+  if(!requireEditor())return;
+  if(dirty||pendingRemote){alert('请先保存草稿并载入最新云端资料，再锁定最终广播。');return;}
+  const summary=chapterScoreSummary(cloudState,'M6');
+  if(!summary.complete||!summary.allReviewed){alert('M6 必须完成四组全部 80 分评分项目，并完成复核后才能锁定最终广播。');return;}
+  if(cloudState.scores.chapterResults.M6.status==='locked'){alert('M6 最终广播已经锁定。');return;}
+  const passed=summary.average>=70;const branch=passed?'good_ending':'bad_ending';
+  if(!confirm('即将锁定 M6 最终广播结局。\n每组基础得分：20 分\n四组平均：'+fmt(summary.average)+'／100\n判定：'+(passed?'达标':'未达标')+'\n\n锁定后不能通过共享编辑密码直接修改。确定继续吗？'))return;
+  const next=clone(cloudState);const now=new Date().toISOString();
+  next.scores.chapterResults.M6={status:'locked',average:summary.average,passed,branchCode:branch,groupTotals:summary.totals,lockedAt:now,lockedByLabel:actorLabel,rubricVersion:next.scores.rubrics.M6.rubricVersion};
+  await saveState(next,{note:'Locked M6 final broadcast ending',entityType:'final_broadcast',entityId:branch});
+}
+
 async function resetAllData() {
   if (!requireEditor()) return;
   if (dirty || pendingRemote) {
@@ -1036,7 +1139,7 @@ document.addEventListener('click', async event=>{
   }
   if(action==='save-roster'){
     if(!requireEditor())return;
-    try{const next=clone(cloudState);next.roster=collectRoster();await saveState(next,{note:'Saved participant grouping and fixed roles',entityType:'roster',entityId:'all-groups'});}catch(error){alert(error.message);}
+    try{const next=clone(cloudState);const updatedRoster=collectRoster();const roleChanged=updatedRoster.participants.some(p=>p.fixedRole!==cloudState.roster.participants.find(old=>old.participantId===p.participantId).fixedRole);next.roster=updatedRoster;if(roleChanged)next.modules.m5=freshM5State(updatedRoster.participants);await saveState(next,{note:roleChanged?'Saved roster; reset M5 assignment because fixed roles changed':'Saved participant grouping and fixed roles',entityType:'roster',entityId:'all-groups'});}catch(error){alert(error.message);}
     return;
   }
   if(action==='save-scores'){
@@ -1046,10 +1149,18 @@ document.addEventListener('click', async event=>{
   }
   if(action==='score-tab'){
     const target=actionEl.dataset.chapter;
-    if(!['M1','M2','M3','M4','M6'].includes(target)||target===activeScoreChapter)return;
+    if(!['M1','M2','M3','M4','M5','M6'].includes(target)||target===activeScoreChapter)return;
     if((dirty||pendingRemote)&&!confirm('切换章节会放弃本机尚未保存的草稿，继续吗？'))return;
     activeScoreChapter=target; dirty=false; pendingRemote=null; render(); return;
   }
+  if(action==='randomize-roster'){await randomizeRoster();return;}
+  if(action==='randomize-scores'){await randomizeScores();return;}
+  if(action==='m5-randomize'){await randomizeM5();return;}
+  if(action==='m5-hp'){const id=actionEl.dataset.player;const delta=Number(actionEl.dataset.delta);await updateM5Player(id,p=>{p.currentHp+=delta;},'Adjusted M5 HP');return;}
+  if(action==='m5-skill'){const id=actionEl.dataset.player;await updateM5Player(id,p=>{p.skillStatus=p.skillStatus==='cooldown'?'ready':'cooldown';},'Changed M5 skill state');return;}
+  if(action==='m5-effect'){const id=actionEl.dataset.player;const effect=actionEl.dataset.effect;await updateM5Player(id,p=>{p.activeEffects=p.activeEffects.includes(effect)?p.activeEffects.filter(x=>x!==effect):p.activeEffects.concat(effect);},'Changed M5 active effect');return;}
+  if(action==='m5-last-signal'){const id=actionEl.dataset.player;await updateM5Player(id,p=>{p.lastSignalUsed=!p.lastSignalUsed;},'Changed M5 last signal status');return;}
+  if(action==='lock-final-broadcast'){await lockFinalBroadcast();return;}
   if(action==='lock-transition'){await lockTransition(actionEl.dataset.key);return;}
 });
 document.addEventListener('keydown',event=>{
@@ -1068,9 +1179,10 @@ document.addEventListener('input', event=>{
   const t=event.target;
   if(t.matches('[data-roster-label],[data-score],[data-note],[data-reviewer]'))markDirty();
 });
-document.addEventListener('change', event=>{
+document.addEventListener('change', async event=>{
   const t=event.target;
   if(t.matches('[data-roster-group],[data-roster-role],[data-review]'))markDirty();
+  if(t.matches('[data-action="m5-outcome"]')){if(!requireEditor())return;const next=clone(cloudState);next.modules.m5.outcome=t.value;await saveState(next,{note:'Updated M5 outcome',entityType:'m5_outcome',entityId:'game'});}
 });
 $('#authBtn').addEventListener('click',()=>isEditor()?logout():openLogin());
 $('#resetBtn').addEventListener('click',()=>{ if(!requireEditor()) return; $('#resetModal').classList.add('open'); $('#resetPassword').focus(); });
