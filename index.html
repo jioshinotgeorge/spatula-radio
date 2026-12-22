@@ -861,15 +861,15 @@ function renderScores() {
     const itemSum=rubric.items.reduce((n,it)=>n+(typeof rec.items[it.id]?.score==='number'?rec.items[it.id].score:0),0);
     const shownTotal=activeScoreChapter==='M6'?`${fmt(itemSum+20)} / 100`:`${gComplete?fmt(total):'—'} / ${max}`;
     return `<section class="card score-group"><div class="section-head"><div><span class="group-tag">${g}组</span><span class="muted small"> ${cloudState.roster.groups[g].memberIds.map(id=>{const p=cloudState.roster.participants.find(x=>x.participantId===id);return p?esc(p.displayLabel):id;}).join(' · ')}</span></div><div><span class="score-total">${activeScoreChapter==='M6'||gComplete?shownTotal:`— / ${max}`}</span></div></div>
-    <div class="tw"><table><thead><tr><th>评分项目</th><th class="n">满分</th><th class="n">实得分</th><th>评语／备注</th></tr></thead><tbody>${activeScoreChapter==='M6'?'<tr><td><b>基础得分（自动）</b></td><td class="n mono">20</td><td class="n mono">20</td><td>每组固定获得，不可修改</td></tr>':''}${rubric.items.map(it=>{const value=rec.items[it.id]?.score;const note=rec.items[it.id]?.note||'';return `<tr><td>${esc(it.label)}</td><td class="n mono">${it.maxScore}</td><td class="n"><input class="field score-input" type="number" min="0" max="${it.maxScore}" step="0.1" data-score="${activeScoreChapter}|${g}|${it.id}" value="${value===null?'':esc(value)}" placeholder="—" ${isEditor()&&!chapterLocked?'':'disabled'}></td><td><input class="field" data-note="${activeScoreChapter}|${g}|${it.id}" maxlength="160" value="${esc(note)}" placeholder="可选备注" ${isEditor()&&!chapterLocked?'':'disabled'}></td></tr>`;}).join('')}</tbody></table></div>
+    <div class="tw"><table><thead><tr><th>评分项目</th><th class="n">满分</th><th class="n">实得分</th><th>评语／备注</th></tr></thead><tbody>${activeScoreChapter==='M6'?'<tr><td><b>基础得分（自动）</b></td><td class="n mono">20</td><td class="n mono">20</td><td>每组固定获得，不可修改</td></tr>':''}${rubric.items.map(it=>{const value=rec.items[it.id]?.score;const note=rec.items[it.id]?.note||'';const detail=activeScoreChapter==='M1'&&it.id==='structure_color_accuracy'?'第三阶段结束后评核颜色修正；计入本项30分。':activeScoreChapter==='M3'&&it.id==='emergency_response'?'多次触发累计封顶15分；未触发由工委时记15分。':'';return `<tr><td><b>${esc(it.label)}</b>${detail?`<div class="muted small">${detail}</div>`:''}</td><td class="n mono">${it.maxScore}</td><td class="n"><input class="field score-input" type="number" min="0" max="${it.maxScore}" step="0.1" data-score="${activeScoreChapter}|${g}|${it.id}" value="${value===null?'':esc(value)}" placeholder="—" ${isEditor()&&!chapterLocked?'':'disabled'}>${activeScoreChapter==='M3'&&it.id==='emergency_response'?`<button type="button" class="btn alt" style="padding:4px 6px;font-size:11px;white-space:nowrap;margin-top:4px" data-action="m3-no-emergency" data-group="${g}" ${isEditor()&&!chapterLocked?'':'disabled'}>未触发 · 记15分</button>`:''}</td><td><input class="field" data-note="${activeScoreChapter}|${g}|${it.id}" maxlength="160" value="${esc(note)}" placeholder="可选备注" ${isEditor()&&!chapterLocked?'':'disabled'}></td></tr>`;}).join('')}</tbody></table></div>
     <div class="actions"><label class="small"><input type="checkbox" data-review="${g}" ${rec.reviewStatus==='reviewed'?'checked':''} ${isEditor()&&!chapterLocked&&gComplete?'':'disabled'}> 已复核</label><input class="field" style="max-width:220px" maxlength="40" data-reviewer="${g}" value="${esc(rec.reviewerLabel||'')}" placeholder="复核者标签（自填）" ${isEditor()&&!chapterLocked?'':'disabled'}></div>
     <p class="muted small">${gComplete?'该组评分项目已填完。':`尚缺 ${rubric.items.filter(it=>typeof rec.items[it.id]?.score!=='number').length} 项评分。`} ${statusPill(rec.reviewStatus)}</p></section>`;
   }).join('');
   return `<div class="eyebrow">SCORING REGISTER · VAULT CONSOLE</div><div class="section-head"><div><h1>计分板</h1><p class="muted">评分按已确认项目逐项录入；未评分留空，不把空白当作 0 分。</p></div>${isEditor()?'<span class="pill ok">编辑模式</span>':'<span class="pill neutral">只读模式</span>'}</div>${tabsHeader}
     <div id="score-panel" role="tabpanel" aria-labelledby="score-tab-${activeScoreChapter}" tabindex="0" class="score-console-notes" style="margin-top:12px">
     ${activeScoreChapter==='M6'?'<div class="notice ok"><strong>M6 基础得分已自动计入</strong>每组固定获得 20 分；密室 30、剪辑 20、下厨 20、清洁 10 合计 80 分。每组满分 100 分。</div>':''}
-    ${activeScoreChapter==='M1'?'<div class="notice warn"><strong>M1 评分口径提醒</strong>第三阶段颜色修正正确度纳入「结构与颜色准确」30 分，但评分时点与第三阶段不改变原计分的衔接仍待确认；动态分支暂不能锁定。</div>':''}
-    ${activeScoreChapter==='M3'?'<div class="notice warn"><strong>M3 评分口径提醒</strong>紧急任务 15 分的多次触发累计／封顶及未触发时处理方式仍待确认；动态分支暂不能锁定。</div>':''}
+    ${activeScoreChapter==='M1'?'<div class="notice ok"><strong>M1 评分口径已确认</strong>第三阶段结束后统一评核颜色准确度；只计入原有「结构与颜色准确」30 分，不增加分数，也不改变其他评分项目。</div>':''}
+    ${activeScoreChapter==='M3'?'<div class="notice ok"><strong>M3 评分口径已确认</strong>紧急任务多次触发时累计计分，整个项目最高 15 分；工委未触发紧急任务时，该项记 15 分。</div>':''}
     <div class="actions"><span class="pill ${summary.complete?'ok':'warn'}">${summary.complete?'四组评分完整':`尚缺 ${summary.missing} 个评分项`}</span><span class="pill ${summary.allReviewed?'ok':'warn'}">${summary.allReviewed?'四组均已复核':'等待四组复核'}</span>${summary.complete?`<b class="mono">四组平均：${fmt(summary.average)} / 100</b>`:`<span class="muted small">平均分：尚不可计算</span>`}${chapterLocked?'<span class="pill ok">已锁定 · 只读</span>':''}</div></div>
     <div class="grid g2" style="margin-top:13px">${groupCards}</div>
     <div class="actions"><button class="btn alt" data-action="randomize-scores" ${isEditor()&&!chapterLocked?'':'disabled'}>随机测试分数</button><button class="btn accent" data-action="save-scores" ${isEditor()&&!chapterLocked?'':'disabled'}>保存 ${activeScoreChapter} 评分</button><span class="muted small">随机分数只用于测试，会清除该章复核状态；正式分数请手动录入。</span></div>
@@ -896,28 +896,28 @@ function renderM5Panel(){
 
 function transitionInfo() {
   return {
-    M1_TO_M2:{pass:'回声确认频道',fail:'单线传讯',passText:'M2 口头交换档案时，每组可使用一次复述核对机会。',failText:'M2 档案交换期间，每次只能由一名成员发言。',block:'M1 颜色修正评分时点待确认。'},
-    M2_TO_M3:{pass:'交叉索引',fail:'原档封存',passText:'M3 开始前，每组可查阅一份相同补充索引，确认两个预先指定站点的标准优先级。',failText:'M3 开始后的前 1 小时，每组最多只能使用 7 点；一小时后才可动用第 8 点。',block:''},
-    M3_TO_M4:{pass:'备用资源额度（吐真喷雾）',fail:'调度审批制',passText:'M4 期间每组获得一次吐真喷雾使用机会。',failText:'M4 每轮 Setup 3 分钟、正式访问 5 分钟；五轮每轮仍为 12 分钟。',block:'M3 紧急任务 15 分评分口径待确认。'},
-    M4_TO_M5:{pass:'认证系统开放',fail:'认证系统开放失败',passText:'M5 阵营人数：主播 1、幕后 5、黑粉 8、间谍 2。',failText:'M5 阵营人数：主播 1、幕后 4、黑粉 8、间谍 3。',block:''}
+    M1_TO_M2:{pass:'回声确认频道',fail:'单线传讯',passText:'M2 口头交换档案时，每组可使用一次复述核对机会。',failText:'M2 档案交换期间，每次只能由一名成员发言。'},
+    M2_TO_M3:{pass:'交叉索引',fail:'原档封存',passText:'M3 开始前，每组可查阅一份相同补充索引，确认两个预先指定站点的标准优先级。',failText:'M3 开始后的前 1 小时，每组最多只能使用 7 点；一小时后才可动用第 8 点。'},
+    M3_TO_M4:{pass:'备用资源额度（吐真喷雾）',fail:'调度审批制',passText:'M4 期间每组获得一次吐真喷雾使用机会。',failText:'M4 每轮 Setup 3 分钟、正式访问 5 分钟；五轮每轮仍为 12 分钟。'},
+    M4_TO_M5:{pass:'认证系统开放',fail:'认证系统开放失败',passText:'M5 阵营人数：主播 1、幕后 5、黑粉 8、间谍 2。',failText:'M5 阵营人数：主播 1、幕后 4、黑粉 8、间谍 3。'}
   };
 }
 function renderRules() {
   const defs=transitionInfo();
   const cards=Object.keys(defs).map(key=>{
     const t=cloudState.transitions[key]; const info=defs[key]; const summary=chapterScoreSummary(cloudState,t.sourceChapter);
-    const prereq=t.sourceChapter==='M1'?cloudState.scores.rubrics.M1.assessmentTimingStatus!=='confirmed':t.sourceChapter==='M3'?cloudState.scores.rubrics.M3.emergencyScoringStatus!=='confirmed':false;
-    const ready=summary.complete&&summary.allReviewed&&!prereq;
+    const policyPending=t.sourceChapter==='M1'?cloudState.scores.rubrics.M1.assessmentTimingStatus!=='confirmed':t.sourceChapter==='M3'?cloudState.scores.rubrics.M3.emergencyScoringStatus!=='confirmed':false;
+    const ready=summary.complete&&summary.allReviewed&&!policyPending;
     const passed=summary.average===null?null:summary.average>=70;
     const branch=t.status==='locked'?(t.passed?info.pass:info.fail):null;
     return `<section class="branch-card"><div class="section-head"><div><div class="eyebrow">${t.sourceChapter} → ${t.targetChapter}</div><h3>${CHAPTER_LABELS[t.sourceChapter]} 结算</h3></div>${statusPill(t.status)}</div>
-      ${t.status==='locked'?`<div class="notice ok"><strong>已锁定：${esc(branch)}</strong>平均分 ${fmt(t.average)}／100 · ${esc(t.lockedByLabel||'工作人员')} · ${esc(t.lockedAt||'')}</div>`:`<div class="notice ${ready?'':'warn'}"><strong>${summary.complete?`四组平均预览：${fmt(summary.average)} 分，${passed?'达标':'未达标'}`:`评分尚未完整（缺 ${summary.missing} 项）`}</strong>${summary.allReviewed?'四组评分均已复核。':'仍有小组未完成复核。'} ${prereq?esc(info.block):''}</div>`}
+      ${t.status==='locked'?`<div class="notice ok"><strong>已锁定：${esc(branch)}</strong>平均分 ${fmt(t.average)}／100 · ${esc(t.lockedByLabel||'工作人员')} · ${esc(t.lockedAt||'')}</div>`:`<div class="notice ${ready?'':'warn'}"><strong>${summary.complete?`四组平均预览：${fmt(summary.average)} 分，${passed?'达标':'未达标'}`:`评分尚未完整（缺 ${summary.missing} 项）`}</strong>${summary.allReviewed?'四组评分均已复核。':'仍有小组未完成复核。'} ${policyPending?'云端尚未应用已确认的评分口径，请先执行一次评分口径更新。':''}</div>`}
       <div class="branch-path"><div class="branch-option pass"><b>${esc(info.pass)} <span class="pill ok">平均 ≥70</span></b><span class="small muted">${esc(info.passText)}</span></div><div class="arrow">⇄</div><div class="branch-option fail"><b>${esc(info.fail)} <span class="pill bad">平均 &lt;70</span></b><span class="small muted">${esc(info.failText)}</span></div></div>
-      <div class="actions">${t.status==='locked'?'<span class="muted small">锁定后不能通过共享编辑密码直接改分或解锁。</span>':`<button class="btn accent" data-action="lock-transition" data-key="${key}" ${isEditor()&&ready?'':'disabled'}>复核后锁定本章分支</button><span class="muted small">${prereq?'完成待确认评分口径后才能锁定。':ready?'锁定后影响下一章节。':'需四组项目完整并全部复核。'}</span>`}</div>
+      <div class="actions">${t.status==='locked'?'<span class="muted small">锁定后不能通过共享编辑密码直接改分或解锁。</span>':`<button class="btn accent" data-action="lock-transition" data-key="${key}" ${isEditor()&&ready?'':'disabled'}>复核后锁定本章分支</button><span class="muted small">${policyPending?'等待云端评分口径确认。':ready?'评分已完整复核；锁定后影响下一章节。':'需四组项目完整并全部复核。'}</span>`}</div>
     </section>`;
   }).join('');
   const m6=chapterScoreSummary(cloudState,'M6');
-  return `<div class="eyebrow">DYNAMIC BRANCH CONTROL</div><h1>动态规则</h1><p class="muted">只有四组完整录入、评分员复核，并且前置评分口径已确认后，才能锁定章节分支。锁定后不自动随评分变化。</p>
+  return `<div class="eyebrow">DYNAMIC BRANCH CONTROL</div><h1>动态规则</h1><p class="muted">只有四组完整录入、评分员复核，且相应评分口径已在云端确认后，才能锁定章节分支。锁定后不自动随评分变化。</p>
     <div class="notice warn" style="margin:14px 0"><strong>统一门槛</strong>四组平均分 ≥70（含 70）为达标；低于 70 为未达标。M5 不计团队分，也没有 M5→M6 动态规则。</div>
     <div class="grid g2">${cards}</div>
     <h2>M5 → M6</h2><div class="card"><div class="section-head"><b>M5 来人护驾</b><span class="pill neutral">无动态分支</span></div><p class="muted small">无论哪一阵营胜出，M5 结束后都回到共同目标；不会增加新限制或奖励。</p></div>
@@ -1034,8 +1034,8 @@ async function lockTransition(key) {
   if(!requireEditor()||dirty||pendingRemote)return;
   const {t,summary}=transitionDetails(key);
   if(!summary.complete||!summary.allReviewed){alert('必须完成四组所有评分并完成复核。');return;}
-  if(t.sourceChapter==='M1'&&cloudState.scores.rubrics.M1.assessmentTimingStatus!=='confirmed'){alert('M1 颜色修正评分时点仍待确认，暂不能锁定。');return;}
-  if(t.sourceChapter==='M3'&&cloudState.scores.rubrics.M3.emergencyScoringStatus!=='confirmed'){alert('M3 紧急任务评分口径仍待确认，暂不能锁定。');return;}
+  if(t.sourceChapter==='M1'&&cloudState.scores.rubrics.M1.assessmentTimingStatus!=='confirmed'){alert('请先应用已确认的 M1 评分口径，再锁定分支。');return;}
+  if(t.sourceChapter==='M3'&&cloudState.scores.rubrics.M3.emergencyScoringStatus!=='confirmed'){alert('请先应用已确认的 M3 评分口径，再锁定分支。');return;}
   const passed=summary.average>=70; const branch=passed?t.branches.pass:t.branches.fail;
   const prompt=`即将锁定 ${t.sourceChapter} → ${t.targetChapter}\n四组平均：${fmt(summary.average)} 分\n判定：${passed?'达标':'未达标'}\n生效规则：${branch.label}\n\n锁定后不能通过当前共享密码直接解锁。确定继续吗？`;
   if(!confirm(prompt))return;
@@ -1155,6 +1155,18 @@ document.addEventListener('click', async event=>{
   }
   if(action==='randomize-roster'){await randomizeRoster();return;}
   if(action==='randomize-scores'){await randomizeScores();return;}
+  if(action==='m3-no-emergency'){
+    const group=actionEl.dataset.group;
+    const scoreInput=document.querySelector(`[data-score="M3|${group}|emergency_response"]`);
+    const noteInput=document.querySelector(`[data-note="M3|${group}|emergency_response"]`);
+    if(!scoreInput||!noteInput||!isEditor())return;
+    if(!confirm(group+'组未触发紧急任务？按已确认口径将该项目记为15分。'))return;
+    scoreInput.value='15';
+    noteInput.value='工委未触发紧急任务，按已确认口径记15分。';
+    scoreInput.dispatchEvent(new Event('input',{bubbles:true}));
+    noteInput.dispatchEvent(new Event('input',{bubbles:true}));
+    return;
+  }
   if(action==='m5-randomize'){await randomizeM5();return;}
   if(action==='m5-hp'){const id=actionEl.dataset.player;const delta=Number(actionEl.dataset.delta);await updateM5Player(id,p=>{p.currentHp+=delta;},'Adjusted M5 HP');return;}
   if(action==='m5-skill'){const id=actionEl.dataset.player;await updateM5Player(id,p=>{p.skillStatus=p.skillStatus==='cooldown'?'ready':'cooldown';},'Changed M5 skill state');return;}
