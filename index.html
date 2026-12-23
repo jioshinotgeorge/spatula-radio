@@ -168,7 +168,7 @@ td{border-bottom:1px solid #b6c6c6}
   box-shadow:0 0 0 4px #d5ddda,0 7px 0 #718a90,0 13px 22px rgba(12,38,52,.23),inset 0 0 0 2px #668e98,inset 0 1px 18px rgba(0,0,0,.28);
 }
 .score-console:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(200,238,220,.035) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(71,166,177,.07),transparent 22%,transparent 78%,rgba(71,166,177,.045))}
-.score-console:after{content:"POT SPATULA RADIO  //  SCORING TERMINAL  ·  05 CH";position:absolute;right:15px;bottom:5px;color:rgba(190,220,204,.48);font:10px "Share Tech Mono",var(--mono);letter-spacing:.13em;pointer-events:none}
+.score-console:after{content:"SPATULA RADIO  //  SCORING TERMINAL  ·  05 CH";position:absolute;right:15px;bottom:5px;color:rgba(190,220,204,.48);font:10px "Share Tech Mono",var(--mono);letter-spacing:.13em;pointer-events:none}
 .score-console>.score-console-head,.score-console>.score-chapter-tabs,.score-console>.score-console-notes{position:relative;z-index:1}
 .score-console-title .eyebrow{color:#86c2c4;text-shadow:none}
 .score-console-title h3{color:#f1e4b8;font:400 25px/1.2 "VT323","Noto Sans SC",sans-serif;letter-spacing:.04em}
@@ -1161,7 +1161,7 @@ function renderStory() {
   return `<section class="story-page" aria-labelledby="storyTitle">
     <section class="story-terminal">
       <div class="story-terminal-top"><span class="story-live">SIGNAL DETECTED · FM13</span><span>ARCHIVE NO. 013 / READ ONLY</span></div>
-      <div class="eyebrow" style="color:var(--story-dim)">POT SPATULA RADIO · FICTION ARCHIVE</div>
+      <div class="eyebrow" style="color:var(--story-dim)">SPATULA RADIO · FICTION ARCHIVE</div>
       <h1 id="storyTitle">第十三频段：请不要关掉收音机</h1>
       <p class="story-subtitle">锅铲电台短篇小说 · 悬疑／轻怪谈／第一人称</p>
       <div class="story-terminal-meta"><span>FILE 013</span><span>5 CHAPTERS</span><span>FM13</span><span>ON AIR</span></div>
@@ -1301,7 +1301,7 @@ function renderHome() {
   const transitionRows=['M1_TO_M2','M2_TO_M3','M3_TO_M4','M4_TO_M5'];
   const locked=transitionRows.filter(k=>cloudState.transitions[k].status==='locked').length;
   const scoreStatus=['M1','M2','M3','M4','M6'].map(id=>{const s=chapterScoreSummary(cloudState,id);const entryStatus=s.complete?'<span class="pill ok">四组已填完</span>':`<span class="pill warn">尚缺 ${s.missing} 个评分项</span>`;return `<tr><td><b>${id}</b> ${CHAPTER_LABELS[id]}</td><td>${entryStatus}</td><td class="n">${s.complete?fmt(s.average):'—'}</td><td>${id==='M6'?(s.complete?'<span class="pill ok">基础 20 + 评分 80 完整</span>':'<span class="pill warn">基础 20 已计入</span>'):statusPill(cloudState.scores.chapterResults[id].status)}</td></tr>`;}).join('');
-  return `<section class="hero"><div class="eyebrow">POT SPATULA RADIO · CLOUD CONSOLE</div><h1>《锅铲电台：注意事项》</h1><p>16 名营员 · A–D 四组 · 六章任务 · 多设备共享执行记录。所有规则以最新完整执行手册为准；未定事项保持待确认。</p></section>
+  return `<section class="hero"><div class="eyebrow">SPATULA RADIO · CLOUD CONSOLE</div><h1>《锅铲电台：注意事项》</h1><p>16 名营员 · A–D 四组 · 六章任务 · 多设备共享执行记录。所有规则以最新完整执行手册为准；未定事项保持待确认。</p></section>
   <div class="facts"><div class="fact"><b>${participants}</b><span>营员代号</span></div><div class="fact"><b>${groupCount}/4</b><span>组别成员结构</span></div><div class="fact"><b>${groupsReady}/4</b><span>岗位分配完整组</span></div><div class="fact"><b>${locked}/4</b><span>已锁定动态分支</span></div></div>
   <div class="grid g2">
     <section class="card"><div class="section-head"><h3>当前云端状态</h3><span class="pill ok">schemaVersion 2</span></div><div class="stat">REV ${revision}</div><p class="muted small">Google Sheets 保存共享 JSON；页面每 5 秒检查更新。编辑者：${isEditor()?esc(actorLabel):'访客／只读'}。</p><div class="actions"><a class="btn alt" href="#teams">管理分组与岗位</a><a class="btn alt" href="#scores">录入章节评分</a></div></section>
@@ -1348,7 +1348,7 @@ function renderScores() {
   const chapterMeta={M1:'讯号台重启',M2:'档案 101',M3:'随叫随到',M4:'你说得对',M5:'来人护驾',M6:'最后的频率'};
   const chapterTabs=chapters.map(c=>{
     if(c==='M5'){
-      const m5=cloudState.modules.m5; const assigned=m5.status!=='not_assigned';
+      const m5=getLocalM5State(cloudState.roster.participants); const assigned=m5.status!=='not_assigned';
       return `<button type="button" class="score-tab" role="tab" id="score-tab-${c}" tabindex="${activeScoreChapter===c?'0':'-1'}" aria-selected="${activeScoreChapter===c?'true':'false'}" aria-controls="score-panel" data-action="score-tab" data-chapter="${c}"><span class="score-tab-top"><span class="score-tab-code">M5</span><span class="small">${assigned?'身份已分配':'待分配'}</span></span><span class="score-tab-name">${chapterMeta[c]}</span><span class="score-tab-meta">阵营与人物状态 · 不计分</span><span class="score-tab-meter"><i style="width:${assigned?100:0}%"></i></span></button>`;
     }
     const tabSummary=chapterScoreSummary(cloudState,c); const tabRubric=scoreDef(c);
@@ -1360,7 +1360,7 @@ function renderScores() {
     return `<button type="button" class="score-tab" role="tab" id="score-tab-${c}" tabindex="${activeScoreChapter===c?'0':'-1'}" aria-selected="${activeScoreChapter===c?'true':'false'}" aria-controls="score-panel" data-action="score-tab" data-chapter="${c}"><span class="score-tab-top"><span class="score-tab-code">${c}</span><span class="small">${esc(stateText)}</span></span><span class="score-tab-name">${esc(chapterMeta[c])}</span><span class="score-tab-meta">${meta}</span><span class="score-tab-meter"><i style="width:${meterPercent}%"></i></span></button>`;
   }).join('');
   const tabsHeader=`<section class="card score-console"><div class="score-console-head"><div class="score-console-title"><div class="eyebrow">CHAPTER SELECTOR</div><h3>六章控制面板</h3><p>每章独立分页；M5 为人物状态管理，不参与团队计分。</p></div><div class="score-active-summary"><span class="score-active-code">${activeScoreChapter}</span><span class="score-active-copy"><small>当前模块</small><strong>${esc(chapterMeta[activeScoreChapter])}</strong></span><span class="pill ${activeScoreChapter==='M5'?'neutral':'ok'}">${activeScoreChapter==='M5'?'不计分':'100 分制'}</span></div></div><div class="score-chapter-tabs" role="tablist" aria-label="六章控制分页">${chapterTabs}</div></section>`;
-  if(activeScoreChapter==='M5') return `<div class="eyebrow">SCORING REGISTER · VAULT CONSOLE</div><div class="section-head"><div><h1>计分板</h1><p class="muted">M5 仅管理阵营身份与玩家状态，不计入任何团队分数。</p></div>${isEditor()?'<span class="pill ok">编辑模式</span>':'<span class="pill neutral">只读模式</span>'}</div>${tabsHeader}<div id="score-panel" role="tabpanel" aria-labelledby="score-tab-M5">${renderM5Panel()}</div>`;
+  if(activeScoreChapter==='M5') return `<div class="eyebrow">SCORING REGISTER · VAULT CONSOLE</div><div class="section-head"><div><h1>计分板</h1><p class="muted">M5 仅读取云端分组姓名与固定岗位；身份、HP、技能、效果、行动卡及胜负记录均在本机运行，不计入任何团队分数。</p></div>${isEditor()?'<span class="pill ok">编辑模式</span>':'<span class="pill neutral">只读模式</span>'}</div>${tabsHeader}<div id="score-panel" role="tabpanel" aria-labelledby="score-tab-M5">${renderM5Panel()}</div>`;
 
   const rubric=scoreDef(activeScoreChapter); const max=scoreMax(activeScoreChapter); const summary=chapterScoreSummary(cloudState,activeScoreChapter);
   const chapterLocked=cloudState.scores.chapterResults[activeScoreChapter].status==='locked';
@@ -1413,6 +1413,25 @@ function m5InlineIcon(name){
 }
 function m5SkillForRole(code){return ({HOST:{name:'干扰 · Disrupt',icon:'radio-tower',description:'范围内敌对玩家弃牌，只保留一张。'},PRODUCER:{name:'追打 · Follow-up',icon:'fist',description:'发动后紧接普通攻击，该次攻击额外 +1 伤害。'},INFO:{name:'再动 · Second Signal',icon:'wing',description:'立即获得一张闪避卡及额外一个动作。'},FLOOR:{name:'守护 · Protection',icon:'shield-check',description:'指定其他玩家；其下一次受伤由场务员代承。'}})[code]||{name:'未分配技能',icon:'circle-help',description:'先完成固定岗位分配。'};}
 const M5_LOCAL_DECK_KEY = 'm5_action_deck_local_v1';
+const M5_LOCAL_STATE_KEY = 'm5_game_state_local_v2';
+function m5RosterSignature(participants){
+  return (participants||[]).slice().sort((a,b)=>a.participantId.localeCompare(b.participantId)).map(p=>[p.participantId,p.displayLabel||'',p.groupId||'',p.fixedRole||'',p.active!==false?'1':'0'].join(':')).join('|');
+}
+function freshLocalM5State(participants, rosterKey=m5RosterSignature(participants)){
+  const players={};
+  (participants||[]).forEach(p=>players[p.participantId]={identity:null,currentHp:0,skillStatus:'ready',activeEffects:[],eliminated:false,lastSignalUsed:false,protectionUses:0});
+  return {rosterKey,status:'not_assigned',selectedBranch:'M4_PASS',assignedAt:null,assignedBy:'',outcome:'pending',players};
+}
+function getLocalM5State(participants){
+  const rosterKey=m5RosterSignature(participants);
+  let state=store.get(M5_LOCAL_STATE_KEY,null);
+  const ids=(participants||[]).map(p=>p.participantId).sort();
+  const valid=state&&state.rosterKey===rosterKey&&state.players&&
+    ids.every(id=>state.players[id]&&Array.isArray(state.players[id].activeEffects));
+  if(!valid){state=freshLocalM5State(participants,rosterKey);store.set(M5_LOCAL_STATE_KEY,state);}
+  return state;
+}
+function saveLocalM5State(state){store.set(M5_LOCAL_STATE_KEY,state);}
 function getLocalM5ActionDeck(m5){
   const identitySignature=m5&&m5.players?Object.keys(m5.players).sort().map(pid=>pid+':'+(m5.players[pid].identity||'-')).join('|'):'';
   const assignmentKey=(m5 && m5.assignedAt ? m5.assignedAt : 'unassigned')+'|'+identitySignature;
@@ -1436,7 +1455,7 @@ function renderM5ActionDeck(m5){
   const canDraw=isEditor()&&m5.status!=='not_assigned'&&totalRemaining>0;
   const counts=Object.entries(M5_ACTION_CARD_META).map(([code,meta])=>`<div class="m5-deck-count"><span>${meta.label}</span><b>${remaining[code]} <small>/ ${meta.total}</small></b><i><em style="width:${meta.total?remaining[code]/meta.total*100:0}%"></em></i></div>`).join('');
   return `<section class="m5-action-deck" aria-label="M5 行动卡抽卡台">
-    <div class="m5-deck-head"><div><div class="eyebrow">ACTION CARD DISPENSER · M5</div><h3>行动卡抽取</h3><p>本机独立牌堆，共 88 张；抽卡、剩余数量及当前翻牌只保存在此设备，不会同步到其他设备或写入云端。</p></div><span class="pill ${totalRemaining?'ok':'warn'}">本机剩余 ${totalRemaining} / 88 张</span></div>
+    <div class="m5-deck-head"><div><div class="eyebrow">ACTION CARD DISPENSER · M5</div><h3>行动卡抽取</h3><p>本机独立牌堆，共 88 张；M5 全部游戏状态与抽卡记录只保存在此设备，不会同步到其他设备或写入云端。</p></div><span class="pill ${totalRemaining?'ok':'warn'}">本机剩余 ${totalRemaining} / 88 张</span></div>
     <div class="m5-deck-layout">
       <div class="m5-deck-stage">
         <button type="button" class="m5-deck-card ${current?'is-revealed':''}" data-action="m5-draw-card" ${canDraw?'':'disabled'} aria-label="${current?'点击抽取下一张行动卡':'点击翻开行动卡并随机抽取'}" title="${current?'点击抽取下一张':'点击卡背抽取一张行动卡'}">
@@ -1455,14 +1474,15 @@ function renderM5ActionDeck(m5){
   </section>`;
 }
 function renderM5Panel(){
-  const m5=cloudState.modules.m5;
-  const locked=cloudState.transitions.M4_TO_M5.status==='locked';
-  const branchValue=locked?(cloudState.transitions.M4_TO_M5.passed?'M4_PASS':'M4_FAIL'):(m5.selectedBranch||'M4_PASS');
+  const participants=cloudState.roster.participants;
+  const m5=getLocalM5State(participants);
+  const locked=false;
+  const branchValue=m5.selectedBranch||'M4_PASS';
   const counts={LEADER:0,BACKSTAGE:0,BLACKFAN:0,SPY:0};
   Object.values(m5.players).forEach(p=>{if(p.identity)counts[p.identity]++;});
   const branchLabel=branchValue==='M4_FAIL'?'M4 未达标':'M4 达标';
   const identityLabelText=identity=>identityLabel(identity);
-  const slotIds=Object.keys(m5.players);
+  const slotIds=participants.map(p=>p.participantId);
   const cardFor=(pid,index)=>{
     const participant=cloudState.roster.participants.find(p=>p.participantId===pid);
     const player=m5.players[pid];
@@ -1520,10 +1540,10 @@ function renderM5Panel(){
     <div class="m5-center-foot"><span>${locked?'阵营人数依据已锁定的 M4 结算。':branchLabel+' 配置；正式运行建议使用已锁定的 M4 结果。'}</span><span>${m5.assignedAt?'分配时间：'+esc(m5.assignedAt):'等待身份抽选'}</span></div>
     <div class="m5-outcome-row"><label><small>M5 游戏结果</small><select class="field" data-action="m5-outcome" ${isEditor()&&m5.status!=='not_assigned'?'':'disabled'}><option value="pending" ${m5.outcome==='pending'?'selected':''}>尚未结算</option><option value="radio" ${m5.outcome==='radio'?'selected':''}>电台阵营胜利</option><option value="blackfan" ${m5.outcome==='blackfan'?'selected':''}>黑粉阵营胜利</option><option value="spy" ${m5.outcome==='spy'?'selected':''}>坤粉／间谍胜利</option></select></label><span class="m5-outcome-note">胜负记录仅供现场管理，不产生团队分数。</span></div>
   </section>`;
-  return `<div class="section-head m5-page-head"><div><div class="eyebrow">FACTION & PLAYER STATUS</div><h2 style="margin:4px 0">M5 人物状态管理</h2><p class="muted small">16 位玩家以顺时针编号排列；1 号位固定为主公，其余按随机顺序就位。</p></div><span class="pill ${m5.status==='not_assigned'?'warn':'ok'}">${m5.status==='not_assigned'?'身份未分配':'身份已分配'}</span></div>
+  return `<div class="section-head m5-page-head"><div><div class="eyebrow">FACTION & PLAYER STATUS</div><h2 style="margin:4px 0">M5 人物状态管理</h2><p class="muted small">读取云端已保存的营员姓名与固定岗位；M5 身份、HP、技能、效果及胜负状态均只保存在当前设备。</p></div><span class="pill ${m5.status==='not_assigned'?'warn':'ok'}">${m5.status==='not_assigned'?'身份未分配':'身份已分配'}</span></div>
     <div class="m5-ring">${central}${cards}</div>
     ${renderM5ActionDeck(m5)}
-    <div class="m5-legend"><span><i class="legend-light"></i>效果激活</span><span><i class="legend-gray"></i>冷却中</span><span><i class="legend-half"></i>下回合恢复</span><span class="muted">玩家身份、HP、技能及效果会同步至云端；行动卡抽取仅保存在本机。</span></div>`;
+    <div class="m5-legend"><span><i class="legend-light"></i>效果激活</span><span><i class="legend-gray"></i>冷却中</span><span><i class="legend-half"></i>下回合恢复</span><span class="muted">M5 只读取云端已保存的姓名与固定岗位；游戏状态及行动卡全部保存在本机，不写入云端。</span></div>`;
 }
 function transitionInfo() {
   return {
@@ -1609,7 +1629,6 @@ function collectScores() {
 }
 function shuffleArray(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function freshM5ActionDeck(assignmentKey='unassigned'){const pile=[];Object.entries(M5_ACTION_CARD_META).forEach(([code,meta])=>{for(let i=0;i<meta.total;i++)pile.push(code);});return {assignmentKey,drawPile:shuffleArray(pile),currentCard:null,revealed:false,drawCount:0};}
-function freshM5State(participants){const players={};participants.forEach(p=>players[p.participantId]={identity:null,currentHp:0,skillStatus:'ready',activeEffects:[],eliminated:false,lastSignalUsed:false,protectionUses:0});return {status:'not_assigned',selectedBranch:null,assignedAt:null,assignedBy:'',outcome:'pending',players};}
 async function randomizeRoster(){
   if(!requireEditor())return;
   if(pendingRemote){alert('云端已有新版本，请先载入最新资料。');return;}
@@ -1620,8 +1639,7 @@ async function randomizeRoster(){
   const roles=ROLE_DEFS.map(r=>r.code);const members={A:[],B:[],C:[],D:[]};
   GROUP_IDS.forEach((g,gi)=>{const groupRoles=shuffleArray(roles);for(let i=0;i<4;i++){const p=shuffled[gi*4+i];p.groupId=g;p.fixedRole=groupRoles[i];members[g].push(p.participantId);}});
   GROUP_IDS.forEach(g=>next.roster.groups[g].memberIds=members[g]);next.roster.assignmentStatus='complete';
-  next.modules.m5=freshM5State(next.roster.participants);
-  await saveState(next,{note:'Randomized 16-person groups and fixed roles; reset M5 assignment',entityType:'roster',entityId:'randomized'});
+  await saveState(next,{note:'Randomized 16-person groups and fixed roles; local M5 state will reset against the new roster',entityType:'roster',entityId:'randomized'});
 }
 async function randomizeScores(){
   if(!requireEditor())return;
@@ -1640,25 +1658,30 @@ async function randomizeScores(){
 }
 async function randomizeM5(){
   if(!requireEditor())return;
-  if(dirty){alert('请先保存或放弃当前未保存的修改，再进行 M5 身份分配。');return;}
-  if(pendingRemote){alert('云端已有新版本，请先载入最新资料。');return;}
-  const rolesComplete=GROUP_IDS.every(g=>ROLE_DEFS.every(r=>cloudState.roster.participants.some(p=>p.groupId===g&&p.fixedRole===r.code)));
+  if(dirty){alert('请先保存或放弃分组／岗位页面尚未保存的修改，再进行 M5 身份分配。');return;}
+  if(pendingRemote){alert('云端分组或岗位资料有更新，请先载入最新资料，再进行 M5 身份分配。');return;}
+  const participants=cloudState.roster.participants;
+  const rolesComplete=GROUP_IDS.every(g=>ROLE_DEFS.every(r=>participants.some(p=>p.groupId===g&&p.fixedRole===r.code)));
   if(!rolesComplete){alert('请先完成 A–D 四组固定岗位分配。');return;}
-  const locked=cloudState.transitions.M4_TO_M5.status==='locked';
-  const branch=locked?(cloudState.transitions.M4_TO_M5.passed?'M4_PASS':'M4_FAIL'):($('#m5BranchSelect')?.value||'M4_PASS');
-  if(cloudState.modules.m5.status!=='not_assigned'&&!confirm('现有 M5 身份与人物状态将被新随机结果覆盖。继续吗？'))return;
-  const next=clone(cloudState);const participants=next.roster.participants;const hosts=participants.filter(p=>p.fixedRole==='HOST');
-  const leader=shuffleArray(hosts)[0];const others=shuffleArray(participants.filter(p=>p.participantId!==leader.participantId));
+  const current=getLocalM5State(participants);
+  const branch=$('#m5BranchSelect')?.value||current.selectedBranch||'M4_PASS';
+  if(current.status!=='not_assigned'&&!confirm('现有本机 M5 身份与人物状态将被新随机结果覆盖。其他设备的 M5 游戏状态不会改变。继续吗？'))return;
+  const hosts=participants.filter(p=>p.fixedRole==='HOST');
+  const leader=shuffleArray(hosts)[0];
+  const others=shuffleArray(participants.filter(p=>p.participantId!==leader.participantId));
   const backstage=branch==='M4_PASS'?5:4;const spies=branch==='M4_PASS'?2:3;
   const identities=shuffleArray([...Array(backstage).fill('BACKSTAGE'),...Array(8).fill('BLACKFAN'),...Array(spies).fill('SPY')]);
   const assigned={};assigned[leader.participantId]='LEADER';others.forEach((p,i)=>assigned[p.participantId]=identities[i]);
   const players={};[leader,...others].forEach(p=>{const role=ROLE_DEFS.find(r=>r.code===p.fixedRole);players[p.participantId]={identity:assigned[p.participantId],currentHp:assigned[p.participantId]==='LEADER'?7:role.hp,skillStatus:'ready',activeEffects:[],eliminated:false,lastSignalUsed:false,protectionUses:0};});
-  next.modules.m5={status:'assigned',selectedBranch:branch,assignedAt:new Date().toISOString(),assignedBy:actorLabel,outcome:'pending',players};
-  await saveState(next,{note:'Randomized M5 leader and faction identities using '+branch,entityType:'m5_assignment',entityId:'all-players'});
+  const next={rosterKey:m5RosterSignature(participants),status:'assigned',selectedBranch:branch,assignedAt:new Date().toISOString(),assignedBy:actorLabel,outcome:'pending',players};
+  saveLocalM5State(next);
+  store.set(M5_LOCAL_DECK_KEY,freshM5ActionDeck(next.assignedAt+'|'+Object.keys(players).sort().map(pid=>pid+':'+players[pid].identity).join('|')));
+  render();
 }
+
 function drawM5ActionCard(){
-  if(!requireEditor()||dirty||pendingRemote)return;
-  const m5=cloudState.modules.m5;
+  if(!requireEditor()||pendingRemote)return;
+  const m5=getLocalM5State(cloudState.roster.participants);
   if(m5.status==='not_assigned'){alert('请先完成 M5 身份分配，再开始抽卡。');return;}
   const deck=getLocalM5ActionDeck(m5);
   if(!deck.drawPile.length){alert('本机行动卡已全部抽完，请重洗本机卡组。');return;}
@@ -1670,8 +1693,8 @@ function drawM5ActionCard(){
   render();
 }
 function reshuffleM5ActionDeck(){
-  if(!requireEditor()||dirty||pendingRemote)return;
-  const m5=cloudState.modules.m5;
+  if(!requireEditor()||pendingRemote)return;
+  const m5=getLocalM5State(cloudState.roster.participants);
   if(m5.status==='not_assigned'){alert('请先完成 M5 身份分配。');return;}
   if(!confirm('将清除本机当前翻开的卡牌，并把本机已抽出的卡全部放回，重新洗牌 88 张行动卡。其他设备的牌堆不会改变。继续吗？'))return;
   const localDeck=getLocalM5ActionDeck(m5);
@@ -1679,10 +1702,21 @@ function reshuffleM5ActionDeck(){
   render();
 }
 async function updateM5Player(playerId,mutator,note){
-  if(!requireEditor()||dirty||pendingRemote)return;const next=clone(cloudState);const player=next.modules.m5.players[playerId];if(!player||next.modules.m5.status==='not_assigned')return;
-  mutator(player,next);const participant=next.roster.participants.find(p=>p.participantId===playerId);const role=ROLE_DEFS.find(r=>r.code===participant?.fixedRole);const hpMax=player.identity==='LEADER'?7:(role?role.hp:0);player.currentHp=Math.max(0,Math.min(hpMax,player.currentHp));player.eliminated=player.currentHp===0;
-  if(next.modules.m5.status==='assigned')next.modules.m5.status='in_progress';
-  await saveState(next,{note:note+' '+playerId,entityType:'m5_player',entityId:playerId});
+  if(!requireEditor())return;
+  if(pendingRemote){alert('云端分组或岗位资料有更新，请先载入最新资料，再操作 M5。');return;}
+  const participants=cloudState.roster.participants;
+  const m5=getLocalM5State(participants);
+  const player=m5.players[playerId];
+  if(!player||m5.status==='not_assigned')return;
+  mutator(player,m5);
+  const participant=participants.find(p=>p.participantId===playerId);
+  const role=ROLE_DEFS.find(r=>r.code===participant?.fixedRole);
+  const hpMax=player.identity==='LEADER'?7:(role?role.hp:0);
+  player.currentHp=Math.max(0,Math.min(hpMax,player.currentHp));
+  player.eliminated=player.currentHp===0;
+  if(m5.status==='assigned')m5.status='in_progress';
+  saveLocalM5State(m5);
+  render();
 }
 
 function transitionDetails(key) { const t=cloudState.transitions[key]; const summary=chapterScoreSummary(cloudState,t.sourceChapter); return {t,summary}; }
@@ -1795,7 +1829,7 @@ document.addEventListener('click', async event=>{
   }
   if(action==='save-roster'){
     if(!requireEditor())return;
-    try{const next=clone(cloudState);const updatedRoster=collectRoster();const roleChanged=updatedRoster.participants.some(p=>p.fixedRole!==cloudState.roster.participants.find(old=>old.participantId===p.participantId).fixedRole);next.roster=updatedRoster;if(roleChanged)next.modules.m5=freshM5State(updatedRoster.participants);await saveState(next,{note:roleChanged?'Saved roster; reset M5 assignment because fixed roles changed':'Saved participant grouping and fixed roles',entityType:'roster',entityId:'all-groups'});}catch(error){alert(error.message);}
+    try{const next=clone(cloudState);const updatedRoster=collectRoster();const rosterChanged=m5RosterSignature(updatedRoster.participants)!==m5RosterSignature(cloudState.roster.participants);next.roster=updatedRoster;await saveState(next,{note:rosterChanged?'Saved roster; local M5 state will reset to match the updated names and roles':'Saved participant grouping and fixed roles',entityType:'roster',entityId:'all-groups'});}catch(error){alert(error.message);}
     return;
   }
   if(action==='save-scores'){
@@ -1829,7 +1863,7 @@ document.addEventListener('click', async event=>{
   if(action==='m5-hp'){const id=actionEl.dataset.player;const delta=Number(actionEl.dataset.delta);await updateM5Player(id,p=>{p.currentHp+=delta;},'Adjusted M5 HP');return;}
   if(action==='m5-skill'){const id=actionEl.dataset.player;await updateM5Player(id,p=>{p.skillStatus=p.skillStatus==='ready'?'cooldown':p.skillStatus==='cooldown'?'next_turn':'ready';},'Changed M5 skill state');return;}
   if(action==='m5-effect'){const id=actionEl.dataset.player;const effect=actionEl.dataset.effect;await updateM5Player(id,p=>{p.activeEffects=p.activeEffects.includes(effect)?p.activeEffects.filter(x=>x!==effect):p.activeEffects.concat(effect);},'Changed M5 active effect');return;}
-  if(action==='m5-last-signal'){const id=actionEl.dataset.player;const participant=cloudState.roster.participants.find(p=>p.participantId===id);const player=cloudState.modules.m5.players[id];if(!participant||player?.identity==='BLACKFAN'||player?.lastSignalUsed||!player?.eliminated){return;}await updateM5Player(id,p=>{p.lastSignalUsed=true;},'Used M5 last signal');return;}
+  if(action==='m5-last-signal'){const id=actionEl.dataset.player;const participant=cloudState.roster.participants.find(p=>p.participantId===id);const player=getLocalM5State(cloudState.roster.participants).players[id];if(!participant||player?.identity==='BLACKFAN'||player?.lastSignalUsed||!player?.eliminated){return;}await updateM5Player(id,p=>{p.lastSignalUsed=true;},'Used M5 last signal');return;}
   if(action==='m5-protection'){const id=actionEl.dataset.player;const participant=cloudState.roster.participants.find(p=>p.participantId===id);if(participant?.fixedRole!=='FLOOR')return;await updateM5Player(id,p=>{p.protectionUses=Math.min(2,(p.protectionUses||0)+1);},'Recorded M5 successful protection');return;}
   if(action==='lock-final-broadcast'){await lockFinalBroadcast();return;}
   if(action==='lock-transition'){await lockTransition(actionEl.dataset.key);return;}
@@ -1853,7 +1887,8 @@ document.addEventListener('input', event=>{
 document.addEventListener('change', async event=>{
   const t=event.target;
   if(t.matches('[data-roster-group],[data-roster-role],[data-review]'))markDirty();
-  if(t.matches('[data-action="m5-outcome"]')){if(!requireEditor())return;const next=clone(cloudState);next.modules.m5.outcome=t.value;await saveState(next,{note:'Updated M5 outcome',entityType:'m5_outcome',entityId:'game'});}
+  if(t.matches('[data-action="m5-outcome"]')){if(!requireEditor())return;const m5=getLocalM5State(cloudState.roster.participants);m5.outcome=t.value;saveLocalM5State(m5);render();}
+  if(t.matches('#m5BranchSelect')){if(!requireEditor())return;const m5=getLocalM5State(cloudState.roster.participants);m5.selectedBranch=t.value;saveLocalM5State(m5);}
 });
 $('#authBtn').addEventListener('click',()=>isEditor()?logout():openLogin());
 $('#resetBtn').addEventListener('click',()=>{ if(!requireEditor()) return; $('#resetModal').classList.add('open'); $('#resetPassword').focus(); });
