@@ -1304,6 +1304,17 @@ function renderHome() {
   const locked=transitionRows.filter(k=>cloudState.transitions[k].status==='locked').length;
   const scoreStatus=['M1','M2','M3','M4','M6'].map(id=>{const s=chapterScoreSummary(cloudState,id);const entryStatus=s.complete?'<span class="pill ok">四组已填完</span>':`<span class="pill warn">尚缺 ${s.missing} 个评分项</span>`;return `<tr><td><b>${id}</b> ${CHAPTER_LABELS[id]}</td><td>${entryStatus}</td><td class="n">${s.complete?fmt(s.average):'—'}</td><td>${id==='M6'?(s.complete?'<span class="pill ok">基础 20 + 评分 80 完整</span>':'<span class="pill warn">基础 20 已计入</span>'):statusPill(cloudState.scores.chapterResults[id].status)}</td></tr>`;}).join('');
   return `<section class="hero"><div class="eyebrow">SPATULA RADIO · CLOUD CONSOLE</div><h1>《锅铲电台：注意事项》</h1><p>16 名营员 · A–D 四组 · 六章任务 · 多设备共享执行记录。所有规则以最新完整执行手册为准；未定事项保持待确认。</p></section>
+  <section class="card" style="margin:16px 0 18px">
+    <div class="section-head"><div><div class="eyebrow">STAFF CODE · ONBOARDING NOTICE</div><h2 style="margin:3px 0 0">入营员工守则</h2></div><span class="pill warn">全体员工须遵守</span></div>
+    <p class="muted small" style="margin:7px 0 12px">欢迎加入锅铲电台。正式开始工作前，请先阅读并遵守以下守则：</p>
+    <ol style="margin:0;padding-left:24px;display:grid;gap:9px;line-height:1.75">
+      <li>未经许可，不得进入尚未开放的房间或区域。</li>
+      <li>发现设备、档案或场地出现异常，必须立即向台长报告。</li>
+      <li>未经许可，不得擅自带走、交换或销毁电台档案。</li>
+      <li>电台内应保持安静，并随时注意仪容与衣着得体。</li>
+      <li>听见广播后，应先确认广播内容，再采取行动。</li>
+    </ol>
+  </section>
   <div class="facts"><div class="fact"><b>${participants}</b><span>营员代号</span></div><div class="fact"><b>${groupCount}/4</b><span>组别成员结构</span></div><div class="fact"><b>${groupsReady}/4</b><span>岗位分配完整组</span></div><div class="fact"><b>${locked}/4</b><span>已锁定动态分支</span></div></div>
   <div class="grid g2">
     <section class="card"><div class="section-head"><h3>当前云端状态</h3><span class="pill ok">schemaVersion 2</span></div><div class="stat">REV ${revision}</div><p class="muted small">Google Sheets 保存共享 JSON；页面每 5 秒检查更新。编辑者：${isEditor()?esc(actorLabel):'访客／只读'}。</p><div class="actions"><a class="btn alt" href="#teams">管理分组与岗位</a><a class="btn alt" href="#scores">录入章节评分</a></div></section>
