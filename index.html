@@ -1160,136 +1160,236 @@ function render() {
 function renderStory() {
   return `<section class="story-page" aria-labelledby="storyTitle">
     <section class="story-terminal">
-      <div class="story-terminal-top"><span class="story-live">SIGNAL DETECTED · FM13</span><span>ARCHIVE NO. 013 / READ ONLY</span></div>
+      <div class="story-terminal-top"><span class="story-live">SIGNAL DETECTED · FM13</span><span>ARCHIVE NO. 001 / FULL RECORD</span></div>
       <div class="eyebrow" style="color:var(--story-dim)">SPATULA RADIO · FICTION ARCHIVE</div>
       <h1 id="storyTitle">锅铲电台：ON AIR</h1>
-      <p class="story-subtitle">锅铲电台短篇小说 · 悬疑／轻怪谈／第一人称</p>
-      <div class="story-terminal-meta"><span>FILE 013</span><span>5 CHAPTERS</span><span>FM13</span><span>ON AIR</span></div>
-      <p class="story-terminal-lead">那是锅铲电台停播后的第七年。</p>
-      <p class="story-terminal-lead">我成为了这里的新员工，员工证上写着：A 组｜情报员。</p>
-      <p class="story-terminal-lead">电台重新开张的第一天，台长递给我们一叠员工守则。“欢迎回来。虽然你们是新人，但这里一直在等人。”</p>
-      <p class="story-terminal-lead">我没太在意，直到广播响起。</p>
-      <div class="story-quote" style="color:var(--story-glow);background:transparent;border-color:var(--story-edge)">“新员工请注意，讯号台即将重启。请各岗位就位。”</div>
-      <p class="story-terminal-lead">电流声里，似乎还有另一个声音：“……别让他们再漏掉了。”我抬头，其他人却像什么也没听见。</p>
+      <p class="story-subtitle">悬疑 · 轻怪谈 · 第一人称短篇</p>
+      <div class="story-terminal-meta"><span>FILE 001</span><span>8 SECTIONS</span><span>FM13</span><span>ON AIR</span></div>
+      <p class="story-terminal-lead">A 组情报员的电台重启记录。</p>
+      <p class="story-terminal-lead">锅铲电台停播了很多年。关于它停播的原因，留下的说法各不相同。有人说是经营不善，有人说是听众逐渐减少，也有人记得，最后一档节目结束后，电台便再也没有传出过声音。可究竟发生了什么，始终没有人说得清。</p>
+      <p class="story-terminal-lead">直到今年，它突然宣布重新开张。</p>
+      <p class="story-terminal-lead">我成为了其中一名新员工。员工证上写着：A 组｜情报员。</p>
+      <div class="story-quote" style="color:var(--story-glow);background:transparent;border-color:var(--story-edge)">“电台已经沉寂太久了。这次重新招聘，希望大家认真完成工作，让锅铲电台再次开播。”</div>
+      <p class="story-terminal-lead">台长说话时，头顶的广播突然传出一阵沙沙声。他停顿了一秒，继续说道：“另外，请各位务必遵守广播中的指示。”</p>
+      <p class="story-terminal-lead">我以为那只是设备老旧。直到我发现，广播偶尔会在没有人操作的情况下自行播放。里面夹杂着陌生的说话声，有时清晰，有时只剩断断续续的杂音。</p>
     </section>
 
     <div class="story-index" role="group" aria-label="小说章节索引">
-      <div class="story-index-label">FREQUENCY INDEX · 章节索引</div>
-      <button type="button" data-story-jump="story-ch1">01 · 空白的颜色</button>
-      <button type="button" data-story-jump="story-ch2">02 · 档案里没有的人</button>
-      <button type="button" data-story-jump="story-ch3">03 · 五个人，五种说法</button>
-      <button type="button" data-story-jump="story-ch4">04 · 最后的频率</button>
-      <button type="button" data-story-jump="story-ch5">05 · ON AIR</button>
+      <div class="story-index-label">FREQUENCY INDEX · 档案目录</div>
+      <button type="button" data-story-jump="story-prologue">00 · 新员工守则</button>
+      <button type="button" data-story-jump="story-ch1">01 · 讯号台重启</button>
+      <button type="button" data-story-jump="story-ch2">02 · 档案 101</button>
+      <button type="button" data-story-jump="story-ch3">03 · 随叫随到</button>
+      <button type="button" data-story-jump="story-ch4">04 · 你说得对</button>
+      <button type="button" data-story-jump="story-ch5">05 · 来人护驾</button>
+      <button type="button" data-story-jump="story-ch6">06 · 电台试运行</button>
+      <button type="button" data-story-jump="story-epilogue">07 · ON AIR</button>
     </div>
 
-    <article class="story-chapter" id="story-ch1">
-      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 01 · M1</div><h2>一、空白的颜色</h2></div><span class="story-chapter-number">01</span></div>
+    <article class="story-chapter" id="story-prologue">
+      <div class="story-chapter-head"><div><div class="story-chapter-code">PROLOGUE · STAFF NOTICE</div><h2>序章｜新员工守则</h2></div><span class="story-chapter-number">00</span></div>
       <div class="story-copy">
-        <p>M1，我负责观察图纸。</p>
-        <p>整张结构图都在我面前，只有 A 组负责的区域被框了起来。方块缺少颜色，几个角落被墨水遮住。我把观察到的内容告诉主持人，再由他转述给制作人。</p>
-        <p>听起来简单，做起来却像隔着几堵墙说话。</p>
-        <p>“左边第二格，应该是蓝色。”我说。</p>
-        <p>主持人漏了一个“第二”，制作人便涂错了第一格。</p>
-        <p>三分钟沉默限制开始后，主持人只能用手势。我忽然觉得，我们不像在修理机器，更像一群试图拼回同一段记忆的人。</p>
-        <p>讯号台终于亮起，广播却没有音乐，只有一串杂音。随后，一个断断续续的声音从扬声器里传来：</p>
+        <p>锅铲电台停播了很多年。关于它停播的原因，留下的说法各不相同。有人说是经营不善，有人说是听众逐渐减少，也有人记得，最后一档节目结束后，电台便再也没有传出过声音。可究竟发生了什么，始终没有人说得清。</p>
+        <p>直到今年，它突然宣布重新开张。</p>
+        <p>我成为了其中一名新员工。</p>
+        <p>员工证上写着：</p>
+        <div class="story-quote">A 组｜情报员。</div>
+        <p>报到当天，台长给我们每人一份员工守则。</p>
+        <p>“电台已经沉寂太久了。这次重新招聘，希望大家认真完成工作，让锅铲电台再次开播。”</p>
+        <p>他说话时，头顶的广播突然传出一阵沙沙声。</p>
+        <p>台长停顿了一秒，继续说道：</p>
+        <div class="story-quote">“另外，请各位务必遵守广播中的指示。”</div>
+        <p>我以为那只是设备老旧。</p>
+        <p>直到我发现，广播偶尔会在没有人操作的情况下自行播放。里面夹杂着陌生的说话声，有时清晰，有时只剩断断续续的杂音。</p>
+      </div>
+    </article>
+
+    <article class="story-chapter" id="story-ch1">
+      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 01 · M1</div><h2>第一章｜讯号台重启</h2></div><span class="story-chapter-number">01</span></div>
+      <div class="story-copy">
+        <p>我们的第一项任务，是修复讯号台。</p>
+        <p>工作人员交给每组一张残破的蓝图。图纸上的颜色被涂去了一部分，某些角落甚至完全无法辨认。四组必须分别修复大型结构的一部分，最后再把它们连接起来。</p>
+        <p>看起来不难。</p>
+        <p>直到广播宣布第一条特别规则：</p>
+        <div class="story-quote">「每次广播结束后的三分钟内，所有员工必须保持沉默。」</div>
+        <p>起初大家不以为意。</p>
+        <p>然而，当主持人试图通过对讲机传达讯息时，倒数已经开始。我们只能靠手势和眼神互相确认。</p>
+        <p>三分钟很短。</p>
+        <p>但足够让一句完整的指令变成一场误会。</p>
+        <p>最后，我们依靠彼此手上的残破蓝图，终于修复了讯号台。</p>
+        <p>当最后一块结构接上时，所有灯光同时亮起。</p>
+        <p>广播却没有播放音乐。</p>
+        <p>只有一串刺耳的杂音。</p>
+        <p>随后，一个断断续续的声音传来：</p>
         <div class="story-quote">“欢迎回到..锅..铲电台。”（断断续续）</div>
+        <p>没有人说话。</p>
+        <p>因为广播结束后的三分钟，已经开始了。</p>
       </div>
     </article>
 
     <article class="story-chapter" id="story-ch2">
-      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 02 · M2 / M3</div><h2>二、档案里没有的人</h2></div><span class="story-chapter-number">02</span></div>
+      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 02 · M2</div><h2>第二章｜档案 101</h2></div><span class="story-chapter-number">02</span></div>
       <div class="story-copy">
-        <p>M2 的档案被拆成四份。每个人只能读自己的文件，再用口头方式交换。</p>
-        <p>时间线拼到一半，出现一个空档：一份通知被记录为“已发送”，却找不到任何人确认收到。</p>
-        <p>“可能只是漏签。”制作人说。</p>
-        <p>“也可能是有人以为，别人会负责。”我回答。</p>
-        <p>M3 更像一场混乱的日常。每组只有八点资源，五个站点，还有随时可能响起的紧急广播。</p>
-        <p>我们刚安排好任务，所有站点便突然暂停。每组必须腾出四点，派两个人处理突发清理。</p>
-        <p>我和场务员走进走廊尽头的储藏间。那里堆满灰尘，门后却有一只干净得不合常理的旧柜子。</p>
-        <p>柜面贴着“禁止触碰”。上面有两个标记：</p>
-        <div class="story-clue" aria-label="柜面标记">13<br>41（）7</div>
-        <p>括号里的字像是被磨掉了。</p>
-        <p>我只看了一眼，就把它们记进本子。</p>
+        <p>讯号台恢复之后，系统自动接收到一批旧备份。</p>
+        <p>那些文件记录着锅铲电台过去的经营状况、节目安排，以及员工之间的往来。</p>
+        <p>我们的第二项任务，就是把这些零散资料重新整理。</p>
+        <p>广播同时宣布第二条规则：</p>
+        <div class="story-quote">「相互佐证的信息，也可能只是两个互相支持的假信息。」</div>
+        <p>这句话让整个档案室陷入混乱。</p>
+        <p>一开始，我们认为只要两份文件的内容相同，就足以证明事情是真的。</p>
+        <p>但当我重新检查文件来源时，发现两份看似独立的记录，竟然引用了同一份未经核实的原始资料。</p>
+        <p>它们不是互相证明。</p>
+        <p>而是在重复同一个错误。</p>
+        <p>我们开始重新审视每一份档案，区分真实、错误、重复和不完整的资讯。</p>
+        <p>最终，一条关于电台兴衰的时间线逐渐浮现。</p>
+        <p>只是，我在其中发现一个奇怪的空档。</p>
+        <p>电台停播前，似乎曾经有一档特别节目完成录制。</p>
+        <p>可是档案里没有播出记录。</p>
+        <p>也没有取消记录。</p>
+        <p>就像那档节目从来没有存在过。</p>
       </div>
     </article>
 
     <article class="story-chapter" id="story-ch3">
-      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 03 · M4</div><h2>三、五个人，五种说法</h2></div><span class="story-chapter-number">03</span></div>
+      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 03 · M3</div><h2>第三章｜随叫随到</h2></div><span class="story-chapter-number">03</span></div>
       <div class="story-copy">
-        <p>晚上，五位前辈轮流接受访问。</p>
-        <p>热心前辈怀念电台的黄金年代；冷淡主管谈成本和收听率；质疑者认为电台没有及时改变；紧张新人记得转型时期的混乱；神秘嘉宾则提到一档录完却从未播出的特别节目。</p>
-        <p>网络、短视频和串流平台改变了听众，疫情又让节目制作变得困难。电台曾策划特别节目，希望重新吸引听众。</p>
-        <p>我负责记录。</p>
-        <p>访问神秘嘉宾时，我问：</p>
-        <div class="story-quote">“节目既然已经录完，最后是谁决定不播的？”</div>
-        <p>他看着镜头，笑了一下。</p>
-        <div class="story-quote">“你们真的觉得，节目没有播出，就代表没有人听过吗？”</div>
-        <p>制作人的手机仍在录影。</p>
-        <p>离开前，我回头看了一眼空着的第五张椅子。椅背上贴着一张旧标签：</p>
-        <div class="story-quote">下一位主持人。</div>
+        <p>第三天？不，是第二项任务结束后的下午，我们终于开始检查整栋电台大楼。</p>
+        <p>这里已经多年没有正常运作，许多房间积满灰尘，器材散落，连主控室都显得异常空荡。</p>
+        <p>我们的第三项任务，是大扫除。</p>
+        <p>广播宣布：</p>
+        <div class="story-quote">「请按照各空间的实际使用频率，由高至低依序清理。」</div>
+        <p>我们依照空间使用频率安排工作，从最常使用的地方开始，再逐步处理较少使用的区域。</p>
+        <p>期间，系统不断发布突发工作通知。</p>
+        <p>每当通知响起，所有人必须暂停手上的工作，重新调配人手。</p>
+        <p>我原以为这只是一场普通的清洁任务。</p>
+        <p>直到我们把主控室整理干净。</p>
+        <p>原本空荡荡的房间里，竟然出现了一座档案柜。</p>
+        <p>它像是一直在那里，只是过去被灰尘和杂物遮住了。</p>
+        <p>柜面刻着许多号码。</p>
+        <p>其中两个特别显眼：</p>
+        <div class="story-clue" aria-label="档案柜号码">13<br>41（）7</div>
+        <p>括号里的字符已经磨损，无法辨认。</p>
+        <p>柜子旁边贴着一张纸：</p>
+        <div class="story-quote">「未经许可，禁止触碰。」</div>
+        <p>台长检查后，允许我们查看内部的资料。</p>
+        <p>里面存放着一批旧员工档案。</p>
+        <p>有些名字已经褪色，有些照片甚至没有留下任何记录。</p>
+        <p>我翻到最后一页。</p>
+        <p>上面只有一句话：</p>
+        <div class="story-quote">「请联系所有曾经在这里工作过的人。」</div>
       </div>
     </article>
 
     <article class="story-chapter" id="story-ch4">
-      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 04 · M5 / M6</div><h2>四、最后的频率</h2></div><span class="story-chapter-number">04</span></div>
+      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 04 · M4</div><h2>第四章｜你说得对</h2></div><span class="story-chapter-number">04</span></div>
       <div class="story-copy">
-        <p>第二天，M5 让所有人站到不同阵营。昨天并肩修理讯号台的人，如今必须互相防备。</p>
-        <p>游戏结束后，台长只说：</p>
-        <div class="story-quote">“别忘记，你们原本是为了让电台重新开播才来的。”</div>
-        <p>下午，我们进入旧控制室。</p>
-        <p>第一道锁需要解出 A、B、C 三个变量。桌上的记录刻意区分「+」和「&amp;」。</p>
-        <p>我们算出 17、3、8，输入 1738。</p>
-        <p>第二道锁后，是五张撕碎的纸条。</p>
-        <p>纸条上有五个人的名字：宇乾、家豪、康康、阿玲、俊豪。</p>
-        <p>宇乾是第一任主持人；家豪说阿玲很有才华，却最终离开；康康曾在黄金年代末期见过创始人；阿玲留下最后的播客，希望下一任主持人撑起节目；俊豪则说自己辜负了前辈。</p>
-        <p>我们把纸条排成 5、1、2、4、3，密码锁应声打开。</p>
-        <p>第三道锁是一张覆在键盘上的透明薄膜。黑色印记深浅不一，我们找出 3817。</p>
-        <p>背包里有五个文件夹：01、07、09、13、18。</p>
-        <p>我几乎没有犹豫，拿起 13 号。</p>
-        <p>文件夹里的待办事项写着：</p>
-        <p>档案归位、声音收录、茶水准备、留下记录。</p>
-        <p>桌上的四个文件夹、一支麦克风、两个茶杯、七支铅笔，组成最后的数字——4127。</p>
-        <p>负责人核对纸张，点了点头。</p>
-        <p>纸上没有解释电台为何没落，也没有写出节目为什么没播。</p>
-        <p>只有一句：</p>
-        <div class="story-quote">“请把你们找到的声音，带到最后一场广播。”</div>
+        <p>晚上，我们按照档案中的联系方式，联系了五位旧员工。</p>
+        <p>其中四位是在电台倒闭前已经共事多年的员工，另一位则是在电台最后时期才加入的新人。</p>
+        <p>我们被要求遵守两条规则：</p>
+        <div class="story-quote">「单次访问每位员工不得超过五分钟。」</div>
+        <div class="story-quote">「每位受访者必须在陈述中掺入三分假话。」</div>
+        <p>五分钟，三分假话。</p>
+        <p>听起来不像访问，更像是一场审讯。</p>
+        <p>第一位员工谈起过去的黄金年代。</p>
+        <p>第二位谈起节目预算和经营问题。</p>
+        <p>第三位认为电台没有跟上时代。</p>
+        <p>第四位则提到了那档从未播出的特别节目。</p>
+        <p>最后一位新人，始终不愿意看着镜头。</p>
+        <p>五个人给出了五种说法。</p>
+        <p>有人说，电台倒闭是因为听众离开；有人说，是因为内部管理出了问题；也有人认为，真正的问题始终没有被任何人解决。</p>
+        <p>他们的证词有真有假。</p>
+        <p>我必须记录，也必须判断。</p>
+        <p>访问结束前，我问最后一位员工：</p>
+        <div class="story-quote">“既然大家都知道电台出了问题，为什么没有人阻止它停播？”</div>
+        <p>他看了我一眼。</p>
+        <div class="story-quote">“因为那时候，已经没有人愿意继续听了。”</div>
+        <p>他顿了一下。</p>
+        <div class="story-quote">“至少……我们以为是这样。”</div>
       </div>
     </article>
 
     <article class="story-chapter" id="story-ch5">
-      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 05 · ON AIR</div><h2>五、ON AIR</h2></div><span class="story-chapter-number">05</span></div>
+      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 05 · M5</div><h2>第五章｜来人护驾</h2></div><span class="story-chapter-number">05</span></div>
       <div class="story-copy">
-        <p>傍晚，四组一起用餐、清理场地。</p>
-        <p>六点，台长请我们坐下，播放回顾影片。</p>
-        <p>画面从报到开始：我们修理讯号台、交换档案、争论资源、访问前辈、互相对抗，又一起解开密室。</p>
-        <p>我看见自己低头写字的样子。</p>
-        <p>随后，五段采访素材依次出现。</p>
-        <p>神秘嘉宾的声音再次响起：</p>
-        <div class="story-quote">“你们真的觉得，节目没有播出，就代表没有人听过吗？”</div>
-        <p>下一秒，片名出现：</p>
-        <div class="story-quote">《锅铲电台：注意事项》——首期特别节目。</div>
-        <p>我终于明白，所谓重启，不是把旧电台恢复成从前的样子。</p>
-        <p>这两天发生的一切，本来就是一档节目。</p>
-        <p>我们的选择、争执、失误和合作，都成了它的内容。</p>
-        <p>我们不是来寻找最后一段广播的人。</p>
-        <p><strong>我们就是那段广播。</strong></p>
-        <p>影片结束，扬声器传来一声提示音。</p>
-        <div class="story-quote">“这里是锅铲电台。感谢收听。”</div>
-        <p>我合上笔记本，在最后一页写下：</p>
-        <div class="story-quote">讯号已恢复。记录仍在继续。</div>
-        <p>离开时，我忍不住回头。</p>
-        <p>旧控制室的屏幕明明已经关了，却在黑暗里亮起一行小字：</p>
+        <p>第二天，电台系统宣布进入特别节目筹备阶段。</p>
+        <p>但就在所有人准备开始工作时，广播突然发布紧急通知：</p>
+        <div class="story-quote">「主播席位即将重新认证。」</div>
+        <p>系统从四组主持人当中随机选出一名主播。</p>
+        <p>随后，广播宣布：</p>
+        <div class="story-quote">「只要夺取主播手中的麦克风，即可获得主播席位的认证资格。」</div>
+        <p>一场争夺战就此展开。</p>
+        <p>每个人都有自己支持的人。</p>
+        <p>有人希望原本的主播继续留任，有人认为应该让新人接手，也有人只是想证明自己比别人更适合这个位置。</p>
+        <p>原本合作的员工，突然站到了不同立场。</p>
+        <p>我没有参与争夺。</p>
+        <p>身为情报员，我知道有时候最重要的不是争取发言权，而是判断谁正在试图改变局势。</p>
+        <p>混乱中，麦克风几次险些落地。</p>
+        <p>直到最后一刻，我们终于成功守住了主播。</p>
+        <p>广播响起：</p>
+        <div class="story-quote">“认证完成。”<br>“主播席位保留。”<br>“所有员工请恢复工作。”</div>
+        <p>台长走进控制室，目光从我们身上扫过，最后停在主播手里的麦克风上。</p>
+        <div class="story-quote">“主播已经确定。接下来，各岗位回到工作位置——我们要开始制作节目了。”</div>
+      </div>
+    </article>
+
+    <article class="story-chapter" id="story-ch6">
+      <div class="story-chapter-head"><div><div class="story-chapter-code">CHAPTER 06 · M6</div><h2>第六章｜电台试运行</h2></div><span class="story-chapter-number">06</span></div>
+      <div class="story-copy">
+        <p>最后一项任务，是让锅铲电台真正重新开播。</p>
+        <p>系统宣布：</p>
+        <div class="story-quote">「所有四种节目必须成功录制，并且正式播出。」</div>
+        <p>四种节目分别是：</p>
+        <div class="story-quote">真人实境、美食节目、出外景，以及播客。</div>
+        <p>我们必须完成全部制作。</p>
+        <p>真人实境节目以密室挑战为主题。我们进入旧控制室，寻找被遗忘的母带，最后在一堆文件夹中找到正确编号。</p>
+        <p>美食节目则由各组亲自准备食物。</p>
+        <p>厨房里充满了锅碗瓢盆的声音。有人负责切菜，有人负责烹煮，也有人不断确认时间。</p>
+        <p>出外景节目要求我们前往不同地点完成现场工作。</p>
+        <p>这一次，我们不只是拍摄环境，更必须亲自整理场地，让节目内容真正有意义。</p>
+        <p>最后是播客。</p>
+        <p>我们重新整理昨天访问五位旧员工的录影资料，筛选出真正属于我们的片段，排除那些混杂其中的干扰素材。</p>
+        <p>我再次翻开自己的笔记。</p>
+        <p>五个人的说法、时间线中的空档、柜面上的编号。</p>
+        <p>那些曾经无法理解的事情，终于有了彼此对应的位置。</p>
+        <p>四种节目，全部完成。</p>
+        <p>录制、检查、整理、播出。</p>
+        <p>晚上六点，锅铲电台的所有频道同时亮起。</p>
+      </div>
+    </article>
+
+    <article class="story-chapter" id="story-epilogue">
+      <div class="story-chapter-head"><div><div class="story-chapter-code">EPILOGUE · FINAL TRANSMISSION</div><h2>终章｜ON AIR</h2></div><span class="story-chapter-number">07</span></div>
+      <div class="story-copy">
+        <p>我们坐在主控室里，等待最后一条广播。</p>
+        <p>先是一阵熟悉的沙沙声。</p>
+        <p>然后，系统终于传来了清晰的声音：</p>
+        <div class="story-quote">“感谢各位新员工。”<br>“恭喜各位成功完成本次试运行。”<br>“经过两天的努力，锅铲电台已经成功录制并播出了四种节目。”<br>“你们共同完成的节目，名称为——”</div>
+        <p>广播停顿了一下。</p>
+        <p>我抬起头。</p>
+        <div class="story-quote">“《锅铲电台：注意事项》。”<br>“感谢各位收听，也感谢所有员工的付出。”<br>“锅铲电台，即日起正式恢复播出。”</div>
+        <p>屏幕逐渐暗下。</p>
+        <p>最后，只留下三行文字：</p>
       </div>
       <div class="story-ending" style="margin-top:18px">
-        <div class="story-ending-label">FINAL TRANSMISSION · 13TH FREQUENCY</div>
+        <div class="story-ending-label">FINAL TRANSMISSION · SIGNAL RESTORED</div>
         <div class="story-ending-line">SPATULA RADIO</div>
         <div class="story-ending-line">ON AIR</div>
         <div class="story-ending-line">SIGNAL RESTORED</div>
       </div>
-      <p class="story-copy" style="text-align:center;margin-top:8px">而我确定，这一次，没有人按下播放键。</p>
+      <div class="story-copy" style="margin-top:18px">
+        <p>我合上笔记本。</p>
+        <p>原来我们从一开始就不是单纯被招聘进来工作的员工。</p>
+        <p>我们是这档节目的制作团队。</p>
+        <p>而这两天所经历的一切，就是节目本身。</p>
+        <p>我最后看了一眼主控室。</p>
+        <p>那个刻满号码的档案柜仍然静静地摆在那里。</p>
+        <div class="story-clue" aria-label="档案柜号码">13<br>41（）7</div>
+        <p>我不知道括号里的字究竟是什么。</p>
+        <p>但这一次，我没有再试图找出答案。</p>
+        <p>因为广播已经重新响起了。</p>
+      </div>
     </article>
-
-    <div class="story-author-note"><strong>创作说明：</strong>故事对人物经历和场景作了文学加工；M4 特别节目未播出的直接原因仍保留悬念，没有提前确定最终真相。M6 密室保留现有谜题答案与 13 号档案线索。</div>
+    <div class="story-author-note"><strong>ARCHIVE STATUS：</strong>SPATULA RADIO · ON AIR。故事档案依照最新小说修订版收录；档案柜编号「13」与「41（）7」仍保留未解状态。</div>
   </section>`;
 }
 function renderNotInitialized() {
