@@ -1443,11 +1443,24 @@ function renderTeams() {
   <p class="muted small" style="margin-top:10px">M1 对应：情报员＝Observer、主持人＝Communicator、制作人＝Builder、场务员＝Coordinator。M4 对应：主持人＝Interviewer、场务员＝Co-host、情报员＝Note-taker、制作人＝Producer。M5 阵营身份与固定岗位独立分配。</p>
   <div class="actions roster-actions"><button class="btn alt" data-action="randomize-roster" ${isEditor()?'':'disabled'}>随机分配分组与岗位</button><button class="btn accent" data-action="save-roster" ${isEditor()?'':'disabled'}>保存分组与岗位</button><span class="muted small">随机分配后自动保存；每组正好 4 人，且岗位不可重复。</span></div>`;
 }
-function scoreDef(chapterId) { return cloudState.scores.rubrics[chapterId]; }
+const M2_RUBRIC = {
+  rubricVersion: 'M2-2026-12-24',
+  items: [
+    {id:'information_exchange_teamwork',label:'资讯交流与团队协作',maxScore:15},
+    {id:'eight_timestamps_completeness',label:'八个时间点的资料完整度',maxScore:32},
+    {id:'timeline_order_accuracy',label:'时间线排序准确度',maxScore:16},
+    {id:'archive_filtering_evidence_judgment',label:'档案筛选与证据判断',maxScore:17},
+    {id:'final_presentation_explanation',label:'最终呈现与讲述',maxScore:20}
+  ]
+};
+function effectiveRubric(state, chapterId) {
+  return chapterId==='M2' ? M2_RUBRIC : state.scores.rubrics[chapterId];
+}
+function scoreDef(chapterId) { return effectiveRubric(cloudState, chapterId); }
 function groupScore(chapterId, groupId) { return cloudState.scores.entries[chapterId].groups[groupId]; }
 function scoreMax(chapterId) { const sum=scoreDef(chapterId).items.reduce((n,x)=>n+x.maxScore,0); return sum+(chapterId==='M6'?20:0); }
 function chapterScoreSummary(state, chapterId) {
-  const rubric=state.scores.rubrics[chapterId]; const groups=state.scores.entries[chapterId].groups; let complete=true, allReviewed=true, missing=0; const totals={};
+  const rubric=effectiveRubric(state,chapterId); const groups=state.scores.entries[chapterId].groups; let complete=true, allReviewed=true, missing=0; const totals={};
   const basePoints=chapterId==='M6'?20:0;
   GROUP_IDS.forEach(g=>{const record=groups[g];let total=basePoints;rubric.items.forEach(item=>{const s=record.items[item.id]?.score;if(typeof s!=='number'||!Number.isFinite(s)){complete=false;missing++;}else total+=s;});totals[g]=total;if(record.reviewStatus!=='reviewed')allReviewed=false;});
   const average=complete?Math.round(((totals.A+totals.B+totals.C+totals.D)/4)*100)/100:null;
@@ -1661,7 +1674,7 @@ function renderM5Panel(){
 function transitionInfo() {
   return {
     M1_TO_M2:{pass:'回声确认频道',fail:'单线传讯',passText:'M2 口头交换档案时，每组可使用一次复述核对机会。',failText:'M2 档案交换期间，每次只能由一名成员发言。'},
-    M2_TO_M3:{pass:'交叉索引',fail:'原档封存',passText:'M3 开始前，每组可查阅一份相同补充索引，确认两个预先指定站点的标准优先级。',failText:'M3 开始后的前 1 小时，每组最多只能使用 7 点；一小时后才可动用第 8 点。'},
+    M2_TO_M3:{pass:'交叉索引',fail:'原档封存',passText:'M3 开始前，每组可进行一次索引，确认两个预先指定站点的标准优先级。',failText:'M3 开始后的前 1 小时，每组最多只能使用 7 点；一小时后才可动用第 8 点。'},
     M3_TO_M4:{pass:'备用资源额度（吐真喷雾）',fail:'调度审批制',passText:'M4 期间每组获得一次吐真喷雾使用机会。',failText:'M4 每轮 Setup 3 分钟、正式访问 5 分钟；五轮每轮仍为 12 分钟。'},
     M4_TO_M5:{pass:'认证系统开放',fail:'认证系统开放失败',passText:'M5 阵营人数：主播 1、幕后 5、黑粉 8、间谍 2。',failText:'M5 阵营人数：主播 1、幕后 4、黑粉 8、间谍 3。'}
   };
@@ -1710,10 +1723,13 @@ function collectRoster() {
 function collectScores() {
   const chapter=activeScoreChapter;
   const next=clone(cloudState);
-  const rubric=next.scores.rubrics[chapter];
+  const rubric=effectiveRubric(next,chapter);
+  if(chapter==='M2') next.scores.rubrics.M2=clone(M2_RUBRIC);
   const now=new Date().toISOString();
   GROUP_IDS.forEach(g=>{
     const rec=next.scores.entries[chapter].groups[g];
+    rec.items=rec.items||{};
+    rubric.items.forEach(it=>{if(!rec.items[it.id])rec.items[it.id]={score:null,note:''};});
     let complete=true;
     let changedContent=false;
     const wasReviewed=rec.reviewStatus==='reviewed';
@@ -1762,7 +1778,7 @@ async function randomizeScores(){
   const chapter=activeScoreChapter;if(chapter==='M5')return;
   if(cloudState.scores.chapterResults[chapter]?.status==='locked'){alert(chapter+' 已锁分，不能随机覆盖。');return;}
   if(!confirm('将为 '+chapter+' 的 A–D 四组生成随机测试分数，并清除该章复核记录。此操作会保存到云端。继续吗？'))return;
-  const next=clone(cloudState);const rubric=next.scores.rubrics[chapter];
+  const next=clone(cloudState);const rubric=effectiveRubric(next,chapter);if(chapter==='M2')next.scores.rubrics.M2=clone(M2_RUBRIC);
   GROUP_IDS.forEach(g=>{const rec=next.scores.entries[chapter].groups[g];rubric.items.forEach(it=>{rec.items[it.id]={score:Math.floor(Math.random()*(it.maxScore*10+1))/10,note:'测试随机分数'};});rec.status='submitted';rec.reviewStatus='not_reviewed';rec.reviewerLabel='';rec.submittedAt=new Date().toISOString();rec.reviewedAt=null;});
   next.scores.chapterResults[chapter]={status:'not_ready',average:null,passed:null,branchCode:null,groupTotals:{},lockedAt:null,lockedByLabel:'',rubricVersion:rubric.rubricVersion};
   const transitionKey=chapter+'_TO_'+({M1:'M2',M2:'M3',M3:'M4',M4:'M5'}[chapter]||'');
