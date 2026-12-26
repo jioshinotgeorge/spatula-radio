@@ -1508,7 +1508,9 @@ function renderScores() {
     ${activeScoreChapter==='M2'?`<section class="card" style="margin:0 0 14px;padding:16px 18px">
       <div class="eyebrow">M2 · ARCHIVE 101 · CASE BRIEF</div>
       <h2 style="margin:4px 0 12px;font-size:20px">《罗伯特的宅邸》｜剧情简介</h2>
-      <div class="story-copy" style="line-height:1.9">
+      <div class="notice warn" style="margin:0 0 12px"><strong>剧透警告</strong>以下内容涉及《罗伯特的宅邸》的案件背景与关键线索。</div>
+      <button type="button" class="btn alt" data-action="toggle-m2-spoiler" aria-expanded="false" aria-controls="m2-spoiler-content">显示剧情简介（含剧透）</button>
+      <div id="m2-spoiler-content" class="story-copy" style="line-height:1.9;margin-top:12px" hidden>
         <p>一场突如其来的失踪，打破了罗伯特宅邸原本平静的夜晚。</p>
         <p>晚宴开始后，宅邸主人罗伯特迟迟没有现身。书房门窗紧闭，室内空无一人，重要文件也随之消失。没有入侵痕迹，没有打斗现场，仿佛他从未进入过那个房间。</p>
         <p>随着调查展开，宅邸里的每个人似乎都有自己的秘密。管家夫妇的异常举动、养子乔治带来的神秘访客，以及家族成员之间难以言明的关系，让这场失踪变得愈发扑朔迷离。</p>
@@ -1955,6 +1957,17 @@ function renderRoute() { render(); }
 
 // Delegated controls: the page body is re-rendered from the latest shared state.
 document.addEventListener('click', async event=>{
+  const spoilerToggle=event.target.closest('[data-action="toggle-m2-spoiler"]');
+  if(spoilerToggle){
+    const content=document.getElementById(spoilerToggle.getAttribute('aria-controls'));
+    if(content){
+      const willReveal=content.hidden;
+      content.hidden=!willReveal;
+      spoilerToggle.setAttribute('aria-expanded',String(willReveal));
+      spoilerToggle.textContent=willReveal?'收起剧情简介':'显示剧情简介（含剧透）';
+    }
+    return;
+  }
   const storyJump=event.target.closest('[data-story-jump]');
   if(storyJump){
     const target=document.getElementById(storyJump.dataset.storyJump);
