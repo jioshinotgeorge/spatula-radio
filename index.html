@@ -1505,6 +1505,18 @@ function renderScores() {
     ${activeScoreChapter==='M6'?'<div class="notice ok"><strong>M6 基础得分已自动计入</strong>每组固定获得 20 分；密室 30、剪辑 20、下厨 20、清洁 10 合计 80 分。每组满分 100 分。</div>':''}
     ${activeScoreChapter==='M1'?'<div class="notice ok"><strong>M1 评分口径已确认</strong>第三阶段结束后统一评核颜色准确度；只计入原有「结构与颜色准确」30 分，不增加分数，也不改变其他评分项目。</div>':''}
     ${activeScoreChapter==='M3'?'<div class="notice ok"><strong>M3 评分口径已确认</strong>紧急任务多次触发时累计计分，整个项目最高 15 分；工委未触发紧急任务时，该项记 15 分。</div>':''}
+    ${activeScoreChapter==='M2'?`<section class="card" style="margin:0 0 14px;padding:16px 18px">
+      <div class="eyebrow">M2 · ARCHIVE 101 · CASE BRIEF</div>
+      <h2 style="margin:4px 0 12px;font-size:20px">《罗伯特的宅邸》｜剧情简介</h2>
+      <div class="story-copy" style="line-height:1.9">
+        <p>一场突如其来的失踪，打破了罗伯特宅邸原本平静的夜晚。</p>
+        <p>晚宴开始后，宅邸主人罗伯特迟迟没有现身。书房门窗紧闭，室内空无一人，重要文件也随之消失。没有入侵痕迹，没有打斗现场，仿佛他从未进入过那个房间。</p>
+        <p>随着调查展开，宅邸里的每个人似乎都有自己的秘密。管家夫妇的异常举动、养子乔治带来的神秘访客，以及家族成员之间难以言明的关系，让这场失踪变得愈发扑朔迷离。</p>
+        <p>直到一座古董钟出现了两分钟的时间误差，隐藏在书房深处的秘密才逐渐浮现。</p>
+        <p>这究竟是一场精心策划的绑架，还是一场借绑架之名展开的阴谋？</p>
+        <p><strong>当所有人都在寻找失踪的主人时，真正的幕后黑手，或许一直就在他们身边。</strong></p>
+      </div>
+    </section>`:''}
     <div class="actions"><span class="pill ${summary.complete?'ok':'warn'}">${summary.complete?'四组评分完整':`尚缺 ${summary.missing} 个评分项`}</span><span class="pill ${summary.allReviewed?'ok':'warn'}">${summary.allReviewed?'四组均已复核':'等待四组复核'}</span>${summary.complete?`<b class="mono">四组平均：${fmt(summary.average)} / 100</b>`:`<span class="muted small">平均分：尚不可计算</span>`}${chapterLocked?'<span class="pill ok">已锁定 · 只读</span>':''}</div></div>
     <div class="grid g2" style="margin-top:13px">${groupCards}</div>
     <div class="actions"><button class="btn alt" data-action="randomize-scores" ${isEditor()&&!chapterLocked?'':'disabled'}>随机测试分数</button><button class="btn accent" data-action="save-scores" ${isEditor()&&!chapterLocked?'':'disabled'}>保存 ${activeScoreChapter} 评分</button><span class="muted small">随机分数只用于测试，会清除该章复核状态；正式分数请手动录入。</span></div>
